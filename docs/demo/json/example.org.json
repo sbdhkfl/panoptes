@@ -3,8 +3,8 @@
   "version": 1,
   "id": "example.org",
   "title": "WEB · https://example.org",
-  "createdAt": "2026-12-30T17:34:35.790Z",
-  "updatedAt": "2026-12-30T17:34:35.792Z",
+  "createdAt": "2026-12-30T17:40:31.736Z",
+  "updatedAt": "2026-12-30T17:40:32.804Z",
   "queryId": "service:https://example.org",
   "nodes": [
     {
@@ -21,7 +21,7 @@
         "web"
       ],
       "confidence": 1,
-      "firstSeen": "2026-12-30T17:34:35.790Z",
+      "firstSeen": "2026-12-30T17:40:31.736Z",
       "labelExplicit": true
     },
     {
@@ -36,7 +36,7 @@
         "web"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T17:34:35.790Z"
+      "firstSeen": "2026-12-30T17:40:31.737Z"
     },
     {
       "id": "service:https://example.org/",
@@ -53,7 +53,7 @@
         "contentType": "text/html; charset=utf-8",
         "bytes": 577,
         "sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
-        "ms": 134,
+        "ms": 108,
         "tech": [
           "Cloudflare"
         ],
@@ -159,7 +159,7 @@
         "web"
       ],
       "confidence": 1,
-      "firstSeen": "2026-12-30T17:34:35.791Z",
+      "firstSeen": "2026-12-30T17:40:31.737Z",
       "labelExplicit": true
     },
     {
@@ -168,13 +168,331 @@
       "value": "example.org",
       "label": "example.org",
       "props": {
-        "seenOnWeb": "https://example.org/"
+        "seenOnWeb": "https://example.org/",
+        "domain": "example.org",
+        "a": [
+          "104.20.26.136",
+          "172.66.157.237"
+        ],
+        "aaaa": [
+          "2606:4700:10::ac42:9ded",
+          "2606:4700:10::6814:1a88"
+        ],
+        "mx": [
+          {
+            "priority": 0,
+            "host": ""
+          }
+        ],
+        "ns": [
+          "katelyn.ns.cloudflare.com",
+          "mitch.ns.cloudflare.com"
+        ],
+        "txt": [
+          "v=spf1 -all",
+          "_uyh0vgv5ukyofwj3ddwspnni01vmlyy"
+        ],
+        "soa": {
+          "mname": "katelyn.ns.cloudflare.com",
+          "rname": "dns.cloudflare.com",
+          "serial": 2422149896,
+          "refresh": 10000,
+          "retry": 2400,
+          "expire": 604800,
+          "minimum": 1800
+        },
+        "caa": [],
+        "cname": [],
+        "registrar": "ICANN",
+        "registrarAbuseEmail": "cbath@pir.org",
+        "created": "1995-08-31T04:00:00Z",
+        "updated": "2026-10-14T04:00:57.481Z",
+        "expires": "2027-08-30T04:00:00Z",
+        "statuses": [
+          "server delete prohibited",
+          "server transfer prohibited",
+          "server update prohibited"
+        ],
+        "nameservers": [
+          "katelyn.ns.cloudflare.com",
+          "mitch.ns.cloudflare.com"
+        ],
+        "dnssec": true,
+        "emailSecurity": {
+          "spf": "v=spf1 -all",
+          "spfAll": "-all",
+          "dmarc": "reject",
+          "dmarcRaw": "v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s",
+          "dkimSelectors": [
+            "default",
+            "google",
+            "selector1",
+            "selector2",
+            "k1",
+            "s1",
+            "s2",
+            "dkim",
+            "mail",
+            "mta",
+            "2023",
+            "2024"
+          ],
+          "dkim": [
+            {
+              "selector": "default",
+              "key": "v=DKIM1; p="
+            },
+            {
+              "selector": "google",
+              "key": "v=DKIM1; p="
+            },
+            {
+              "selector": "selector1",
+              "key": "v=DKIM1; p="
+            },
+            {
+              "selector": "selector2",
+              "key": "v=DKIM1; p="
+            },
+            {
+              "selector": "k1",
+              "key": "v=DKIM1; p="
+            },
+            {
+              "selector": "s1",
+              "key": "v=DKIM1; p="
+            },
+            {
+              "selector": "s2",
+              "key": "v=DKIM1; p="
+            },
+            {
+              "selector": "dkim",
+              "key": "v=DKIM1; p="
+            },
+            {
+              "selector": "mail",
+              "key": "v=DKIM1; p="
+            },
+            {
+              "selector": "mta",
+              "key": "v=DKIM1; p="
+            },
+            {
+              "selector": "2023",
+              "key": "v=DKIM1; p="
+            },
+            {
+              "selector": "2024",
+              "key": "v=DKIM1; p="
+            }
+          ],
+          "dnssec": true,
+          "score": 100
+        },
+        "subdomains": [],
+        "wildcardCert": [],
+        "website": {
+          "url": "https://example.org/",
+          "finalUrl": "https://example.org/",
+          "status": 200,
+          "title": "Example Domain",
+          "description": null,
+          "server": "cloudflare",
+          "poweredBy": null,
+          "tech": [
+            "Cloudflare"
+          ],
+          "security": {
+            "grade": "E",
+            "score": 0,
+            "missing": [
+              "Strict-Transport-Security",
+              "Content-Security-Policy",
+              "X-Frame-Options / frame-ancestors",
+              "X-Content-Type-Options",
+              "Referrer-Policy",
+              "Permissions-Policy",
+              "Cross-Origin-Opener-Policy"
+            ]
+          },
+          "favicon": null,
+          "tls": {
+            "subject": {
+              "CN": "example.org",
+              "O": null,
+              "C": null
+            },
+            "issuer": {
+              "CN": "Cloudflare TLS Issuing ECC CA 3",
+              "O": "SSL Corporation",
+              "C": "US"
+            },
+            "validTo": "2027-02-22T23:13:07.000Z",
+            "daysLeft": 54,
+            "sanCount": 2,
+            "selfSigned": false
+          },
+          "wayback": {
+            "available": true,
+            "url": "http://web.archive.org/web/20261224131134/https://example.org/",
+            "timestamp": "20261224131134",
+            "status": "200"
+          },
+          "robots": null,
+          "sitemap": null,
+          "vulns": [
+            {
+              "id": "missing-hsts",
+              "title": "Missing HTTP Strict-Transport-Security (HSTS)",
+              "severity": "medium",
+              "score": 5.5,
+              "cwe": "CWE-319",
+              "owasp": "A02:2021",
+              "cve": null,
+              "confidence": 0.7,
+              "evidence": "No Strict-Transport-Security header on https://example.org/",
+              "impact": "First-visit traffic and cookies can be downgraded to plain HTTP (SSL-stripping, session hijack on hostile networks).",
+              "remediation": "Send Strict-Transport-Security: max-age=31536000; includeSubDomains; preload once every subdomain is HTTPS.",
+              "verify": "curl -sI https://example.org | findstr /I strict-transport",
+              "category": "web",
+              "source": "passive"
+            },
+            {
+              "id": "missing-csp",
+              "title": "Missing Content-Security-Policy",
+              "severity": "medium",
+              "score": 5.5,
+              "cwe": "CWE-1021",
+              "owasp": "A03:2021",
+              "cve": null,
+              "confidence": 0.7,
+              "evidence": "No Content-Security-Policy response header",
+              "impact": "No browser-enforced defence-in-depth against XSS and data exfiltration; any injected script runs with full origin privileges.",
+              "remediation": "Add a restrictive policy, e.g. Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'.",
+              "verify": "curl -sI https://example.org",
+              "category": "web",
+              "source": "passive"
+            },
+            {
+              "id": "missing-xfo",
+              "title": "Missing clickjacking protection (X-Frame-Options / frame-ancestors)",
+              "severity": "medium",
+              "score": 5.5,
+              "cwe": "CWE-1021",
+              "owasp": "A05:2021",
+              "cve": null,
+              "confidence": 0.7,
+              "evidence": "Neither X-Frame-Options nor CSP frame-ancestors is set",
+              "impact": "The page can be framed invisibly inside an attacker page to trick users into clicks (clickjacking).",
+              "remediation": "Send X-Frame-Options: DENY (or SAMEORIGIN) and CSP frame-ancestors 'none'.",
+              "verify": "curl -sI https://example.org",
+              "category": "web",
+              "source": "passive"
+            },
+            {
+              "id": "missing-nosniff",
+              "title": "Missing X-Content-Type-Options: nosniff",
+              "severity": "low",
+              "score": 3,
+              "cwe": "CWE-79",
+              "owasp": "A05:2021",
+              "cve": null,
+              "confidence": 0.7,
+              "evidence": "No X-Content-Type-Options: nosniff header",
+              "impact": "Browsers may MIME-sniff uploaded or user-controlled files into executable HTML/JS (content-type confusion XSS).",
+              "remediation": "Send X-Content-Type-Options: nosniff on every response.",
+              "verify": "curl -sI https://example.org",
+              "category": "web",
+              "source": "passive"
+            },
+            {
+              "id": "missing-referrer-policy",
+              "title": "Missing Referrer-Policy",
+              "severity": "low",
+              "score": 3,
+              "cwe": "CWE-200",
+              "owasp": null,
+              "cve": null,
+              "confidence": 0.7,
+              "evidence": "No Referrer-Policy header",
+              "impact": "Full URLs (which may contain tokens or query parameters) leak to third parties via the Referer header.",
+              "remediation": "Send Referrer-Policy: strict-origin-when-cross-origin (or no-referrer).",
+              "verify": "curl -sI https://example.org",
+              "category": "web",
+              "source": "passive"
+            },
+            {
+              "id": "missing-permissions-policy",
+              "title": "Missing Permissions-Policy",
+              "severity": "low",
+              "score": 3,
+              "cwe": "CWE-1021",
+              "owasp": null,
+              "cve": null,
+              "confidence": 0.7,
+              "evidence": "No Permissions-Policy header",
+              "impact": "Embedded third-party frames may request camera, microphone, geolocation or payment access.",
+              "remediation": "Send Permissions-Policy: camera=(), microphone=(), geolocation=().",
+              "verify": "curl -sI https://example.org",
+              "category": "web",
+              "source": "passive"
+            },
+            {
+              "id": "missing-coop",
+              "title": "Missing Cross-Origin-Opener-Policy",
+              "severity": "low",
+              "score": 3,
+              "cwe": "CWE-1021",
+              "owasp": null,
+              "cve": null,
+              "confidence": 0.7,
+              "evidence": "No Cross-Origin-Opener-Policy header",
+              "impact": "Pages opened from this site share a browsing-context group with cross-origin openers (window reference / XS-Leak surface).",
+              "remediation": "Send Cross-Origin-Opener-Policy: same-origin.",
+              "verify": "curl -sI https://example.org",
+              "category": "web",
+              "source": "passive"
+            },
+            {
+              "id": "missing-corp",
+              "title": "Missing Cross-Origin-Resource-Policy",
+              "severity": "info",
+              "score": 0,
+              "cwe": "CWE-1021",
+              "owasp": null,
+              "cve": null,
+              "confidence": 0.7,
+              "evidence": "No Cross-Origin-Resource-Policy header",
+              "impact": "Other origins can embed this site's resources (image/script inclusion).",
+              "remediation": "Send Cross-Origin-Resource-Policy: same-origin (or same-site) if the site does not serve third-party assets.",
+              "verify": "curl -sI https://example.org",
+              "category": "web",
+              "source": "passive"
+            }
+          ],
+          "vulnSummary": {
+            "total": 8,
+            "by": {
+              "critical": 0,
+              "high": 0,
+              "medium": 3,
+              "low": 4,
+              "info": 1
+            },
+            "weighted": 13,
+            "grade": "D",
+            "riskScore": 52
+          }
+        }
       },
       "sources": [
-        "web"
+        "web",
+        "domain"
       ],
-      "confidence": 0.95,
-      "firstSeen": "2026-12-30T17:34:35.791Z"
+      "confidence": 1,
+      "firstSeen": "2026-12-30T17:40:31.737Z",
+      "labelExplicit": true
     },
     {
       "id": "cert:7e:f9:5f:43:e2:13:a8:1f:6b:3f:47:2e:4a:3b:7e:d7:6e:0c:20:87:99:7c:c2:5a:a9:8a:25:ce:92:e5:b3:11",
@@ -201,13 +519,16 @@
         ],
         "serial": "2C6C7A465B9B2B874AA4F7414CC688C8",
         "selfSigned": false,
-        "protocol": "TLSv1.3"
+        "protocol": "TLSv1.3",
+        "sanCount": 2,
+        "cipher": "TLS_AES_256_GCM_SHA384"
       },
       "sources": [
-        "web"
+        "web",
+        "domain"
       ],
       "confidence": 1,
-      "firstSeen": "2026-12-30T17:34:35.791Z",
+      "firstSeen": "2026-12-30T17:40:31.737Z",
       "labelExplicit": true
     },
     {
@@ -219,10 +540,11 @@
         "seenOn": "example.org"
       },
       "sources": [
-        "web"
+        "web",
+        "domain"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T17:34:35.791Z"
+      "firstSeen": "2026-12-30T17:40:31.737Z"
     },
     {
       "id": "vuln:missing-hsts",
@@ -243,10 +565,11 @@
         "source": "passive"
       },
       "sources": [
-        "web"
+        "web",
+        "domain"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T17:34:35.791Z",
+      "firstSeen": "2026-12-30T17:40:31.737Z",
       "labelExplicit": true
     },
     {
@@ -268,10 +591,11 @@
         "source": "passive"
       },
       "sources": [
-        "web"
+        "web",
+        "domain"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T17:34:35.791Z",
+      "firstSeen": "2026-12-30T17:40:31.737Z",
       "labelExplicit": true
     },
     {
@@ -293,10 +617,11 @@
         "source": "passive"
       },
       "sources": [
-        "web"
+        "web",
+        "domain"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T17:34:35.791Z",
+      "firstSeen": "2026-12-30T17:40:31.738Z",
       "labelExplicit": true
     },
     {
@@ -318,10 +643,11 @@
         "source": "passive"
       },
       "sources": [
-        "web"
+        "web",
+        "domain"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T17:34:35.791Z",
+      "firstSeen": "2026-12-30T17:40:31.738Z",
       "labelExplicit": true
     },
     {
@@ -342,10 +668,11 @@
         "source": "passive"
       },
       "sources": [
-        "web"
+        "web",
+        "domain"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T17:34:35.791Z",
+      "firstSeen": "2026-12-30T17:40:31.738Z",
       "labelExplicit": true
     },
     {
@@ -366,10 +693,11 @@
         "source": "passive"
       },
       "sources": [
-        "web"
+        "web",
+        "domain"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T17:34:35.791Z",
+      "firstSeen": "2026-12-30T17:40:31.738Z",
       "labelExplicit": true
     },
     {
@@ -390,10 +718,11 @@
         "source": "passive"
       },
       "sources": [
-        "web"
+        "web",
+        "domain"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T17:34:35.792Z",
+      "firstSeen": "2026-12-30T17:40:31.738Z",
       "labelExplicit": true
     },
     {
@@ -414,10 +743,88 @@
         "source": "passive"
       },
       "sources": [
-        "web"
+        "web",
+        "domain"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T17:34:35.792Z",
+      "firstSeen": "2026-12-30T17:40:31.738Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "ip:104.20.26.136",
+      "type": "ip",
+      "value": "104.20.26.136",
+      "label": "104.20.26.136",
+      "props": {
+        "resolvedFrom": "example.org",
+        "record": "A"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T17:40:32.803Z"
+    },
+    {
+      "id": "ip:172.66.157.237",
+      "type": "ip",
+      "value": "172.66.157.237",
+      "label": "172.66.157.237",
+      "props": {
+        "resolvedFrom": "example.org",
+        "record": "A"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T17:40:32.803Z"
+    },
+    {
+      "id": "ip:2606:4700:10::ac42:9ded",
+      "type": "ip",
+      "value": "2606:4700:10::ac42:9ded",
+      "label": "2606:4700:10::ac42:9ded",
+      "props": {
+        "resolvedFrom": "example.org",
+        "record": "AAAA"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T17:40:32.803Z"
+    },
+    {
+      "id": "ip:2606:4700:10::6814:1a88",
+      "type": "ip",
+      "value": "2606:4700:10::6814:1a88",
+      "label": "2606:4700:10::6814:1a88",
+      "props": {
+        "resolvedFrom": "example.org",
+        "record": "AAAA"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T17:40:32.803Z"
+    },
+    {
+      "id": "org:icann",
+      "type": "org",
+      "value": "icann",
+      "label": "ICANN",
+      "props": {
+        "role": "registrar",
+        "handle": "376",
+        "abuseEmail": "cbath@pir.org"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.95,
+      "firstSeen": "2026-12-30T17:40:32.803Z",
       "labelExplicit": true
     }
   ],
@@ -450,7 +857,8 @@
       "to": "cert:7e:f9:5f:43:e2:13:a8:1f:6b:3f:47:2e:4a:3b:7e:d7:6e:0c:20:87:99:7c:c2:5a:a9:8a:25:ce:92:e5:b3:11",
       "label": "TLS certificate",
       "sources": [
-        "web"
+        "web",
+        "domain"
       ],
       "confidence": 1,
       "evidence": []
@@ -461,7 +869,8 @@
       "to": "tech:cloudflare",
       "label": "technology",
       "sources": [
-        "web"
+        "web",
+        "domain"
       ],
       "confidence": 0.8,
       "evidence": []
@@ -472,7 +881,8 @@
       "to": "vuln:missing-hsts",
       "label": "vulnerable: medium",
       "sources": [
-        "web"
+        "web",
+        "domain"
       ],
       "confidence": 0.7,
       "evidence": []
@@ -483,7 +893,8 @@
       "to": "vuln:missing-csp",
       "label": "vulnerable: medium",
       "sources": [
-        "web"
+        "web",
+        "domain"
       ],
       "confidence": 0.7,
       "evidence": []
@@ -494,7 +905,8 @@
       "to": "vuln:missing-xfo",
       "label": "vulnerable: medium",
       "sources": [
-        "web"
+        "web",
+        "domain"
       ],
       "confidence": 0.7,
       "evidence": []
@@ -505,7 +917,8 @@
       "to": "vuln:missing-nosniff",
       "label": "vulnerable: low",
       "sources": [
-        "web"
+        "web",
+        "domain"
       ],
       "confidence": 0.7,
       "evidence": []
@@ -516,7 +929,8 @@
       "to": "vuln:missing-referrer-policy",
       "label": "vulnerable: low",
       "sources": [
-        "web"
+        "web",
+        "domain"
       ],
       "confidence": 0.7,
       "evidence": []
@@ -527,7 +941,8 @@
       "to": "vuln:missing-permissions-policy",
       "label": "vulnerable: low",
       "sources": [
-        "web"
+        "web",
+        "domain"
       ],
       "confidence": 0.7,
       "evidence": []
@@ -538,7 +953,8 @@
       "to": "vuln:missing-coop",
       "label": "vulnerable: low",
       "sources": [
-        "web"
+        "web",
+        "domain"
       ],
       "confidence": 0.7,
       "evidence": []
@@ -549,9 +965,65 @@
       "to": "vuln:missing-corp",
       "label": "vulnerable: info",
       "sources": [
-        "web"
+        "web",
+        "domain"
       ],
       "confidence": 0.7,
+      "evidence": []
+    },
+    {
+      "key": "service:https://example.org|ip:104.20.26.136|A record",
+      "from": "service:https://example.org",
+      "to": "ip:104.20.26.136",
+      "label": "A record",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "service:https://example.org|ip:172.66.157.237|A record",
+      "from": "service:https://example.org",
+      "to": "ip:172.66.157.237",
+      "label": "A record",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "service:https://example.org|ip:2606:4700:10::ac42:9ded|AAAA record",
+      "from": "service:https://example.org",
+      "to": "ip:2606:4700:10::ac42:9ded",
+      "label": "AAAA record",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "service:https://example.org|ip:2606:4700:10::6814:1a88|AAAA record",
+      "from": "service:https://example.org",
+      "to": "ip:2606:4700:10::6814:1a88",
+      "label": "AAAA record",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "service:https://example.org|org:icann|registrar",
+      "from": "service:https://example.org",
+      "to": "org:icann",
+      "label": "registrar",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.95,
       "evidence": []
     }
   ],
@@ -563,16 +1035,43 @@
       "note": "HTML of https://example.org/ (HTTP 200)",
       "sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
       "bytes": 577,
-      "fetchedAt": "2026-12-30T17:34:35.791Z"
+      "fetchedAt": "2026-12-30T17:40:31.737Z"
     },
     {
-      "id": "ev:449be2022504-2",
+      "id": "ev:63f0347b78c6-2",
       "tool": "web",
       "url": "headers:https://example.org/",
       "note": "HTTP response headers",
-      "sha256": "449be202250476bc78b72f4bfad9342d3ae07988c84dac686a3602aa760e4461",
+      "sha256": "63f0347b78c6ae0110de0c3c5c9ef930e6bbd61d18264cfdb2b80c902524e778",
       "bytes": 387,
-      "fetchedAt": "2026-12-30T17:34:35.791Z"
+      "fetchedAt": "2026-12-30T17:40:31.737Z"
+    },
+    {
+      "id": "ev:25ddf2c883e0-3",
+      "tool": "domain",
+      "url": "https://example.org/",
+      "note": "homepage of example.org (HTTP 200)",
+      "sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+      "bytes": 577,
+      "fetchedAt": "2026-12-30T17:40:32.803Z"
+    },
+    {
+      "id": "ev:11fbf9448671-4",
+      "tool": "domain",
+      "url": "https://rdap.publicinterestregistry.org/rdap/domain/example.org",
+      "note": "RDAP domain object for example.org",
+      "sha256": "11fbf9448671082ea4c932663d06c5cb6b3ad39d95efa02021c9479c195b4426",
+      "bytes": 5351,
+      "fetchedAt": "2026-12-30T17:40:32.803Z"
+    },
+    {
+      "id": "ev:1065f020f0bd-5",
+      "tool": "domain",
+      "url": "dns:example.org",
+      "note": "DNS records + email security snapshot",
+      "sha256": "1065f020f0bd14587eac6cd91cc704cde36d16ead6a9375f8a9458e8129cc504",
+      "bytes": 1320,
+      "fetchedAt": "2026-12-30T17:40:32.803Z"
     }
   ],
   "findings": [
@@ -800,21 +1299,132 @@
       "detail": "Closest snapshot 20261224 — http://web.archive.org/web/20261224131134/https://example.org/",
       "source": "web",
       "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Certificate transparency lookup skipped",
+      "detail": "Disabled with --no-ct.",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "medium",
+      "title": "Weak HTTP security headers (grade E, 0/100)",
+      "detail": "Missing: Strict-Transport-Security, Content-Security-Policy, X-Frame-Options / frame-ancestors, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, Cross-Origin-Opener-Policy",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Wayback Machine snapshot available",
+      "detail": "Most recent closest snapshot: 20261224 — http://web.archive.org/web/20261224131134/https://example.org/",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Website: Example Domain",
+      "detail": "https://example.org/ · HTTP 200 · cloudflare · Cloudflare",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "medium",
+      "title": "Vulnerability assessment: 8 finding(s) — grade D",
+      "detail": "3 medium · 4 low · 1 info · risk score 52/100 (passive analysis only).",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "A records: 104.20.26.136, 172.66.157.237 · AAAA: 2",
+      "detail": "NS: katelyn.ns.cloudflare.com, mitch.ns.cloudflare.com · MX: none",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "SPF present with hard fail (-all)",
+      "detail": "v=spf1 -all",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "DMARC policy p=reject",
+      "detail": "v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "DNSSEC enabled (AD flag on NS query)",
+      "detail": "Resolver validated the NS RRset.",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Registration: ICANN · 31.3 years old",
+      "detail": "Created 1995-08-31T04:00:00Z · expires 2027-08-30T04:00:00Z · status server delete prohibited, server transfer prohibited, server update prohibited · registry DNSSEC signed",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Registrant redacted for privacy",
+      "detail": "RDAP exposes no registrant identity (common with privacy/proxy services).",
+      "source": "domain",
+      "evidence": null
     }
   ],
   "runs": [
     {
-      "at": "2026-12-30T17:34:35.792Z",
+      "at": "2026-12-30T17:40:31.738Z",
       "module": "web",
       "selector": "https://example.org",
       "title": "Website teardown · example.org",
       "summary": "https://example.org/ · HTTP 200 · \"Example Domain\" · headers E (0) · 1 tech · 0 emails · 0 socials · 0 trackers · archived · vulns: 8 vuln(s) 3 medium / 4 low / 1 info · grade D",
-      "ms": 919,
+      "ms": 1056,
       "nodesAdded": 12,
       "evidence": 2
+    },
+    {
+      "at": "2026-12-30T17:40:32.804Z",
+      "module": "domain",
+      "selector": "example.org",
+      "title": "Domain recon · example.org",
+      "summary": "example.org · A 2 · NS 2 · MX 1 · ICANN since 1995-08-31 · CT n/a · site HTTP 200 (E) · vulns: 8 vuln(s) 3 medium / 4 low / 1 info · grade D",
+      "ms": 854,
+      "nodesAdded": 5,
+      "evidence": 3
     }
   ],
   "pivots": [
+    {
+      "label": "Inspect IP 104.20.26.136",
+      "cmd": "panoptes ip 104.20.26.136",
+      "why": "Map hosting, ASN and geolocation",
+      "auto": true
+    },
+    {
+      "label": "Inspect IP 172.66.157.237",
+      "cmd": "panoptes ip 172.66.157.237",
+      "why": "RDAP network ownership, reverse DNS and geolocation",
+      "auto": true
+    },
+    {
+      "label": "Inspect IP 2606:4700:10::ac42:9ded",
+      "cmd": "panoptes ip 2606:4700:10::ac42:9ded",
+      "why": "RDAP network ownership, reverse DNS and geolocation",
+      "auto": true
+    },
+    {
+      "label": "Inspect IP 2606:4700:10::6814:1a88",
+      "cmd": "panoptes ip 2606:4700:10::6814:1a88",
+      "why": "RDAP network ownership, reverse DNS and geolocation",
+      "auto": true
+    },
     {
       "label": "Domain recon on example.org",
       "cmd": "panoptes domain example.org",
