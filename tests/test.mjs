@@ -349,7 +349,8 @@ const jsEnd = dossier.indexOf('</script>', jsStart);
 let jsSyntaxOk = true, jsSyntaxErr = '';
 try { new Function(dossier.slice(jsStart + '<script>'.length, jsEnd)); } catch (e) { jsSyntaxOk = false; jsSyntaxErr = e.message; }
 check('inline dossier script parses as valid JavaScript', jsSyntaxOk, jsSyntaxErr);
-check('dossier output is deterministic for same case', renderReport(xssCase.toJSON()) === renderReport(xssCase.toJSON()));
+const stripGeneratedAt = (h) => h.replace(/"generatedAt":"[^"]+"/, '"generatedAt":"<ts>"');
+check('dossier output is deterministic for same case (apart from generation timestamp)', stripGeneratedAt(renderReport(xssCase.toJSON())) === stripGeneratedAt(renderReport(xssCase.toJSON())));
 const exportDir = path.join(tmp, 'exports'); fs.mkdirSync(exportDir, { recursive: true });
 const htmlOut = exportCase('ada-test', { format: 'html', out: path.join(exportDir, 'ada.html'), dir: casesDir });
 check('exportCase html writes report', fs.existsSync(htmlOut.outFile) && fs.readFileSync(htmlOut.outFile, 'utf8').includes('PANOPTES'));
