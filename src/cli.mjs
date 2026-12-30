@@ -110,7 +110,7 @@ function printHuman(out) {
       ['A / AAAA', `${(p.a || []).join(', ') || '—'}${p.aaaa?.length ? ' · ' + p.aaaa.length + ' IPv6' : ''}`],
       ['NS', (p.ns || []).join(', ') || '—'],
       ['MX', (p.mx || []).map((m) => `${m.priority} ${m.host}`).join(', ') || '—'],
-      ['Registrar', p.registrar || '—'],
+      ['Registrar', p.registrar ? p.registrar + (p.rdapScope ? ` (parent domain ${p.rdapScope})` : '') : '—'],
       ['Created', (p.created || '—').toString().slice(0, 10) + ' · expires ' + (p.expires || '—').toString().slice(0, 10)],
       ['Registrant', p.registrant || '—'],
       ['SPF', p.emailSecurity?.spf ? truncate(p.emailSecurity.spf, 70) : 'missing'],

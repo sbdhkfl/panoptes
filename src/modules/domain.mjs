@@ -22,10 +22,12 @@ export async function fetchCrtSh(domain, { timeout = 20000 } = {}) {
     `https://crt.sh/?q=${encodeURIComponent('%25.' + domain)}&output=json`,
   ];
   let url = variants[0], r = null, arr = null, lastError = null;
+  const timeouts = [Math.min(timeout, 12000), Math.min(timeout, 10000), Math.min(timeout, 12000)];
   for (let i = 0; i < variants.length; i++) {
     url = variants[i];
-    r = await httpGet(url, { accept: 'application/json', timeout: i === 0 ? timeout : Math.min(timeout, 20000), retries: 1, cacheTtl: 30 * 60 * 1000 });
-    if (!r.ok || !r.body) { lastError = r?.error || `HTTP ${r?.status}`; await sleep(400); continue; }
+    // the three query variants act as retries; keep each attempt short so a crt.sh outage doesn't stall a scan
+    r = await httpGet(url, { accept: 'application/json', timeout: timeouts[i], retries: 0, cacheTtl: 30 * 60 * 1000 });
+    if (!r.ok || !r.body) { lastError = r?.error || `HTTP ${r?.status}`; await sleep(300); continue; }
     try {
       const parsed = JSON.parse(r.body);
       if (Array.isArray(parsed)) { arr = parsed; break; }
@@ -63,13 +65,22 @@ export async function runDomain(input, opts = {}) {
   } catch (e) { site = { ok: false, error: e.message }; }
 
   const nodes = [], links = [], evidence = [], findings = [], pivots = [];
-  const rd = rdap.ok ? rdap.summary : null;
+  // Subdomains (e.g. lenteor.netlify.app) have no RDAP record of their own — fall back to the parent domain's registration.
+  const labels = domain.split('.');
+  let rdapScope = null, rdapUsed = rdap;
+  if (!rdap.ok && labels.length > 2) {
+    const parent = labels.slice(-2).join('.');
+    const pr = await rdapDomain(parent).catch(() => null);
+    if (pr?.ok) { rdapUsed = pr; rdapScope = parent; }
+  }
+  const rd = rdapUsed.ok ? rdapUsed.summary : null;
   const realSubs = ct.ok ? ct.subdomains.filter((s) => !s.startsWith('wildcard:')) : [];
   const wildcards = ct.ok ? ct.subdomains.filter((s) => s.startsWith('wildcard:')).map((s) => s.slice(9)) : [];
   const props = {
     domain, a: dns.a, aaaa: dns.aaaa, mx: dns.mx, ns: dns.ns, txt: dns.txt.slice(0, 12), soa: dns.soa, caa: dns.caa, cname: dns.cname,
     registrar: rd?.registrar || null, registrarAbuseEmail: rd?.registrarAbuseEmail || null, registrant: rd?.registrant || null,
     created: rd?.created || null, updated: rd?.updated || null, expires: rd?.expires || null, statuses: rd?.statuses || [], nameservers: rd?.nameservers || [], dnssec: rd?.dnssec ?? sec.dnssec,
+    rdapScope,
     emailSecurity: { spf: sec.spf.raw, spfAll: sec.spf.all, dmarc: sec.dmarc?.policy || null, dmarcRaw: sec.dmarc?.raw || null, dkimSelectors: sec.dkim.found.map((d) => d.selector), dkim: sec.dkim.found, dnssec: sec.dnssec, score: sec.score },
     subdomains: realSubs.slice(0, 120), wildcardCert: wildcards,
     website: site?.ok ? {
@@ -151,26 +162,31 @@ export async function runDomain(input, opts = {}) {
   // DNS posture findings
   if (dns.exists === false) findings.push({ level: 'high', title: 'Domain does not resolve (NXDOMAIN)', detail: `${domain} has no DNS records.` });
   if (dns.a.length) findings.push({ level: 'info', title: `A records: ${dns.a.join(', ')}${dns.aaaa.length ? ` · AAAA: ${dns.aaaa.length}` : ''}`, detail: `NS: ${dns.ns.join(', ') || 'none'} · MX: ${dns.mx.map((m) => m.host).join(', ') || 'none'}` });
-  if (!sec.spf.valid) findings.push({ level: 'low', title: 'No SPF record', detail: 'Anyone can spoof mail from this domain.' });
-  else if (['-all'].includes(sec.spf.all)) findings.push({ level: 'info', title: 'SPF present with hard fail (-all)', detail: sec.spf.raw.slice(0, 200) });
-  else if (['~all', '?all'].includes(sec.spf.all)) findings.push({ level: 'low', title: `SPF ends with ${sec.spf.all} (soft/neutral)`, detail: 'Spoofed mail is not rejected outright.' });
-  if (!sec.dmarc?.raw) findings.push({ level: 'low', title: 'No DMARC record', detail: 'No policy for handling unauthenticated mail using this domain.' });
-  else if (sec.dmarc.policy === 'none') findings.push({ level: 'low', title: 'DMARC policy is p=none', detail: 'Monitoring only — spoofed mail is not quarantined or rejected.' });
-  else findings.push({ level: 'info', title: `DMARC policy p=${sec.dmarc.policy}`, detail: sec.dmarc.raw.slice(0, 200) });
-  if (!sec.dkim.found.length) findings.push({ level: 'low', title: 'No DKIM key at common selectors', detail: 'Checked: ' + sec.dkim.selectorsChecked + ' selectors (default, google, selector1/2, k1, s1…). A custom selector may still exist.' });
+  if (dns.mx.length) {
+    if (!sec.spf.valid) findings.push({ level: 'low', title: 'No SPF record', detail: 'Anyone can spoof mail from this domain.' });
+    else if (['-all'].includes(sec.spf.all)) findings.push({ level: 'info', title: 'SPF present with hard fail (-all)', detail: sec.spf.raw.slice(0, 200) });
+    else if (['~all', '?all'].includes(sec.spf.all)) findings.push({ level: 'low', title: `SPF ends with ${sec.spf.all} (soft/neutral)`, detail: 'Spoofed mail is not rejected outright.' });
+    if (!sec.dmarc?.raw) findings.push({ level: 'low', title: 'No DMARC record', detail: 'No policy for handling unauthenticated mail using this domain.' });
+    else if (sec.dmarc.policy === 'none') findings.push({ level: 'low', title: 'DMARC policy is p=none', detail: 'Monitoring only — spoofed mail is not quarantined or rejected.' });
+    else findings.push({ level: 'info', title: `DMARC policy p=${sec.dmarc.policy}`, detail: sec.dmarc.raw.slice(0, 200) });
+    if (!sec.dkim.found.length) findings.push({ level: 'low', title: 'No DKIM key at common selectors', detail: 'Checked: ' + sec.dkim.selectorsChecked + ' selectors (default, google, selector1/2, k1, s1…). A custom selector may still exist.' });
+  } else {
+    findings.push({ level: 'info', title: 'No MX records — mail security not applicable', detail: 'This host does not receive mail; SPF/DMARC/DKIM are not evaluated as issues. Mail for a hosted subdomain is governed by its parent domain.' });
+  }
   findings.push({ level: 'info', title: `DNSSEC ${sec.dnssec ? 'enabled (AD flag on NS query)' : 'not detected'}`, detail: sec.dnssec ? 'Resolver validated the NS RRset.' : 'No AD flag — zone is probably unsigned.' });
   if (rd) {
     const created = rd.created ? new Date(rd.created) : null;
     const ageY = created ? ((Date.now() - created.getTime()) / (365.25 * 86400000)) : null;
-    findings.push({ level: 'info', title: `Registration: ${rd.registrar || 'registrar unknown'}${ageY != null ? ` · ${ageY.toFixed(1)} years old` : ''}`, detail: `Created ${rd.created || '?'} · expires ${rd.expires || '?'} · status ${(rd.statuses || []).slice(0, 4).join(', ') || 'n/a'}${rd.dnssec != null ? ' · registry DNSSEC ' + (rd.dnssec ? 'signed' : 'unsigned') : ''}` });
+    findings.push({ level: 'info', title: `Registration${rdapScope ? ` of parent domain ${rdapScope}` : ''}: ${rd.registrar || 'registrar unknown'}${ageY != null ? ` · ${ageY.toFixed(1)} years old` : ''}`, detail: `Created ${rd.created || '?'} · expires ${rd.expires || '?'} · status ${(rd.statuses || []).slice(0, 4).join(', ') || 'n/a'}${rd.dnssec != null ? ' · registry DNSSEC ' + (rd.dnssec ? 'signed' : 'unsigned') : ''}` });
     if (rd.expires) { const days = Math.round((new Date(rd.expires).getTime() - Date.now()) / 86400000); if (days >= 0 && days < 30) findings.push({ level: 'medium', title: `Domain expires in ${days} day(s)`, detail: 'Expiring domains are hijack targets — monitor closely.' }); }
     if (ageY != null && ageY < 1) findings.push({ level: 'info', title: 'Young domain (< 1 year old)', detail: 'Recently registered domains are more often tied to phishing or short-lived campaigns.' });
     if (rd.registrant && !/redacted/i.test(rd.registrant)) findings.push({ level: 'info', title: `Registrant: ${rd.registrant}`, detail: 'Public registrant information in RDAP.' });
     else findings.push({ level: 'info', title: 'Registrant redacted for privacy', detail: 'RDAP exposes no registrant identity (common with privacy/proxy services).' });
-  } else findings.push({ level: 'low', title: 'RDAP lookup failed', detail: rdap.error || 'No registry RDAP response.' });
+  } else if (labels.length > 2) findings.push({ level: 'info', title: 'No RDAP record for this subdomain', detail: `${domain} is a platform subdomain (${labels.slice(-2).join('.')}); its registration is managed by that parent domain.` });
+  else findings.push({ level: 'low', title: 'RDAP lookup failed', detail: rdap.error || 'No registry RDAP response.' });
 
   // evidence
-  if (rdap.ok) evidence.push({ tool: 'domain', url: rdap.source, body: JSON.stringify(rdap.data), note: `RDAP domain object for ${domain}` });
+  if (rdapUsed.ok) evidence.push({ tool: 'domain', url: rdapUsed.source, body: JSON.stringify(rdapUsed.data), note: `RDAP domain object for ${rdapScope || domain}` });
   evidence.push({ tool: 'domain', url: `dns:${domain}`, body: JSON.stringify({ dns, emailSecurity: sec }), note: 'DNS records + email security snapshot' });
   if (ct.ok) evidence.push({ tool: 'domain', url: ct.url, sha256: ct.sha256, bytes: ct.bytes, note: `crt.sh certificate transparency manifest (${ct.certs} certs, sha256 of JSON response)` });
 
@@ -184,11 +200,11 @@ export async function runDomain(input, opts = {}) {
   for (const em of (site?.entities?.emails || []).slice(0, 1)) pivots.push({ label: `Email recon on ${em}`, cmd: `panoptes email ${em}`, why: 'Email address published on the website' });
   if (ct.ok && ct.url) pivots.push({ label: 'Open full certificate list', cmd: ct.url, why: 'All certificates ever issued for this domain (crt.sh)' });
 
-  const summary = `${domain} · A ${dns.a.length || 0} · NS ${dns.ns.length} · MX ${dns.mx.length} · ${rd?.registrar ? rd.registrar.split(',')[0] : 'RDAP n/a'}${rd?.created ? ' since ' + String(rd.created).slice(0, 10) : ''} · ${ct.ok ? ct.certs + ' certs / ' + realSubs.length + ' subs' : 'CT n/a'} · site ${site?.ok ? 'HTTP ' + site.status + ' (' + site.security.grade + ')' : 'unreachable'}`;
+  const summary = `${domain} · A ${dns.a.length || 0} · NS ${dns.ns.length} · MX ${dns.mx.length} · ${rd?.registrar ? rd.registrar.split(',')[0] + (rdapScope ? ` (${rdapScope})` : '') : 'RDAP n/a'}${rd?.created ? ' since ' + String(rd.created).slice(0, 10) : ''} · ${ct.ok ? ct.certs + ' certs / ' + realSubs.length + ' subs' : 'CT n/a'} · site ${site?.ok ? 'HTTP ' + site.status + ' (' + site.security.grade + ')' : 'unreachable'}`;
   return {
     module: 'domain', selector: domain, queryType: 'domain', title: `Domain recon · ${domain}`, summary,
     nodes, links, evidence, findings, pivots,
-    data: { domain, dns, security: sec, rdap: rd ? { source: rdap.source, ...rd } : { ok: false, error: rdap.error }, ct: { ok: ct.ok, certs: ct.certs, subdomains: ct.subdomains, issuers: ct.issuers, firstCert: ct.firstCert, lastCertExpiry: ct.lastCertExpiry, error: ct.error }, website: site },
+    data: { domain, dns, security: sec, rdap: rd ? { source: rdapUsed.source, scope: rdapScope || domain, ...rd } : { ok: false, error: rdap.error }, ct: { ok: ct.ok, certs: ct.certs, subdomains: ct.subdomains, issuers: ct.issuers, firstCert: ct.firstCert, lastCertExpiry: ct.lastCertExpiry, error: ct.error }, website: site },
     ms: Date.now() - started,
   };
 }

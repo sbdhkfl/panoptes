@@ -190,7 +190,8 @@ export function analyzeHeaders(headers) {
 
 /* ----------------------------- entity extraction from HTML ----------------------------- */
 
-const EMAIL_RE = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)+/g;
+// final label must be alphabetic (≥2 chars) so package specs like "lenis@1.1.14" are not scraped as emails
+const EMAIL_RE = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)*\.[a-zA-Z]{2,24}/g;
 const BAD_EMAIL = /\.(png|jpe?g|gif|webp|svg|css|js|woff2?|ttf|ico)$|^(example|test|user|name|email|your|you|someone|info)@(example\.(com|org|net)|domain\.com|email\.com|test\.com)$|@(sentry\.io|wixpress\.com|example\.com|sentry-next\.wixpress\.com|2x\.png|3x\.png)$/i;
 
 export function extractEntities(html, baseUrl = '') {
