@@ -1,0 +1,838 @@
+{
+  "format": "panoptes-case",
+  "version": 1,
+  "id": "example.org",
+  "title": "WEB · https://example.org",
+  "createdAt": "2026-12-30T17:34:35.790Z",
+  "updatedAt": "2026-12-30T17:34:35.792Z",
+  "queryId": "service:https://example.org",
+  "nodes": [
+    {
+      "id": "service:https://example.org",
+      "type": "service",
+      "value": "https://example.org",
+      "label": "https://example.org",
+      "props": {
+        "query": true,
+        "selector": "https://example.org",
+        "module": "web"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 1,
+      "firstSeen": "2026-12-30T17:34:35.790Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "case:example.org",
+      "type": "case",
+      "value": "example.org",
+      "label": "example.org",
+      "props": {
+        "title": "WEB · https://example.org"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T17:34:35.790Z"
+    },
+    {
+      "id": "service:https://example.org/",
+      "type": "service",
+      "value": "https://example.org/",
+      "label": "Example Domain — example.org",
+      "props": {
+        "url": "https://example.org/",
+        "finalUrl": "https://example.org/",
+        "host": "example.org",
+        "status": 200,
+        "title": "Example Domain",
+        "server": "cloudflare",
+        "contentType": "text/html; charset=utf-8",
+        "bytes": 577,
+        "sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+        "ms": 134,
+        "tech": [
+          "Cloudflare"
+        ],
+        "security": {
+          "grade": "E",
+          "score": 0,
+          "missing": [
+            "Strict-Transport-Security",
+            "Content-Security-Policy",
+            "X-Frame-Options / frame-ancestors",
+            "X-Content-Type-Options",
+            "Referrer-Policy",
+            "Permissions-Policy",
+            "Cross-Origin-Opener-Policy"
+          ],
+          "checks": [
+            {
+              "name": "Strict-Transport-Security",
+              "present": false,
+              "detail": "missing",
+              "weight": 15,
+              "advice": "Add HSTS with max-age ≥ 15552000"
+            },
+            {
+              "name": "Content-Security-Policy",
+              "present": false,
+              "detail": "missing",
+              "weight": 20,
+              "advice": "Restrict script-src / object-src"
+            },
+            {
+              "name": "X-Frame-Options / frame-ancestors",
+              "present": false,
+              "detail": "missing",
+              "weight": 10,
+              "advice": "Clickjacking protection"
+            },
+            {
+              "name": "X-Content-Type-Options",
+              "present": false,
+              "detail": "missing",
+              "weight": 10,
+              "advice": "Set to nosniff"
+            },
+            {
+              "name": "Referrer-Policy",
+              "present": false,
+              "detail": "missing",
+              "weight": 10,
+              "advice": "e.g. strict-origin-when-cross-origin"
+            },
+            {
+              "name": "Permissions-Policy",
+              "present": false,
+              "detail": "missing",
+              "weight": 5,
+              "advice": "Restrict camera/microphone/geolocation"
+            },
+            {
+              "name": "Cross-Origin-Opener-Policy",
+              "present": false,
+              "detail": "missing",
+              "weight": 5,
+              "advice": "same-origin"
+            }
+          ]
+        },
+        "favicon": {
+          "url": "https://example.org/favicon.ico",
+          "error": "HTTP 404"
+        },
+        "tls": {
+          "subject": {
+            "CN": "example.org",
+            "O": null,
+            "C": null
+          },
+          "issuer": {
+            "CN": "Cloudflare TLS Issuing ECC CA 3",
+            "O": "SSL Corporation",
+            "C": "US"
+          },
+          "validFrom": "2026-11-24T23:09:04.000Z",
+          "validTo": "2027-02-22T23:13:07.000Z",
+          "daysLeft": 54,
+          "sanCount": 2,
+          "selfSigned": false,
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384"
+        },
+        "wayback": {
+          "available": true,
+          "url": "http://web.archive.org/web/20261224131134/https://example.org/",
+          "timestamp": "20261224131134",
+          "status": "200"
+        },
+        "robots": {
+          "exists": false
+        },
+        "cookies": []
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 1,
+      "firstSeen": "2026-12-30T17:34:35.791Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "domain:example.org",
+      "type": "domain",
+      "value": "example.org",
+      "label": "example.org",
+      "props": {
+        "seenOnWeb": "https://example.org/"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.95,
+      "firstSeen": "2026-12-30T17:34:35.791Z"
+    },
+    {
+      "id": "cert:7e:f9:5f:43:e2:13:a8:1f:6b:3f:47:2e:4a:3b:7e:d7:6e:0c:20:87:99:7c:c2:5a:a9:8a:25:ce:92:e5:b3:11",
+      "type": "cert",
+      "value": "7e:f9:5f:43:e2:13:a8:1f:6b:3f:47:2e:4a:3b:7e:d7:6e:0c:20:87:99:7c:c2:5a:a9:8a:25:ce:92:e5:b3:11",
+      "label": "example.org",
+      "props": {
+        "subject": {
+          "CN": "example.org",
+          "O": null,
+          "C": null
+        },
+        "issuer": {
+          "CN": "Cloudflare TLS Issuing ECC CA 3",
+          "O": "SSL Corporation",
+          "C": "US"
+        },
+        "validFrom": "2026-11-24T23:09:04.000Z",
+        "validTo": "2027-02-22T23:13:07.000Z",
+        "daysLeft": 54,
+        "san": [
+          "example.org",
+          "*.example.org"
+        ],
+        "serial": "2C6C7A465B9B2B874AA4F7414CC688C8",
+        "selfSigned": false,
+        "protocol": "TLSv1.3"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 1,
+      "firstSeen": "2026-12-30T17:34:35.791Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "tech:cloudflare",
+      "type": "tech",
+      "value": "cloudflare",
+      "label": "cloudflare",
+      "props": {
+        "seenOn": "example.org"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T17:34:35.791Z"
+    },
+    {
+      "id": "vuln:missing-hsts",
+      "type": "vuln",
+      "value": "missing-hsts",
+      "label": "[MEDIUM] Missing HTTP Strict-Transport-Security (HSTS)",
+      "props": {
+        "severity": "medium",
+        "score": 5.5,
+        "cwe": "CWE-319",
+        "owasp": "A02:2021",
+        "confidence": 0.7,
+        "category": "web",
+        "evidence": "No Strict-Transport-Security header on https://example.org/",
+        "impact": "First-visit traffic and cookies can be downgraded to plain HTTP (SSL-stripping, session hijack on hostile networks).",
+        "remediation": "Send Strict-Transport-Security: max-age=31536000; includeSubDomains; preload once every subdomain is HTTPS.",
+        "verify": "curl -sI https://example.org | findstr /I strict-transport",
+        "source": "passive"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T17:34:35.791Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "vuln:missing-csp",
+      "type": "vuln",
+      "value": "missing-csp",
+      "label": "[MEDIUM] Missing Content-Security-Policy",
+      "props": {
+        "severity": "medium",
+        "score": 5.5,
+        "cwe": "CWE-1021",
+        "owasp": "A03:2021",
+        "confidence": 0.7,
+        "category": "web",
+        "evidence": "No Content-Security-Policy response header",
+        "impact": "No browser-enforced defence-in-depth against XSS and data exfiltration; any injected script runs with full origin privileges.",
+        "remediation": "Add a restrictive policy, e.g. Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'.",
+        "verify": "curl -sI https://example.org",
+        "source": "passive"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T17:34:35.791Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "vuln:missing-xfo",
+      "type": "vuln",
+      "value": "missing-xfo",
+      "label": "[MEDIUM] Missing clickjacking protection (X-Frame-Options / frame-ancestors)",
+      "props": {
+        "severity": "medium",
+        "score": 5.5,
+        "cwe": "CWE-1021",
+        "owasp": "A05:2021",
+        "confidence": 0.7,
+        "category": "web",
+        "evidence": "Neither X-Frame-Options nor CSP frame-ancestors is set",
+        "impact": "The page can be framed invisibly inside an attacker page to trick users into clicks (clickjacking).",
+        "remediation": "Send X-Frame-Options: DENY (or SAMEORIGIN) and CSP frame-ancestors 'none'.",
+        "verify": "curl -sI https://example.org",
+        "source": "passive"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T17:34:35.791Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "vuln:missing-nosniff",
+      "type": "vuln",
+      "value": "missing-nosniff",
+      "label": "[LOW] Missing X-Content-Type-Options: nosniff",
+      "props": {
+        "severity": "low",
+        "score": 3,
+        "cwe": "CWE-79",
+        "owasp": "A05:2021",
+        "confidence": 0.7,
+        "category": "web",
+        "evidence": "No X-Content-Type-Options: nosniff header",
+        "impact": "Browsers may MIME-sniff uploaded or user-controlled files into executable HTML/JS (content-type confusion XSS).",
+        "remediation": "Send X-Content-Type-Options: nosniff on every response.",
+        "verify": "curl -sI https://example.org",
+        "source": "passive"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T17:34:35.791Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "vuln:missing-referrer-policy",
+      "type": "vuln",
+      "value": "missing-referrer-policy",
+      "label": "[LOW] Missing Referrer-Policy",
+      "props": {
+        "severity": "low",
+        "score": 3,
+        "cwe": "CWE-200",
+        "confidence": 0.7,
+        "category": "web",
+        "evidence": "No Referrer-Policy header",
+        "impact": "Full URLs (which may contain tokens or query parameters) leak to third parties via the Referer header.",
+        "remediation": "Send Referrer-Policy: strict-origin-when-cross-origin (or no-referrer).",
+        "verify": "curl -sI https://example.org",
+        "source": "passive"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T17:34:35.791Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "vuln:missing-permissions-policy",
+      "type": "vuln",
+      "value": "missing-permissions-policy",
+      "label": "[LOW] Missing Permissions-Policy",
+      "props": {
+        "severity": "low",
+        "score": 3,
+        "cwe": "CWE-1021",
+        "confidence": 0.7,
+        "category": "web",
+        "evidence": "No Permissions-Policy header",
+        "impact": "Embedded third-party frames may request camera, microphone, geolocation or payment access.",
+        "remediation": "Send Permissions-Policy: camera=(), microphone=(), geolocation=().",
+        "verify": "curl -sI https://example.org",
+        "source": "passive"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T17:34:35.791Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "vuln:missing-coop",
+      "type": "vuln",
+      "value": "missing-coop",
+      "label": "[LOW] Missing Cross-Origin-Opener-Policy",
+      "props": {
+        "severity": "low",
+        "score": 3,
+        "cwe": "CWE-1021",
+        "confidence": 0.7,
+        "category": "web",
+        "evidence": "No Cross-Origin-Opener-Policy header",
+        "impact": "Pages opened from this site share a browsing-context group with cross-origin openers (window reference / XS-Leak surface).",
+        "remediation": "Send Cross-Origin-Opener-Policy: same-origin.",
+        "verify": "curl -sI https://example.org",
+        "source": "passive"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T17:34:35.792Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "vuln:missing-corp",
+      "type": "vuln",
+      "value": "missing-corp",
+      "label": "[INFO] Missing Cross-Origin-Resource-Policy",
+      "props": {
+        "severity": "info",
+        "score": 0,
+        "cwe": "CWE-1021",
+        "confidence": 0.7,
+        "category": "web",
+        "evidence": "No Cross-Origin-Resource-Policy header",
+        "impact": "Other origins can embed this site's resources (image/script inclusion).",
+        "remediation": "Send Cross-Origin-Resource-Policy: same-origin (or same-site) if the site does not serve third-party assets.",
+        "verify": "curl -sI https://example.org",
+        "source": "passive"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T17:34:35.792Z",
+      "labelExplicit": true
+    }
+  ],
+  "links": [
+    {
+      "key": "case:example.org|service:https://example.org|investigates",
+      "from": "case:example.org",
+      "to": "service:https://example.org",
+      "label": "investigates",
+      "sources": [
+        "web"
+      ],
+      "confidence": 1,
+      "evidence": []
+    },
+    {
+      "key": "service:https://example.org|domain:example.org|hosted on",
+      "from": "service:https://example.org",
+      "to": "domain:example.org",
+      "label": "hosted on",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.95,
+      "evidence": []
+    },
+    {
+      "key": "service:https://example.org|cert:7e:f9:5f:43:e2:13:a8:1f:6b:3f:47:2e:4a:3b:7e:d7:6e:0c:20:87:99:7c:c2:5a:a9:8a:25:ce:92:e5:b3:11|TLS certificate",
+      "from": "service:https://example.org",
+      "to": "cert:7e:f9:5f:43:e2:13:a8:1f:6b:3f:47:2e:4a:3b:7e:d7:6e:0c:20:87:99:7c:c2:5a:a9:8a:25:ce:92:e5:b3:11",
+      "label": "TLS certificate",
+      "sources": [
+        "web"
+      ],
+      "confidence": 1,
+      "evidence": []
+    },
+    {
+      "key": "service:https://example.org|tech:cloudflare|technology",
+      "from": "service:https://example.org",
+      "to": "tech:cloudflare",
+      "label": "technology",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "service:https://example.org|vuln:missing-hsts|vulnerable: medium",
+      "from": "service:https://example.org",
+      "to": "vuln:missing-hsts",
+      "label": "vulnerable: medium",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.7,
+      "evidence": []
+    },
+    {
+      "key": "service:https://example.org|vuln:missing-csp|vulnerable: medium",
+      "from": "service:https://example.org",
+      "to": "vuln:missing-csp",
+      "label": "vulnerable: medium",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.7,
+      "evidence": []
+    },
+    {
+      "key": "service:https://example.org|vuln:missing-xfo|vulnerable: medium",
+      "from": "service:https://example.org",
+      "to": "vuln:missing-xfo",
+      "label": "vulnerable: medium",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.7,
+      "evidence": []
+    },
+    {
+      "key": "service:https://example.org|vuln:missing-nosniff|vulnerable: low",
+      "from": "service:https://example.org",
+      "to": "vuln:missing-nosniff",
+      "label": "vulnerable: low",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.7,
+      "evidence": []
+    },
+    {
+      "key": "service:https://example.org|vuln:missing-referrer-policy|vulnerable: low",
+      "from": "service:https://example.org",
+      "to": "vuln:missing-referrer-policy",
+      "label": "vulnerable: low",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.7,
+      "evidence": []
+    },
+    {
+      "key": "service:https://example.org|vuln:missing-permissions-policy|vulnerable: low",
+      "from": "service:https://example.org",
+      "to": "vuln:missing-permissions-policy",
+      "label": "vulnerable: low",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.7,
+      "evidence": []
+    },
+    {
+      "key": "service:https://example.org|vuln:missing-coop|vulnerable: low",
+      "from": "service:https://example.org",
+      "to": "vuln:missing-coop",
+      "label": "vulnerable: low",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.7,
+      "evidence": []
+    },
+    {
+      "key": "service:https://example.org|vuln:missing-corp|vulnerable: info",
+      "from": "service:https://example.org",
+      "to": "vuln:missing-corp",
+      "label": "vulnerable: info",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.7,
+      "evidence": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev:25ddf2c883e0-1",
+      "tool": "web",
+      "url": "https://example.org/",
+      "note": "HTML of https://example.org/ (HTTP 200)",
+      "sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+      "bytes": 577,
+      "fetchedAt": "2026-12-30T17:34:35.791Z"
+    },
+    {
+      "id": "ev:449be2022504-2",
+      "tool": "web",
+      "url": "headers:https://example.org/",
+      "note": "HTTP response headers",
+      "sha256": "449be202250476bc78b72f4bfad9342d3ae07988c84dac686a3602aa760e4461",
+      "bytes": 387,
+      "fetchedAt": "2026-12-30T17:34:35.791Z"
+    }
+  ],
+  "findings": [
+    {
+      "level": "medium",
+      "title": "[MEDIUM] Missing HTTP Strict-Transport-Security (HSTS) (CWE-319 · A02:2021)",
+      "detail": "No Strict-Transport-Security header on https://example.org/ — First-visit traffic and cookies can be downgraded to plain HTTP (SSL-stripping, session hijack on hostile networks). — Fix: Send Strict-Transport-Security: max-age=31536000; includeSubDomains; preload once every subdomain is HTTPS. — Verify: curl -sI https://example.org | findstr /I strict-transport",
+      "source": "web",
+      "evidence": null,
+      "vuln": {
+        "id": "missing-hsts",
+        "severity": "medium",
+        "score": 5.5,
+        "cwe": "CWE-319",
+        "owasp": "A02:2021",
+        "cve": null,
+        "confidence": 0.7,
+        "evidence": "No Strict-Transport-Security header on https://example.org/",
+        "impact": "First-visit traffic and cookies can be downgraded to plain HTTP (SSL-stripping, session hijack on hostile networks).",
+        "remediation": "Send Strict-Transport-Security: max-age=31536000; includeSubDomains; preload once every subdomain is HTTPS.",
+        "verify": "curl -sI https://example.org | findstr /I strict-transport",
+        "category": "web",
+        "source": "passive"
+      }
+    },
+    {
+      "level": "medium",
+      "title": "[MEDIUM] Missing Content-Security-Policy (CWE-1021 · A03:2021)",
+      "detail": "No Content-Security-Policy response header — No browser-enforced defence-in-depth against XSS and data exfiltration; any injected script runs with full origin privileges. — Fix: Add a restrictive policy, e.g. Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'. — Verify: curl -sI https://example.org",
+      "source": "web",
+      "evidence": null,
+      "vuln": {
+        "id": "missing-csp",
+        "severity": "medium",
+        "score": 5.5,
+        "cwe": "CWE-1021",
+        "owasp": "A03:2021",
+        "cve": null,
+        "confidence": 0.7,
+        "evidence": "No Content-Security-Policy response header",
+        "impact": "No browser-enforced defence-in-depth against XSS and data exfiltration; any injected script runs with full origin privileges.",
+        "remediation": "Add a restrictive policy, e.g. Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'.",
+        "verify": "curl -sI https://example.org",
+        "category": "web",
+        "source": "passive"
+      }
+    },
+    {
+      "level": "medium",
+      "title": "[MEDIUM] Missing clickjacking protection (X-Frame-Options / frame-ancestors) (CWE-1021 · A05:2021)",
+      "detail": "Neither X-Frame-Options nor CSP frame-ancestors is set — The page can be framed invisibly inside an attacker page to trick users into clicks (clickjacking). — Fix: Send X-Frame-Options: DENY (or SAMEORIGIN) and CSP frame-ancestors 'none'. — Verify: curl -sI https://example.org",
+      "source": "web",
+      "evidence": null,
+      "vuln": {
+        "id": "missing-xfo",
+        "severity": "medium",
+        "score": 5.5,
+        "cwe": "CWE-1021",
+        "owasp": "A05:2021",
+        "cve": null,
+        "confidence": 0.7,
+        "evidence": "Neither X-Frame-Options nor CSP frame-ancestors is set",
+        "impact": "The page can be framed invisibly inside an attacker page to trick users into clicks (clickjacking).",
+        "remediation": "Send X-Frame-Options: DENY (or SAMEORIGIN) and CSP frame-ancestors 'none'.",
+        "verify": "curl -sI https://example.org",
+        "category": "web",
+        "source": "passive"
+      }
+    },
+    {
+      "level": "low",
+      "title": "[LOW] Missing X-Content-Type-Options: nosniff (CWE-79 · A05:2021)",
+      "detail": "No X-Content-Type-Options: nosniff header — Browsers may MIME-sniff uploaded or user-controlled files into executable HTML/JS (content-type confusion XSS). — Fix: Send X-Content-Type-Options: nosniff on every response. — Verify: curl -sI https://example.org",
+      "source": "web",
+      "evidence": null,
+      "vuln": {
+        "id": "missing-nosniff",
+        "severity": "low",
+        "score": 3,
+        "cwe": "CWE-79",
+        "owasp": "A05:2021",
+        "cve": null,
+        "confidence": 0.7,
+        "evidence": "No X-Content-Type-Options: nosniff header",
+        "impact": "Browsers may MIME-sniff uploaded or user-controlled files into executable HTML/JS (content-type confusion XSS).",
+        "remediation": "Send X-Content-Type-Options: nosniff on every response.",
+        "verify": "curl -sI https://example.org",
+        "category": "web",
+        "source": "passive"
+      }
+    },
+    {
+      "level": "low",
+      "title": "[LOW] Missing Referrer-Policy (CWE-200)",
+      "detail": "No Referrer-Policy header — Full URLs (which may contain tokens or query parameters) leak to third parties via the Referer header. — Fix: Send Referrer-Policy: strict-origin-when-cross-origin (or no-referrer). — Verify: curl -sI https://example.org",
+      "source": "web",
+      "evidence": null,
+      "vuln": {
+        "id": "missing-referrer-policy",
+        "severity": "low",
+        "score": 3,
+        "cwe": "CWE-200",
+        "owasp": null,
+        "cve": null,
+        "confidence": 0.7,
+        "evidence": "No Referrer-Policy header",
+        "impact": "Full URLs (which may contain tokens or query parameters) leak to third parties via the Referer header.",
+        "remediation": "Send Referrer-Policy: strict-origin-when-cross-origin (or no-referrer).",
+        "verify": "curl -sI https://example.org",
+        "category": "web",
+        "source": "passive"
+      }
+    },
+    {
+      "level": "low",
+      "title": "[LOW] Missing Permissions-Policy (CWE-1021)",
+      "detail": "No Permissions-Policy header — Embedded third-party frames may request camera, microphone, geolocation or payment access. — Fix: Send Permissions-Policy: camera=(), microphone=(), geolocation=(). — Verify: curl -sI https://example.org",
+      "source": "web",
+      "evidence": null,
+      "vuln": {
+        "id": "missing-permissions-policy",
+        "severity": "low",
+        "score": 3,
+        "cwe": "CWE-1021",
+        "owasp": null,
+        "cve": null,
+        "confidence": 0.7,
+        "evidence": "No Permissions-Policy header",
+        "impact": "Embedded third-party frames may request camera, microphone, geolocation or payment access.",
+        "remediation": "Send Permissions-Policy: camera=(), microphone=(), geolocation=().",
+        "verify": "curl -sI https://example.org",
+        "category": "web",
+        "source": "passive"
+      }
+    },
+    {
+      "level": "low",
+      "title": "[LOW] Missing Cross-Origin-Opener-Policy (CWE-1021)",
+      "detail": "No Cross-Origin-Opener-Policy header — Pages opened from this site share a browsing-context group with cross-origin openers (window reference / XS-Leak surface). — Fix: Send Cross-Origin-Opener-Policy: same-origin. — Verify: curl -sI https://example.org",
+      "source": "web",
+      "evidence": null,
+      "vuln": {
+        "id": "missing-coop",
+        "severity": "low",
+        "score": 3,
+        "cwe": "CWE-1021",
+        "owasp": null,
+        "cve": null,
+        "confidence": 0.7,
+        "evidence": "No Cross-Origin-Opener-Policy header",
+        "impact": "Pages opened from this site share a browsing-context group with cross-origin openers (window reference / XS-Leak surface).",
+        "remediation": "Send Cross-Origin-Opener-Policy: same-origin.",
+        "verify": "curl -sI https://example.org",
+        "category": "web",
+        "source": "passive"
+      }
+    },
+    {
+      "level": "info",
+      "title": "[INFO] Missing Cross-Origin-Resource-Policy (CWE-1021)",
+      "detail": "No Cross-Origin-Resource-Policy header — Other origins can embed this site's resources (image/script inclusion). — Fix: Send Cross-Origin-Resource-Policy: same-origin (or same-site) if the site does not serve third-party assets. — Verify: curl -sI https://example.org",
+      "source": "web",
+      "evidence": null,
+      "vuln": {
+        "id": "missing-corp",
+        "severity": "info",
+        "score": 0,
+        "cwe": "CWE-1021",
+        "owasp": null,
+        "cve": null,
+        "confidence": 0.7,
+        "evidence": "No Cross-Origin-Resource-Policy header",
+        "impact": "Other origins can embed this site's resources (image/script inclusion).",
+        "remediation": "Send Cross-Origin-Resource-Policy: same-origin (or same-site) if the site does not serve third-party assets.",
+        "verify": "curl -sI https://example.org",
+        "category": "web",
+        "source": "passive"
+      }
+    },
+    {
+      "level": "info",
+      "title": "Example Domain — HTTP 200 · cloudflare",
+      "detail": "No description meta tag.",
+      "source": "web",
+      "evidence": null
+    },
+    {
+      "level": "medium",
+      "title": "Security headers: grade E (0/100)",
+      "detail": "Missing: Strict-Transport-Security, Content-Security-Policy, X-Frame-Options / frame-ancestors, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, Cross-Origin-Opener-Policy",
+      "source": "web",
+      "evidence": null
+    },
+    {
+      "level": "medium",
+      "title": "Vulnerability assessment: 8 finding(s) — grade D",
+      "detail": "3 medium · 4 low · 1 info · risk score 52/100 (passive analysis only — nothing was attacked).",
+      "source": "web",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Technology stack (1)",
+      "detail": "Cloudflare",
+      "source": "web",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "TLS: SSL Corporation · expires 2027-02-22",
+      "detail": "Subject example.org · 2 SAN entries · TLSv1.3 · TLS_AES_256_GCM_SHA384",
+      "source": "web",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "No robots.txt",
+      "detail": "Crawlers are unrestricted (or the file is blocked/absent).",
+      "source": "web",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Wayback Machine has snapshots",
+      "detail": "Closest snapshot 20261224 — http://web.archive.org/web/20261224131134/https://example.org/",
+      "source": "web",
+      "evidence": null
+    }
+  ],
+  "runs": [
+    {
+      "at": "2026-12-30T17:34:35.792Z",
+      "module": "web",
+      "selector": "https://example.org",
+      "title": "Website teardown · example.org",
+      "summary": "https://example.org/ · HTTP 200 · \"Example Domain\" · headers E (0) · 1 tech · 0 emails · 0 socials · 0 trackers · archived · vulns: 8 vuln(s) 3 medium / 4 low / 1 info · grade D",
+      "ms": 919,
+      "nodesAdded": 12,
+      "evidence": 2
+    }
+  ],
+  "pivots": [
+    {
+      "label": "Domain recon on example.org",
+      "cmd": "panoptes domain example.org",
+      "why": "DNS, RDAP, certificate transparency and subdomains",
+      "source": "web"
+    },
+    {
+      "label": "Open archived snapshot",
+      "cmd": "http://web.archive.org/web/20261224131134/https://example.org/",
+      "why": "Historical version of this page",
+      "source": "web"
+    },
+    {
+      "label": "Security headers reference (OWASP Secure Headers)",
+      "cmd": "https://owasp.org/www-project-secure-headers/",
+      "why": "Missing CSP/HSTS/X-Frame-Options are one config block away from fixed",
+      "source": "web"
+    }
+  ],
+  "tags": []
+}

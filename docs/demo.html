@@ -229,7 +229,7 @@ footer .wrap{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
       <div class="panel result" id="result">
         <div class="empty">
           <b>Live results appear here.</b><br><br>
-          Try <code>https://lenteor.netlify.app</code> or <code>github.com</code> for a website/domain teardown with passive vulnerabilities, <code>torvalds@linux-foundation.org</code> for email accounts &amp; breach exposure, <code>torvalds</code> for a username scan, <code>8.8.8.8</code> for IP intel, <code>48.8584,2.2945</code> for geolocation &amp; sun/shadow, or upload a photo for EXIF/GPS forensics.
+          Try <code>https://example.com</code> or <code>github.com</code> for a website/domain teardown with passive vulnerabilities, <code>torvalds@linux-foundation.org</code> for email accounts &amp; breach exposure, <code>torvalds</code> for a username scan, <code>8.8.8.8</code> for IP intel, <code>48.8584,2.2945</code> for geolocation &amp; sun/shadow, or upload a photo for EXIF/GPS forensics.
         </div>
       </div>
     </div>
@@ -256,7 +256,7 @@ npm test</pre></div>
         <div class="cmdw"><button class="copy">copy</button><pre class="cmd"># local web workbench → http://127.0.0.1:7777
 node bin/panoptes.mjs ui --open</pre></div>
         <div class="cmdw"><button class="copy">copy</button><pre class="cmd"># CLI examples
-node bin/panoptes.mjs web https://lenteor.netlify.app
+node bin/panoptes.mjs web https://example.com
 node bin/panoptes.mjs domain github.com
 node bin/panoptes.mjs email torvalds@linux-foundation.org
 node bin/panoptes.mjs user torvalds
@@ -334,11 +334,11 @@ node bin/panoptes.mjs vulns https://example.com</pre></div>
   var MODS = {
     website: {
       label: 'URL or domain', placeholder: 'https://example.com', hint: 'Fetches the page HTML through a public CORS relay, fingerprints tech/entities and runs passive vulnerability checks plus the host mail posture.',
-      examples: ['https://lenteor.netlify.app', 'https://example.com', 'https://github.com', 'https://info.cern.ch']
+      examples: ['https://example.com', 'https://example.org', 'https://github.com', 'https://info.cern.ch']
     },
     domain: {
       label: 'Domain', placeholder: 'github.com', hint: 'DNS-over-HTTPS (A/AAAA/MX/NS/TXT/CAA), RDAP registration, SPF/DMARC/DKIM/DNSSEC, MX host IPs and mail/DNS vulnerabilities.',
-      examples: ['github.com', 'example.com', 'lenteor.netlify.app', 'linux-foundation.org']
+      examples: ['github.com', 'example.com', 'example.org', 'linux-foundation.org']
     },
     ip: {
       label: 'IPv4 or IPv6 address', placeholder: '8.8.8.8', hint: 'RDAP network owner, ASN/ISP, city geolocation, proxy/VPN flags and reverse DNS.',

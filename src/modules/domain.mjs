@@ -66,7 +66,7 @@ export async function runDomain(input, opts = {}) {
   } catch (e) { site = { ok: false, error: e.message }; }
 
   const nodes = [], links = [], evidence = [], findings = [], pivots = [];
-  // Subdomains (e.g. lenteor.netlify.app) have no RDAP record of their own — fall back to the parent domain's registration.
+  // Subdomains (e.g. app.example.com) have no RDAP record of their own — fall back to the parent domain's registration.
   const labels = domain.split('.');
   let rdapScope = null, rdapUsed = rdap;
   if (!rdap.ok && labels.length > 2) {
