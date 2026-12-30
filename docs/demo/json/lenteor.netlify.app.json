@@ -1,0 +1,1832 @@
+{
+  "format": "panoptes-case",
+  "version": 1,
+  "id": "lenteor.netlify.app",
+  "title": "WEB · https://lenteor.netlify.app",
+  "createdAt": "2026-12-30T15:58:30.593Z",
+  "updatedAt": "2026-12-30T15:58:33.740Z",
+  "queryId": "service:https://lenteor.netlify.app",
+  "nodes": [
+    {
+      "id": "service:https://lenteor.netlify.app",
+      "type": "service",
+      "value": "https://lenteor.netlify.app",
+      "label": "https://lenteor.netlify.app",
+      "props": {
+        "query": true,
+        "selector": "https://lenteor.netlify.app",
+        "module": "web"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 1,
+      "firstSeen": "2026-12-30T15:58:30.594Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "case:lenteor.netlify.app",
+      "type": "case",
+      "value": "lenteor.netlify.app",
+      "label": "lenteor.netlify.app",
+      "props": {
+        "title": "WEB · https://lenteor.netlify.app"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.594Z"
+    },
+    {
+      "id": "service:https://lenteor.netlify.app/",
+      "type": "service",
+      "value": "https://lenteor.netlify.app/",
+      "label": "Lenteor Co — lenteor.netlify.app",
+      "props": {
+        "url": "https://lenteor.netlify.app/",
+        "finalUrl": "https://lenteor.netlify.app/",
+        "host": "lenteor.netlify.app",
+        "status": 200,
+        "title": "Lenteor Co",
+        "description": "Lenteor Co. creates premium websites, UI/UX designs, branding, and digital experiences for creators and businesses worldwide.",
+        "lang": "en",
+        "canonical": "https://lenteor.netlify.app/",
+        "ogImage": "https://lenteor.netlify.app/assets/og-cover.png",
+        "server": "Netlify",
+        "contentType": "text/html; charset=UTF-8",
+        "bytes": 33453,
+        "sha256": "1129b0dec4788572ad74da970311dd2dfdc6655ca30c635148b37b0a722a17f6",
+        "ms": 172,
+        "tech": [
+          "Netlify",
+          "Google Fonts"
+        ],
+        "security": {
+          "grade": "C",
+          "score": 67,
+          "missing": [
+            "Content-Security-Policy",
+            "Cross-Origin-Opener-Policy"
+          ],
+          "checks": [
+            {
+              "name": "Strict-Transport-Security",
+              "present": true,
+              "detail": "max-age=31536000; includeSubDomains; preload",
+              "weight": 15,
+              "advice": "Add HSTS with max-age ≥ 15552000"
+            },
+            {
+              "name": "Content-Security-Policy",
+              "present": false,
+              "detail": "missing",
+              "weight": 20,
+              "advice": "Restrict script-src / object-src"
+            },
+            {
+              "name": "X-Frame-Options / frame-ancestors",
+              "present": true,
+              "detail": "DENY",
+              "weight": 10,
+              "advice": "Clickjacking protection"
+            },
+            {
+              "name": "X-Content-Type-Options",
+              "present": true,
+              "detail": "nosniff",
+              "weight": 10,
+              "advice": "Set to nosniff"
+            },
+            {
+              "name": "Referrer-Policy",
+              "present": true,
+              "detail": "strict-origin-when-cross-origin",
+              "weight": 10,
+              "advice": "e.g. strict-origin-when-cross-origin"
+            },
+            {
+              "name": "Permissions-Policy",
+              "present": true,
+              "detail": "present",
+              "weight": 5,
+              "advice": "Restrict camera/microphone/geolocation"
+            },
+            {
+              "name": "Cross-Origin-Opener-Policy",
+              "present": false,
+              "detail": "missing",
+              "weight": 5,
+              "advice": "same-origin"
+            }
+          ]
+        },
+        "favicon": {
+          "url": "https://lenteor.netlify.app/assets/favicon-32.png",
+          "bytes": 620,
+          "sha256": "625ec9c06c6210de0cd83ddabd444c3f55a7373076632986ad91333c455b43ce",
+          "hash": -1380571271,
+          "contentType": "image/png"
+        },
+        "tls": {
+          "subject": {
+            "CN": "*.netlify.app",
+            "O": "Netlify, Inc",
+            "C": "US"
+          },
+          "issuer": {
+            "CN": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+            "O": "DigiCert Inc",
+            "C": "US"
+          },
+          "validFrom": "2026-02-16T00:00:00.000Z",
+          "validTo": "2027-03-19T23:59:59.000Z",
+          "daysLeft": 79,
+          "sanCount": 2,
+          "selfSigned": false,
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_128_GCM_SHA256"
+        },
+        "robots": {
+          "exists": true,
+          "disallow": 0,
+          "allow": 1,
+          "sitemaps": [
+            "https://lenteor.netlify.app/sitemap.xml"
+          ],
+          "interesting": [],
+          "sensitiveExposed": []
+        },
+        "sitemap": {
+          "isIndex": false,
+          "count": 1,
+          "sample": [
+            "https://lenteor.netlify.app/"
+          ]
+        },
+        "cookies": []
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 1,
+      "firstSeen": "2026-12-30T15:58:30.595Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "domain:lenteor.netlify.app",
+      "type": "domain",
+      "value": "lenteor.netlify.app",
+      "label": "lenteor.netlify.app",
+      "props": {
+        "seenOnWeb": "https://lenteor.netlify.app/",
+        "domain": "lenteor.netlify.app",
+        "a": [
+          "98.84.224.111",
+          "18.208.88.157"
+        ],
+        "aaaa": [
+          "2600:1f18:16e:df01::258",
+          "2600:1f18:16e:df01::259"
+        ],
+        "mx": [],
+        "ns": [],
+        "txt": [],
+        "caa": [],
+        "cname": [],
+        "registrar": "Name.com, Inc.",
+        "registrarAbuseEmail": "abuse@name.com",
+        "created": "2018-05-08T22:48:05.787Z",
+        "updated": "2026-06-22T22:48:05.787Z",
+        "expires": "2031-05-08T22:48:05.787Z",
+        "statuses": [
+          "client transfer prohibited"
+        ],
+        "nameservers": [
+          "dns1.p01.nsone.net",
+          "dns2.p01.nsone.net",
+          "dns3.p01.nsone.net",
+          "dns4.p01.nsone.net"
+        ],
+        "dnssec": false,
+        "rdapScope": "netlify.app",
+        "emailSecurity": {
+          "spf": null,
+          "spfAll": null,
+          "dmarc": null,
+          "dmarcRaw": null,
+          "dkimSelectors": [],
+          "dkim": [],
+          "dnssec": false,
+          "score": 0
+        },
+        "subdomains": [],
+        "wildcardCert": [],
+        "website": {
+          "url": "https://lenteor.netlify.app/",
+          "finalUrl": "https://lenteor.netlify.app/",
+          "status": 200,
+          "title": "Lenteor Co",
+          "description": "Lenteor Co. creates premium websites, UI/UX designs, branding, and digital experiences for creators and businesses worldwide.",
+          "server": "Netlify",
+          "poweredBy": null,
+          "tech": [
+            "Netlify",
+            "Google Fonts"
+          ],
+          "security": {
+            "grade": "C",
+            "score": 67,
+            "missing": [
+              "Content-Security-Policy",
+              "Cross-Origin-Opener-Policy"
+            ]
+          },
+          "favicon": -1380571271,
+          "tls": {
+            "subject": {
+              "CN": "*.netlify.app",
+              "O": "Netlify, Inc",
+              "C": "US"
+            },
+            "issuer": {
+              "CN": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+              "O": "DigiCert Inc",
+              "C": "US"
+            },
+            "validTo": "2027-03-19T23:59:59.000Z",
+            "daysLeft": 79,
+            "sanCount": 2,
+            "selfSigned": false
+          },
+          "wayback": null,
+          "robots": {
+            "disallow": 0,
+            "interesting": []
+          },
+          "sitemap": {
+            "count": 1,
+            "isIndex": false
+          },
+          "vulns": [
+            {
+              "id": "missing-csp",
+              "title": "Missing Content-Security-Policy",
+              "severity": "medium",
+              "score": 5.5,
+              "cwe": "CWE-1021",
+              "owasp": "A03:2021",
+              "cve": null,
+              "confidence": 0.7,
+              "evidence": "No Content-Security-Policy response header",
+              "impact": "No browser-enforced defence-in-depth against XSS and data exfiltration; any injected script runs with full origin privileges.",
+              "remediation": "Add a restrictive policy, e.g. Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'.",
+              "verify": "curl -sI https://lenteor.netlify.app",
+              "category": "web",
+              "source": "passive"
+            },
+            {
+              "id": "missing-coop",
+              "title": "Missing Cross-Origin-Opener-Policy",
+              "severity": "low",
+              "score": 3,
+              "cwe": "CWE-1021",
+              "owasp": null,
+              "cve": null,
+              "confidence": 0.7,
+              "evidence": "No Cross-Origin-Opener-Policy header",
+              "impact": "Pages opened from this site share a browsing-context group with cross-origin openers (window reference / XS-Leak surface).",
+              "remediation": "Send Cross-Origin-Opener-Policy: same-origin.",
+              "verify": "curl -sI https://lenteor.netlify.app",
+              "category": "web",
+              "source": "passive"
+            },
+            {
+              "id": "missing-corp",
+              "title": "Missing Cross-Origin-Resource-Policy",
+              "severity": "info",
+              "score": 0,
+              "cwe": "CWE-1021",
+              "owasp": null,
+              "cve": null,
+              "confidence": 0.7,
+              "evidence": "No Cross-Origin-Resource-Policy header",
+              "impact": "Other origins can embed this site's resources (image/script inclusion).",
+              "remediation": "Send Cross-Origin-Resource-Policy: same-origin (or same-site) if the site does not serve third-party assets.",
+              "verify": "curl -sI https://lenteor.netlify.app",
+              "category": "web",
+              "source": "passive"
+            },
+            {
+              "id": "no-dnssec",
+              "title": "DNSSEC not detected",
+              "severity": "low",
+              "score": 3,
+              "cwe": "CWE-350",
+              "owasp": null,
+              "cve": null,
+              "confidence": 0.7,
+              "evidence": "No AD flag on the DNS response",
+              "impact": "DNS answers can be spoofed/cache-poisoned without detection.",
+              "remediation": "Sign the zone (DS record at the registrar) if the registrar/TLD supports it.",
+              "verify": "dig +dnssec <domain> NS",
+              "category": "web",
+              "source": "passive"
+            }
+          ],
+          "vulnSummary": {
+            "total": 4,
+            "by": {
+              "critical": 0,
+              "high": 0,
+              "medium": 1,
+              "low": 2,
+              "info": 1
+            },
+            "weighted": 5,
+            "grade": "C",
+            "riskScore": 20
+          }
+        }
+      },
+      "sources": [
+        "web",
+        "domain"
+      ],
+      "confidence": 1,
+      "firstSeen": "2026-12-30T15:58:30.595Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "cert:bc:3a:81:34:c2:1a:84:2e:64:ea:34:d4:88:82:6d:d2:ba:50:f5:9a:3b:cb:ae:d1:e6:b7:1a:42:42:de:14:78",
+      "type": "cert",
+      "value": "bc:3a:81:34:c2:1a:84:2e:64:ea:34:d4:88:82:6d:d2:ba:50:f5:9a:3b:cb:ae:d1:e6:b7:1a:42:42:de:14:78",
+      "label": "*.netlify.app",
+      "props": {
+        "subject": {
+          "CN": "*.netlify.app",
+          "O": "Netlify, Inc",
+          "C": "US"
+        },
+        "issuer": {
+          "CN": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "O": "DigiCert Inc",
+          "C": "US"
+        },
+        "validFrom": "2026-02-16T00:00:00.000Z",
+        "validTo": "2027-03-19T23:59:59.000Z",
+        "daysLeft": 79,
+        "san": [
+          "*.netlify.app",
+          "netlify.app"
+        ],
+        "serial": "0CD5D0AFB0611B5BD9D692535C0CA7C4",
+        "selfSigned": false,
+        "protocol": "TLSv1.3",
+        "sanCount": 2,
+        "cipher": "TLS_AES_128_GCM_SHA256"
+      },
+      "sources": [
+        "web",
+        "domain"
+      ],
+      "confidence": 1,
+      "firstSeen": "2026-12-30T15:58:30.595Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "tech:netlify",
+      "type": "tech",
+      "value": "netlify",
+      "label": "netlify",
+      "props": {
+        "seenOn": "lenteor.netlify.app"
+      },
+      "sources": [
+        "web",
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.595Z"
+    },
+    {
+      "id": "tech:google fonts",
+      "type": "tech",
+      "value": "google fonts",
+      "label": "google fonts",
+      "props": {
+        "seenOn": "lenteor.netlify.app"
+      },
+      "sources": [
+        "web",
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.595Z"
+    },
+    {
+      "id": "email:lenteor@gmail.com",
+      "type": "email",
+      "value": "lenteor@gmail.com",
+      "label": "lenteor@gmail.com",
+      "props": {
+        "seenOn": "lenteor.netlify.app",
+        "source": "web-scrape"
+      },
+      "sources": [
+        "web",
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z"
+    },
+    {
+      "id": "account:instagram:lenteorr",
+      "type": "account",
+      "value": "instagram:lenteorr",
+      "label": "Instagram · lenteorr",
+      "props": {
+        "site": "Instagram",
+        "handle": "lenteorr",
+        "url": "https://www.instagram.com/lenteorr",
+        "seenOn": "lenteor.netlify.app"
+      },
+      "sources": [
+        "web",
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "handle:lenteorr",
+      "type": "handle",
+      "value": "lenteorr",
+      "label": "lenteorr",
+      "props": {
+        "platform": "Instagram",
+        "url": "https://www.instagram.com/lenteorr",
+        "seenOn": "lenteor.netlify.app"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z"
+    },
+    {
+      "id": "account:youtube:lenteor",
+      "type": "account",
+      "value": "youtube:lenteor",
+      "label": "YouTube · Lenteor",
+      "props": {
+        "site": "YouTube",
+        "handle": "Lenteor",
+        "url": "https://www.youtube.com/@Lenteor",
+        "seenOn": "lenteor.netlify.app"
+      },
+      "sources": [
+        "web",
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "handle:lenteor",
+      "type": "handle",
+      "value": "lenteor",
+      "label": "lenteor",
+      "props": {
+        "platform": "YouTube",
+        "url": "https://www.youtube.com/@Lenteor",
+        "seenOn": "lenteor.netlify.app"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z"
+    },
+    {
+      "id": "account:tiktok:lenteor",
+      "type": "account",
+      "value": "tiktok:lenteor",
+      "label": "TikTok · lenteor",
+      "props": {
+        "site": "TikTok",
+        "handle": "lenteor",
+        "url": "https://www.tiktok.com/@lenteor",
+        "seenOn": "lenteor.netlify.app"
+      },
+      "sources": [
+        "web",
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:mastodon:lenteor",
+      "type": "account",
+      "value": "mastodon:lenteor",
+      "label": "Mastodon · lenteor",
+      "props": {
+        "site": "Mastodon",
+        "handle": "lenteor",
+        "url": "https://www.tiktok.com/@lenteor",
+        "seenOn": "lenteor.netlify.app"
+      },
+      "sources": [
+        "web",
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "domain:netlify.new",
+      "type": "domain",
+      "value": "netlify.new",
+      "label": "netlify.new",
+      "props": {
+        "linkedFrom": "lenteor.netlify.app"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z"
+    },
+    {
+      "id": "domain:schema.org",
+      "type": "domain",
+      "value": "schema.org",
+      "label": "schema.org",
+      "props": {
+        "linkedFrom": "lenteor.netlify.app"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z"
+    },
+    {
+      "id": "domain:instagram.com",
+      "type": "domain",
+      "value": "instagram.com",
+      "label": "instagram.com",
+      "props": {
+        "linkedFrom": "lenteor.netlify.app"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z"
+    },
+    {
+      "id": "domain:tiktok.com",
+      "type": "domain",
+      "value": "tiktok.com",
+      "label": "tiktok.com",
+      "props": {
+        "linkedFrom": "lenteor.netlify.app"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z"
+    },
+    {
+      "id": "domain:youtube.com",
+      "type": "domain",
+      "value": "youtube.com",
+      "label": "youtube.com",
+      "props": {
+        "linkedFrom": "lenteor.netlify.app"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z"
+    },
+    {
+      "id": "domain:fonts.googleapis.com",
+      "type": "domain",
+      "value": "fonts.googleapis.com",
+      "label": "fonts.googleapis.com",
+      "props": {
+        "linkedFrom": "lenteor.netlify.app"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z"
+    },
+    {
+      "id": "domain:fonts.gstatic.com",
+      "type": "domain",
+      "value": "fonts.gstatic.com",
+      "label": "fonts.gstatic.com",
+      "props": {
+        "linkedFrom": "lenteor.netlify.app"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z"
+    },
+    {
+      "id": "domain:api.fontshare.com",
+      "type": "domain",
+      "value": "api.fontshare.com",
+      "label": "api.fontshare.com",
+      "props": {
+        "linkedFrom": "lenteor.netlify.app"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z"
+    },
+    {
+      "id": "domain:forms.gle",
+      "type": "domain",
+      "value": "forms.gle",
+      "label": "forms.gle",
+      "props": {
+        "linkedFrom": "lenteor.netlify.app"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z"
+    },
+    {
+      "id": "domain:docs.google.com",
+      "type": "domain",
+      "value": "docs.google.com",
+      "label": "docs.google.com",
+      "props": {
+        "linkedFrom": "lenteor.netlify.app"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z"
+    },
+    {
+      "id": "domain:wa.me",
+      "type": "domain",
+      "value": "wa.me",
+      "label": "wa.me",
+      "props": {
+        "linkedFrom": "lenteor.netlify.app"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z"
+    },
+    {
+      "id": "domain:unpkg.com",
+      "type": "domain",
+      "value": "unpkg.com",
+      "label": "unpkg.com",
+      "props": {
+        "linkedFrom": "lenteor.netlify.app"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z"
+    },
+    {
+      "id": "domain:cdnjs.cloudflare.com",
+      "type": "domain",
+      "value": "cdnjs.cloudflare.com",
+      "label": "cdnjs.cloudflare.com",
+      "props": {
+        "linkedFrom": "lenteor.netlify.app"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z"
+    },
+    {
+      "id": "vuln:missing-csp",
+      "type": "vuln",
+      "value": "missing-csp",
+      "label": "[MEDIUM] Missing Content-Security-Policy",
+      "props": {
+        "severity": "medium",
+        "score": 5.5,
+        "cwe": "CWE-1021",
+        "owasp": "A03:2021",
+        "confidence": 0.7,
+        "category": "web",
+        "evidence": "No Content-Security-Policy response header",
+        "impact": "No browser-enforced defence-in-depth against XSS and data exfiltration; any injected script runs with full origin privileges.",
+        "remediation": "Add a restrictive policy, e.g. Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'.",
+        "verify": "curl -sI https://lenteor.netlify.app",
+        "source": "passive"
+      },
+      "sources": [
+        "web",
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "vuln:missing-coop",
+      "type": "vuln",
+      "value": "missing-coop",
+      "label": "[LOW] Missing Cross-Origin-Opener-Policy",
+      "props": {
+        "severity": "low",
+        "score": 3,
+        "cwe": "CWE-1021",
+        "confidence": 0.7,
+        "category": "web",
+        "evidence": "No Cross-Origin-Opener-Policy header",
+        "impact": "Pages opened from this site share a browsing-context group with cross-origin openers (window reference / XS-Leak surface).",
+        "remediation": "Send Cross-Origin-Opener-Policy: same-origin.",
+        "verify": "curl -sI https://lenteor.netlify.app",
+        "source": "passive"
+      },
+      "sources": [
+        "web",
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "vuln:missing-corp",
+      "type": "vuln",
+      "value": "missing-corp",
+      "label": "[INFO] Missing Cross-Origin-Resource-Policy",
+      "props": {
+        "severity": "info",
+        "score": 0,
+        "cwe": "CWE-1021",
+        "confidence": 0.7,
+        "category": "web",
+        "evidence": "No Cross-Origin-Resource-Policy header",
+        "impact": "Other origins can embed this site's resources (image/script inclusion).",
+        "remediation": "Send Cross-Origin-Resource-Policy: same-origin (or same-site) if the site does not serve third-party assets.",
+        "verify": "curl -sI https://lenteor.netlify.app",
+        "source": "passive"
+      },
+      "sources": [
+        "web",
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "vuln:scripts-no-sri",
+      "type": "vuln",
+      "value": "scripts-no-sri",
+      "label": "[LOW] 3 third-party script(s) without Subresource Integrity",
+      "props": {
+        "severity": "low",
+        "score": 3,
+        "cwe": "CWE-353",
+        "confidence": 0.7,
+        "category": "web",
+        "evidence": "https://unpkg.com/lenis@1.1.14/dist/lenis.min.js, https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js, https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js",
+        "impact": "If the CDN or third-party host is compromised, it can inject arbitrary JavaScript into every visitor.",
+        "remediation": "Add integrity=\"sha384-…\" crossorigin=\"anonymous\" to external scripts or self-host them.",
+        "verify": "Inspect <script src> tags for the integrity attribute.",
+        "source": "passive"
+      },
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:30.596Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "ip:98.84.224.111",
+      "type": "ip",
+      "value": "98.84.224.111",
+      "label": "98.84.224.111",
+      "props": {
+        "resolvedFrom": "lenteor.netlify.app",
+        "record": "A"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:33.738Z"
+    },
+    {
+      "id": "ip:18.208.88.157",
+      "type": "ip",
+      "value": "18.208.88.157",
+      "label": "18.208.88.157",
+      "props": {
+        "resolvedFrom": "lenteor.netlify.app",
+        "record": "A"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:33.738Z"
+    },
+    {
+      "id": "ip:2600:1f18:16e:df01::258",
+      "type": "ip",
+      "value": "2600:1f18:16e:df01::258",
+      "label": "2600:1f18:16e:df01::258",
+      "props": {
+        "resolvedFrom": "lenteor.netlify.app",
+        "record": "AAAA"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:33.738Z"
+    },
+    {
+      "id": "ip:2600:1f18:16e:df01::259",
+      "type": "ip",
+      "value": "2600:1f18:16e:df01::259",
+      "label": "2600:1f18:16e:df01::259",
+      "props": {
+        "resolvedFrom": "lenteor.netlify.app",
+        "record": "AAAA"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:33.738Z"
+    },
+    {
+      "id": "org:name.com, inc.",
+      "type": "org",
+      "value": "name.com, inc.",
+      "label": "Name.com, Inc.",
+      "props": {
+        "role": "registrar",
+        "handle": "625",
+        "abuseEmail": "abuse@name.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.95,
+      "firstSeen": "2026-12-30T15:58:33.738Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "vuln:no-dnssec",
+      "type": "vuln",
+      "value": "no-dnssec",
+      "label": "[LOW] DNSSEC not detected",
+      "props": {
+        "severity": "low",
+        "score": 3,
+        "cwe": "CWE-350",
+        "confidence": 0.7,
+        "category": "web",
+        "evidence": "No AD flag on the DNS response",
+        "impact": "DNS answers can be spoofed/cache-poisoned without detection.",
+        "remediation": "Sign the zone (DS record at the registrar) if the registrar/TLD supports it.",
+        "verify": "dig +dnssec <domain> NS",
+        "source": "passive"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:33.739Z",
+      "labelExplicit": true
+    }
+  ],
+  "links": [
+    {
+      "key": "case:lenteor.netlify.app|service:https://lenteor.netlify.app|investigates",
+      "from": "case:lenteor.netlify.app",
+      "to": "service:https://lenteor.netlify.app",
+      "label": "investigates",
+      "sources": [
+        "web"
+      ],
+      "confidence": 1,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|domain:lenteor.netlify.app|hosted on",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "domain:lenteor.netlify.app",
+      "label": "hosted on",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.95,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|cert:bc:3a:81:34:c2:1a:84:2e:64:ea:34:d4:88:82:6d:d2:ba:50:f5:9a:3b:cb:ae:d1:e6:b7:1a:42:42:de:14:78|TLS certificate",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "cert:bc:3a:81:34:c2:1a:84:2e:64:ea:34:d4:88:82:6d:d2:ba:50:f5:9a:3b:cb:ae:d1:e6:b7:1a:42:42:de:14:78",
+      "label": "TLS certificate",
+      "sources": [
+        "web",
+        "domain"
+      ],
+      "confidence": 1,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|tech:netlify|technology",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "tech:netlify",
+      "label": "technology",
+      "sources": [
+        "web",
+        "domain"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|tech:google fonts|technology",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "tech:google fonts",
+      "label": "technology",
+      "sources": [
+        "web",
+        "domain"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|email:lenteor@gmail.com|email on website",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "email:lenteor@gmail.com",
+      "label": "email on website",
+      "sources": [
+        "web",
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|account:instagram:lenteorr|social profile link",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "account:instagram:lenteorr",
+      "label": "social profile link",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|handle:lenteorr|Instagram handle",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "handle:lenteorr",
+      "label": "Instagram handle",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.7,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|account:youtube:lenteor|social profile link",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "account:youtube:lenteor",
+      "label": "social profile link",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|handle:lenteor|YouTube handle",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "handle:lenteor",
+      "label": "YouTube handle",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.7,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|account:tiktok:lenteor|social profile link",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "account:tiktok:lenteor",
+      "label": "social profile link",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|account:mastodon:lenteor|social profile link",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "account:mastodon:lenteor",
+      "label": "social profile link",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|domain:netlify.new|links out to",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "domain:netlify.new",
+      "label": "links out to",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.6,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|domain:schema.org|links out to",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "domain:schema.org",
+      "label": "links out to",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.6,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|domain:instagram.com|links out to",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "domain:instagram.com",
+      "label": "links out to",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.6,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|domain:tiktok.com|links out to",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "domain:tiktok.com",
+      "label": "links out to",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.6,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|domain:youtube.com|links out to",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "domain:youtube.com",
+      "label": "links out to",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.6,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|domain:fonts.googleapis.com|links out to",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "domain:fonts.googleapis.com",
+      "label": "links out to",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.6,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|domain:fonts.gstatic.com|links out to",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "domain:fonts.gstatic.com",
+      "label": "links out to",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.6,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|domain:api.fontshare.com|links out to",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "domain:api.fontshare.com",
+      "label": "links out to",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.6,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|domain:forms.gle|links out to",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "domain:forms.gle",
+      "label": "links out to",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.6,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|domain:docs.google.com|links out to",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "domain:docs.google.com",
+      "label": "links out to",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.6,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|domain:wa.me|links out to",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "domain:wa.me",
+      "label": "links out to",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.6,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|domain:unpkg.com|links out to",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "domain:unpkg.com",
+      "label": "links out to",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.6,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|domain:cdnjs.cloudflare.com|links out to",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "domain:cdnjs.cloudflare.com",
+      "label": "links out to",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.6,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|vuln:missing-csp|vulnerable: medium",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "vuln:missing-csp",
+      "label": "vulnerable: medium",
+      "sources": [
+        "web",
+        "domain"
+      ],
+      "confidence": 0.7,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|vuln:missing-coop|vulnerable: low",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "vuln:missing-coop",
+      "label": "vulnerable: low",
+      "sources": [
+        "web",
+        "domain"
+      ],
+      "confidence": 0.7,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|vuln:missing-corp|vulnerable: info",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "vuln:missing-corp",
+      "label": "vulnerable: info",
+      "sources": [
+        "web",
+        "domain"
+      ],
+      "confidence": 0.7,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|vuln:scripts-no-sri|vulnerable: low",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "vuln:scripts-no-sri",
+      "label": "vulnerable: low",
+      "sources": [
+        "web"
+      ],
+      "confidence": 0.7,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|ip:98.84.224.111|A record",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "ip:98.84.224.111",
+      "label": "A record",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|ip:18.208.88.157|A record",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "ip:18.208.88.157",
+      "label": "A record",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|ip:2600:1f18:16e:df01::258|AAAA record",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "ip:2600:1f18:16e:df01::258",
+      "label": "AAAA record",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|ip:2600:1f18:16e:df01::259|AAAA record",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "ip:2600:1f18:16e:df01::259",
+      "label": "AAAA record",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|org:name.com, inc.|registrar",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "org:name.com, inc.",
+      "label": "registrar",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.95,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|account:instagram:lenteorr|social link",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "account:instagram:lenteorr",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|account:youtube:lenteor|social link",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "account:youtube:lenteor",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|account:tiktok:lenteor|social link",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "account:tiktok:lenteor",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|account:mastodon:lenteor|social link",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "account:mastodon:lenteor",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "service:https://lenteor.netlify.app|vuln:no-dnssec|vulnerable: low",
+      "from": "service:https://lenteor.netlify.app",
+      "to": "vuln:no-dnssec",
+      "label": "vulnerable: low",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.7,
+      "evidence": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev:1129b0dec478-1",
+      "tool": "web",
+      "url": "https://lenteor.netlify.app/",
+      "note": "HTML of https://lenteor.netlify.app/ (HTTP 200)",
+      "sha256": "1129b0dec4788572ad74da970311dd2dfdc6655ca30c635148b37b0a722a17f6",
+      "bytes": 33453,
+      "fetchedAt": "2026-12-30T15:58:30.595Z"
+    },
+    {
+      "id": "ev:625ec9c06c62-2",
+      "tool": "web",
+      "url": "https://lenteor.netlify.app/assets/favicon-32.png",
+      "note": "favicon mmh3=-1380571271",
+      "sha256": "625ec9c06c6210de0cd83ddabd444c3f55a7373076632986ad91333c455b43ce",
+      "bytes": 620,
+      "fetchedAt": "2026-12-30T15:58:30.595Z"
+    },
+    {
+      "id": "ev:3af4e16d989c-3",
+      "tool": "web",
+      "url": "headers:https://lenteor.netlify.app/",
+      "note": "HTTP response headers",
+      "sha256": "3af4e16d989c38f52ab5a7cbbbbf39b5ecb5da91e71f88086ebf1c47b4dcf44f",
+      "bytes": 683,
+      "fetchedAt": "2026-12-30T15:58:30.595Z"
+    },
+    {
+      "id": "ev:ff28f5dda29c-4",
+      "tool": "web",
+      "url": "https://lenteor.netlify.app/robots.txt",
+      "note": "robots.txt",
+      "sha256": "ff28f5dda29c519843f5a67cd415ee518ae02f303711413e06853cd6be1323c7",
+      "bytes": 73,
+      "fetchedAt": "2026-12-30T15:58:30.595Z"
+    },
+    {
+      "id": "ev:1129b0dec478-5",
+      "tool": "domain",
+      "url": "https://lenteor.netlify.app/",
+      "note": "homepage of lenteor.netlify.app (HTTP 200)",
+      "sha256": "1129b0dec4788572ad74da970311dd2dfdc6655ca30c635148b37b0a722a17f6",
+      "bytes": 33453,
+      "fetchedAt": "2026-12-30T15:58:33.737Z"
+    },
+    {
+      "id": "ev:2d52f980648b-6",
+      "tool": "domain",
+      "url": "https://pubapi.registry.google/rdap/domain/netlify.app",
+      "note": "RDAP domain object for netlify.app",
+      "sha256": "2d52f980648b1fbc637be772952aeb1125c03e345f11af7be5959226040eca4d",
+      "bytes": 6714,
+      "fetchedAt": "2026-12-30T15:58:33.737Z"
+    },
+    {
+      "id": "ev:eccb7e43feec-7",
+      "tool": "domain",
+      "url": "dns:lenteor.netlify.app",
+      "note": "DNS records + email security snapshot",
+      "sha256": "eccb7e43feec73570de8f2a56c0e33ac338f40a9f684a75c3b72e5b60a60f425",
+      "bytes": 425,
+      "fetchedAt": "2026-12-30T15:58:33.737Z"
+    }
+  ],
+  "findings": [
+    {
+      "level": "medium",
+      "title": "[MEDIUM] Missing Content-Security-Policy (CWE-1021 · A03:2021)",
+      "detail": "No Content-Security-Policy response header — No browser-enforced defence-in-depth against XSS and data exfiltration; any injected script runs with full origin privileges. — Fix: Add a restrictive policy, e.g. Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'. — Verify: curl -sI https://lenteor.netlify.app",
+      "source": "web",
+      "evidence": null,
+      "vuln": {
+        "id": "missing-csp",
+        "severity": "medium",
+        "score": 5.5,
+        "cwe": "CWE-1021",
+        "owasp": "A03:2021",
+        "cve": null,
+        "confidence": 0.7,
+        "evidence": "No Content-Security-Policy response header",
+        "impact": "No browser-enforced defence-in-depth against XSS and data exfiltration; any injected script runs with full origin privileges.",
+        "remediation": "Add a restrictive policy, e.g. Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'.",
+        "verify": "curl -sI https://lenteor.netlify.app",
+        "category": "web",
+        "source": "passive"
+      }
+    },
+    {
+      "level": "low",
+      "title": "[LOW] Missing Cross-Origin-Opener-Policy (CWE-1021)",
+      "detail": "No Cross-Origin-Opener-Policy header — Pages opened from this site share a browsing-context group with cross-origin openers (window reference / XS-Leak surface). — Fix: Send Cross-Origin-Opener-Policy: same-origin. — Verify: curl -sI https://lenteor.netlify.app",
+      "source": "web",
+      "evidence": null,
+      "vuln": {
+        "id": "missing-coop",
+        "severity": "low",
+        "score": 3,
+        "cwe": "CWE-1021",
+        "owasp": null,
+        "cve": null,
+        "confidence": 0.7,
+        "evidence": "No Cross-Origin-Opener-Policy header",
+        "impact": "Pages opened from this site share a browsing-context group with cross-origin openers (window reference / XS-Leak surface).",
+        "remediation": "Send Cross-Origin-Opener-Policy: same-origin.",
+        "verify": "curl -sI https://lenteor.netlify.app",
+        "category": "web",
+        "source": "passive"
+      }
+    },
+    {
+      "level": "info",
+      "title": "[INFO] Missing Cross-Origin-Resource-Policy (CWE-1021)",
+      "detail": "No Cross-Origin-Resource-Policy header — Other origins can embed this site's resources (image/script inclusion). — Fix: Send Cross-Origin-Resource-Policy: same-origin (or same-site) if the site does not serve third-party assets. — Verify: curl -sI https://lenteor.netlify.app",
+      "source": "web",
+      "evidence": null,
+      "vuln": {
+        "id": "missing-corp",
+        "severity": "info",
+        "score": 0,
+        "cwe": "CWE-1021",
+        "owasp": null,
+        "cve": null,
+        "confidence": 0.7,
+        "evidence": "No Cross-Origin-Resource-Policy header",
+        "impact": "Other origins can embed this site's resources (image/script inclusion).",
+        "remediation": "Send Cross-Origin-Resource-Policy: same-origin (or same-site) if the site does not serve third-party assets.",
+        "verify": "curl -sI https://lenteor.netlify.app",
+        "category": "web",
+        "source": "passive"
+      }
+    },
+    {
+      "level": "low",
+      "title": "[LOW] 3 third-party script(s) without Subresource Integrity (CWE-353)",
+      "detail": "https://unpkg.com/lenis@1.1.14/dist/lenis.min.js, https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js, https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js — If the CDN or third-party host is compromised, it can inject arbitrary JavaScript into every visitor. — Fix: Add integrity=\"sha384-…\" crossorigin=\"anonymous\" to external scripts or self-host them. — Verify: Inspect <script src> tags for the integrity attribute.",
+      "source": "web",
+      "evidence": null,
+      "vuln": {
+        "id": "scripts-no-sri",
+        "severity": "low",
+        "score": 3,
+        "cwe": "CWE-353",
+        "owasp": null,
+        "cve": null,
+        "confidence": 0.7,
+        "evidence": "https://unpkg.com/lenis@1.1.14/dist/lenis.min.js, https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js, https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js",
+        "impact": "If the CDN or third-party host is compromised, it can inject arbitrary JavaScript into every visitor.",
+        "remediation": "Add integrity=\"sha384-…\" crossorigin=\"anonymous\" to external scripts or self-host them.",
+        "verify": "Inspect <script src> tags for the integrity attribute.",
+        "category": "web",
+        "source": "passive"
+      }
+    },
+    {
+      "level": "info",
+      "title": "Lenteor Co — HTTP 200 · Netlify",
+      "detail": "Lenteor Co. creates premium websites, UI/UX designs, branding, and digital experiences for creators and businesses worldwide.",
+      "source": "web",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Security headers: grade C (67/100)",
+      "detail": "Missing: Content-Security-Policy, Cross-Origin-Opener-Policy",
+      "source": "web",
+      "evidence": null
+    },
+    {
+      "level": "medium",
+      "title": "Vulnerability assessment: 4 finding(s) — grade C",
+      "detail": "1 medium · 2 low · 1 info · risk score 20/100 (passive analysis only — nothing was attacked).",
+      "source": "web",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Technology stack (2)",
+      "detail": "Netlify, Google Fonts",
+      "source": "web",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Favicon hash (Shodan): -1380571271",
+      "detail": "Search https://www.shodan.io/search?query=http.favicon.hash%3A-1380571271 for other hosts serving the same favicon.",
+      "source": "web",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "TLS: DigiCert Inc · expires 2027-03-19",
+      "detail": "Subject *.netlify.app · 2 SAN entries · TLSv1.3 · TLS_AES_128_GCM_SHA256",
+      "source": "web",
+      "evidence": null
+    },
+    {
+      "level": "low",
+      "title": "2 unrelated name(s) on the shared certificate",
+      "detail": "*.netlify.app, netlify.app — shared hosting or multi-tenant infrastructure.",
+      "source": "web",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "robots.txt: 0 disallow rule(s), 1 sitemap(s)",
+      "detail": "https://lenteor.netlify.app/sitemap.xml",
+      "source": "web",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Sitemap: 1 URL(s)",
+      "detail": "https://lenteor.netlify.app/",
+      "source": "web",
+      "evidence": null
+    },
+    {
+      "level": "low",
+      "title": "1 email address(es) on the page",
+      "detail": "lenteor@gmail.com",
+      "source": "web",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "4 social profile link(s)",
+      "detail": "Instagram @lenteorr · YouTube @Lenteor · TikTok @lenteor · Mastodon @lenteor",
+      "source": "web",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "13 external domains referenced",
+      "detail": "netlify.new, schema.org, instagram.com, tiktok.com, youtube.com, fonts.googleapis.com, fonts.gstatic.com, api.fontshare.com, forms.gle, docs.google.com, wa.me, unpkg.com",
+      "source": "web",
+      "evidence": null
+    },
+    {
+      "level": "low",
+      "title": "[LOW] DNSSEC not detected (CWE-350)",
+      "detail": "No AD flag on the DNS response — DNS answers can be spoofed/cache-poisoned without detection. — Fix: Sign the zone (DS record at the registrar) if the registrar/TLD supports it. — Verify: dig +dnssec <domain> NS",
+      "source": "domain",
+      "evidence": null,
+      "vuln": {
+        "id": "no-dnssec",
+        "severity": "low",
+        "score": 3,
+        "cwe": "CWE-350",
+        "owasp": null,
+        "cve": null,
+        "confidence": 0.7,
+        "evidence": "No AD flag on the DNS response",
+        "impact": "DNS answers can be spoofed/cache-poisoned without detection.",
+        "remediation": "Sign the zone (DS record at the registrar) if the registrar/TLD supports it.",
+        "verify": "dig +dnssec <domain> NS",
+        "category": "web",
+        "source": "passive"
+      }
+    },
+    {
+      "level": "info",
+      "title": "Certificate transparency lookup skipped",
+      "detail": "Disabled with --no-ct.",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "HTTP security headers grade C (67/100)",
+      "detail": "Missing: Content-Security-Policy, Cross-Origin-Opener-Policy",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "low",
+      "title": "1 email address(es) scraped from the homepage",
+      "detail": "lenteor@gmail.com",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Favicon hash (Shodan): -1380571271",
+      "detail": "mmh3 of base64 favicon — search https://www.shodan.io/search?query=http.favicon.hash%3A-1380571271 to find other hosts with the same favicon.",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Website: Lenteor Co",
+      "detail": "https://lenteor.netlify.app/ · HTTP 200 · Netlify · Netlify, Google Fonts",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "medium",
+      "title": "Vulnerability assessment: 4 finding(s) — grade C",
+      "detail": "1 medium · 2 low · 1 info · risk score 20/100 (passive analysis only).",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "A records: 98.84.224.111, 18.208.88.157 · AAAA: 2",
+      "detail": "NS: none · MX: none",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "No MX records — mail security not applicable",
+      "detail": "This host does not receive mail; SPF/DMARC/DKIM are not evaluated as issues. Mail for a hosted subdomain is governed by its parent domain.",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "DNSSEC not detected",
+      "detail": "No AD flag — zone is probably unsigned.",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Registration of parent domain netlify.app: Name.com, Inc. · 8.6 years old",
+      "detail": "Created 2018-05-08T22:48:05.787Z · expires 2031-05-08T22:48:05.787Z · status client transfer prohibited · registry DNSSEC unsigned",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Registrant redacted for privacy",
+      "detail": "RDAP exposes no registrant identity (common with privacy/proxy services).",
+      "source": "domain",
+      "evidence": null
+    }
+  ],
+  "runs": [
+    {
+      "at": "2026-12-30T15:58:30.597Z",
+      "module": "web",
+      "selector": "https://lenteor.netlify.app",
+      "title": "Website teardown · lenteor.netlify.app",
+      "summary": "https://lenteor.netlify.app/ · HTTP 200 · \"Lenteor Co\" · headers C (67) · 2 tech · 1 emails · 4 socials · 0 trackers · vulns: 4 vuln(s) 1 medium / 2 low / 1 info · grade C",
+      "ms": 2766,
+      "nodesAdded": 29,
+      "evidence": 4
+    },
+    {
+      "at": "2026-12-30T15:58:33.740Z",
+      "module": "domain",
+      "selector": "lenteor.netlify.app",
+      "title": "Domain recon · lenteor.netlify.app",
+      "summary": "lenteor.netlify.app · A 2 · NS 0 · MX 0 · Name.com (netlify.app) since 2018-05-08 · CT n/a · site HTTP 200 (C) · vulns: 4 vuln(s) 1 medium / 2 low / 1 info · grade C",
+      "ms": 2792,
+      "nodesAdded": 6,
+      "evidence": 3
+    }
+  ],
+  "pivots": [
+    {
+      "label": "Inspect IP 98.84.224.111",
+      "cmd": "panoptes ip 98.84.224.111",
+      "why": "Map hosting, ASN and geolocation",
+      "auto": true
+    },
+    {
+      "label": "Run username scan for \"lenteor\"",
+      "cmd": "panoptes user lenteor",
+      "why": "Email local-parts are often reused as usernames across platforms",
+      "auto": true
+    },
+    {
+      "label": "Enumerate domain gmail.com",
+      "cmd": "panoptes domain gmail.com",
+      "why": "The email domain links to infrastructure, MX and certificates",
+      "auto": true
+    },
+    {
+      "label": "Pivot handle lenteorr",
+      "cmd": "panoptes user lenteorr",
+      "why": "Run the full cross-platform username scan",
+      "auto": true
+    },
+    {
+      "label": "Website teardown of netlify.new",
+      "cmd": "panoptes web https://netlify.new",
+      "why": "Fingerprint the site, scrape entities and trackers",
+      "auto": true
+    },
+    {
+      "label": "Website teardown of schema.org",
+      "cmd": "panoptes web https://schema.org",
+      "why": "Fingerprint the site, scrape entities and trackers",
+      "auto": true
+    },
+    {
+      "label": "Website teardown of instagram.com",
+      "cmd": "panoptes web https://instagram.com",
+      "why": "Fingerprint the site, scrape entities and trackers",
+      "auto": true
+    },
+    {
+      "label": "Website teardown of tiktok.com",
+      "cmd": "panoptes web https://tiktok.com",
+      "why": "Fingerprint the site, scrape entities and trackers",
+      "auto": true
+    },
+    {
+      "label": "Website teardown of youtube.com",
+      "cmd": "panoptes web https://youtube.com",
+      "why": "Fingerprint the site, scrape entities and trackers",
+      "auto": true
+    },
+    {
+      "label": "Website teardown of fonts.googleapis.com",
+      "cmd": "panoptes web https://fonts.googleapis.com",
+      "why": "Fingerprint the site, scrape entities and trackers",
+      "auto": true
+    },
+    {
+      "label": "Website teardown of fonts.gstatic.com",
+      "cmd": "panoptes web https://fonts.gstatic.com",
+      "why": "Fingerprint the site, scrape entities and trackers",
+      "auto": true
+    },
+    {
+      "label": "Website teardown of api.fontshare.com",
+      "cmd": "panoptes web https://api.fontshare.com",
+      "why": "Fingerprint the site, scrape entities and trackers",
+      "auto": true
+    },
+    {
+      "label": "Website teardown of forms.gle",
+      "cmd": "panoptes web https://forms.gle",
+      "why": "Fingerprint the site, scrape entities and trackers",
+      "auto": true
+    },
+    {
+      "label": "Website teardown of docs.google.com",
+      "cmd": "panoptes web https://docs.google.com",
+      "why": "Fingerprint the site, scrape entities and trackers",
+      "auto": true
+    },
+    {
+      "label": "Website teardown of wa.me",
+      "cmd": "panoptes web https://wa.me",
+      "why": "Fingerprint the site, scrape entities and trackers",
+      "auto": true
+    },
+    {
+      "label": "Website teardown of unpkg.com",
+      "cmd": "panoptes web https://unpkg.com",
+      "why": "Fingerprint the site, scrape entities and trackers",
+      "auto": true
+    }
+  ],
+  "tags": []
+}

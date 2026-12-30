@@ -1,0 +1,403 @@
+{
+  "format": "panoptes-case",
+  "version": 1,
+  "id": "sbdhkfl",
+  "title": "USER · sbdhkfl",
+  "createdAt": "2026-12-30T15:58:49.986Z",
+  "updatedAt": "2026-12-30T15:58:49.992Z",
+  "queryId": "handle:sbdhkfl",
+  "nodes": [
+    {
+      "id": "handle:sbdhkfl",
+      "type": "handle",
+      "value": "sbdhkfl",
+      "label": "sbdhkfl",
+      "props": {
+        "query": true,
+        "selector": "sbdhkfl",
+        "module": "user"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 1,
+      "firstSeen": "2026-12-30T15:58:49.989Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "case:sbdhkfl",
+      "type": "case",
+      "value": "sbdhkfl",
+      "label": "sbdhkfl",
+      "props": {
+        "title": "USER · sbdhkfl"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:49.990Z"
+    },
+    {
+      "id": "account:github:sbdhkfl",
+      "type": "account",
+      "value": "github:sbdhkfl",
+      "label": "GitHub · sbdhkfl",
+      "props": {
+        "site": "GitHub",
+        "category": "code",
+        "url": "https://github.com/sbdhkfl",
+        "home": "https://github.com/",
+        "httpStatus": 200,
+        "hints": {
+          "title": "sbdhkfl (sbdhkfl) · GitHub",
+          "description": "Curious builder · AI, cybersecurity & Linux · NIGHTHAWK OS, JARVIS & APEX · turning ideas into working systems · open source at heart - sbdhkfl",
+          "fullName": "sbdhkfl",
+          "login": "sbdhkfl",
+          "bio": "Curious builder · AI, cybersecurity & Linux · NIGHTHAWK OS, JARVIS & APEX · turning ideas into working systems · open source at heart"
+        },
+        "source": "username-enumeration",
+        "login": "sbdhkfl",
+        "id": 218505445,
+        "name": "sbdhkfl",
+        "bio": "Curious builder · AI, cybersecurity & Linux · NIGHTHAWK OS, JARVIS & APEX · turning ideas into working systems · open source at heart",
+        "publicRepos": 52,
+        "publicGists": 0,
+        "followers": 0,
+        "following": 0,
+        "createdAt": "2025-06-29T19:19:24Z",
+        "updatedAt": "2026-12-27T22:58:43Z",
+        "avatar": "https://avatars.githubusercontent.com/u/218505445?v=4",
+        "htmlUrl": "https://github.com/sbdhkfl",
+        "type": "User",
+        "topRepos": [
+          {
+            "name": "NOOK",
+            "stars": 1,
+            "language": "TypeScript",
+            "description": "Full-stack social media and messaging platform — feed, DMs, communities, notifications and PostgreSQL.",
+            "url": "https://github.com/sbdhkfl/NOOK"
+          },
+          {
+            "name": "Universal-Language-Compiler",
+            "stars": 1,
+            "language": "Python",
+            "description": "Here's one for people who don't know how to code and don't want to use ai for it either ",
+            "url": "https://github.com/sbdhkfl/Universal-Language-Compiler"
+          },
+          {
+            "name": "SMART-SECURITY-CAMERA",
+            "stars": 1,
+            "language": "Python",
+            "description": "Just a smart security camera you can build and use with an orange pi zero 3 as pi was expensive for me enjoy🤧",
+            "url": "https://github.com/sbdhkfl/SMART-SECURITY-CAMERA"
+          },
+          {
+            "name": "esp32-bot",
+            "stars": 1,
+            "language": "Python",
+            "description": "Just a more simplified way to make an esp 32 bot",
+            "url": "https://github.com/sbdhkfl/esp32-bot"
+          },
+          {
+            "name": "Orange-pi-robot",
+            "stars": 1,
+            "language": "Python",
+            "description": "Your own homie made one for yall with an orange pi definitely give it a shot",
+            "url": "https://github.com/sbdhkfl/Orange-pi-robot"
+          },
+          {
+            "name": "AI-LAB",
+            "stars": 1,
+            "language": "Python",
+            "description": "Just make your own ai using human language for people who can't code",
+            "url": "https://github.com/sbdhkfl/AI-LAB"
+          },
+          {
+            "name": "panoptes",
+            "stars": 0,
+            "language": "JavaScript",
+            "description": "PANOPTES - zero-dependency OSINT entity-graph workbench: 8 recon modules, SHA-256 evidence ledger, interactive offline dossier, local web UI",
+            "url": "https://github.com/sbdhkfl/panoptes"
+          },
+          {
+            "name": "sbdhkfl",
+            "stars": 0,
+            "language": "JavaScript",
+            "description": "GitHub profile README — curious builder. Local AI, cybersecurity, Linux and hardware. NIGHTHAWK OS, JARVIS, APEX & more.",
+            "url": "https://github.com/sbdhkfl/sbdhkfl"
+          },
+          {
+            "name": "holoforge",
+            "stars": 0,
+            "language": "JavaScript",
+            "description": "HOLOFORGE — holographic touch 3D CAD with an Atomic Lab (transmute elements by adding/removing protons, neutrons, electrons; invent new elem",
+            "url": "https://github.com/sbdhkfl/holoforge"
+          },
+          {
+            "name": "MetaGPT",
+            "stars": 0,
+            "language": null,
+            "description": "🌟 The Multi-Agent Framework: First AI Software Company, Towards Natural Language Programming",
+            "url": "https://github.com/sbdhkfl/MetaGPT"
+          },
+          {
+            "name": "firecrawl",
+            "stars": 0,
+            "language": null,
+            "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of",
+            "url": "https://github.com/sbdhkfl/firecrawl"
+          },
+          {
+            "name": "crawl4ai",
+            "stars": 0,
+            "language": null,
+            "description": "Official Crawl4AI Cloud: a hosted web scraping, extraction, and search API for AI agents. Free API key, 1,000 credits a month, no card. Full",
+            "url": "https://github.com/sbdhkfl/crawl4ai"
+          }
+        ],
+        "apiEnriched": true
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:49.990Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "person:sbdhkfl",
+      "type": "person",
+      "value": "sbdhkfl",
+      "label": "sbdhkfl",
+      "props": {
+        "seenOn": [
+          "GitHub"
+        ],
+        "github": "sbdhkfl",
+        "bio": "Curious builder · AI, cybersecurity & Linux · NIGHTHAWK OS, JARVIS & APEX · turning ideas into working systems · open source at heart",
+        "avatar": "https://avatars.githubusercontent.com/u/218505445?v=4"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.85,
+      "firstSeen": "2026-12-30T15:58:49.991Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:hugging face:sbdhkfl",
+      "type": "account",
+      "value": "hugging face:sbdhkfl",
+      "label": "Hugging Face · sbdhkfl",
+      "props": {
+        "site": "Hugging Face",
+        "category": "ai",
+        "url": "https://huggingface.co/sbdhkfl",
+        "home": "https://huggingface.co/",
+        "httpStatus": 200,
+        "hints": {
+          "title": "sbdhkfl (Subod Kaphle)",
+          "description": "User profile of Subod Kaphle on Hugging Face"
+        },
+        "source": "username-enumeration"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:49.991Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:roblox:sbdhkfl",
+      "type": "account",
+      "value": "roblox:sbdhkfl",
+      "label": "Roblox · sbdhkfl",
+      "props": {
+        "site": "Roblox",
+        "category": "games",
+        "url": "https://www.roblox.com/users/profile?username=sbdhkfl",
+        "home": "https://www.roblox.com/",
+        "httpStatus": 200,
+        "hints": {},
+        "source": "username-enumeration"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:49.991Z",
+      "labelExplicit": true
+    }
+  ],
+  "links": [
+    {
+      "key": "case:sbdhkfl|handle:sbdhkfl|investigates",
+      "from": "case:sbdhkfl",
+      "to": "handle:sbdhkfl",
+      "label": "investigates",
+      "sources": [
+        "user"
+      ],
+      "confidence": 1,
+      "evidence": []
+    },
+    {
+      "key": "handle:sbdhkfl|account:github:sbdhkfl|registered on",
+      "from": "handle:sbdhkfl",
+      "to": "account:github:sbdhkfl",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "handle:sbdhkfl|account:hugging face:sbdhkfl|registered on",
+      "from": "handle:sbdhkfl",
+      "to": "account:hugging face:sbdhkfl",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "handle:sbdhkfl|account:roblox:sbdhkfl|registered on",
+      "from": "handle:sbdhkfl",
+      "to": "account:roblox:sbdhkfl",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "account:github:sbdhkfl|person:sbdhkfl|display name",
+      "from": "account:github:sbdhkfl",
+      "to": "person:sbdhkfl",
+      "label": "display name",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.85,
+      "evidence": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev:836bc2e2a430-1",
+      "tool": "user",
+      "url": "https://github.com/sbdhkfl",
+      "note": "GitHub profile page for \"sbdhkfl\" (HTTP 200)",
+      "sha256": "836bc2e2a4307fee8081a6ef0f0bf23f97cab8ae1d02e3e5eb90c1df050cb567",
+      "bytes": 199266,
+      "fetchedAt": "2026-12-30T15:58:49.990Z"
+    },
+    {
+      "id": "ev:bcd741867fc0-2",
+      "tool": "user",
+      "url": "https://huggingface.co/sbdhkfl",
+      "note": "Hugging Face profile page for \"sbdhkfl\" (HTTP 200)",
+      "sha256": "bcd741867fc0b486d886a16691e411c7e0dac325db12bda02d173de4b271401b",
+      "bytes": 80123,
+      "fetchedAt": "2026-12-30T15:58:49.990Z"
+    },
+    {
+      "id": "ev:6ed55387e8fd-3",
+      "tool": "user",
+      "url": "https://www.roblox.com/users/profile?username=sbdhkfl",
+      "note": "Roblox profile page for \"sbdhkfl\" (HTTP 200)",
+      "sha256": "6ed55387e8fd77ee283840993d928721a8c3779847c65e57e058082802c75eff",
+      "bytes": 40,
+      "fetchedAt": "2026-12-30T15:58:49.990Z"
+    },
+    {
+      "id": "ev:0cd778c403a7-4",
+      "tool": "user",
+      "url": "https://api.github.com/users/sbdhkfl",
+      "note": "GitHub public API profile",
+      "sha256": "0cd778c403a7fad5efbcff2da94fdbc6710c4a6f1119b9c441703259b3fd6aaa",
+      "bytes": 0,
+      "fetchedAt": "2026-12-30T15:58:49.990Z"
+    },
+    {
+      "id": "ev:1e823317a483-5",
+      "tool": "user",
+      "url": "https://sites.json/sbdhkfl",
+      "note": "username scan manifest — 27 platforms checked for \"sbdhkfl\"",
+      "sha256": "1e823317a4836091af197fd7a906d8f44c29e383ce8cba416ff8ec9f4f52947a",
+      "bytes": 2809,
+      "fetchedAt": "2026-12-30T15:58:49.990Z"
+    }
+  ],
+  "findings": [
+    {
+      "level": "info",
+      "title": "Bio on GitHub",
+      "detail": "Curious builder · AI, cybersecurity & Linux · NIGHTHAWK OS, JARVIS & APEX · turning ideas into working systems · open source at heart",
+      "source": "user",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "2 site(s) could not be classified",
+      "detail": "Blocked, rate-limited or changed markup: GitLab, PyPI",
+      "source": "user",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "GitHub account age 1.5 years",
+      "detail": "Created 2025-06-29 · 52 public repos · 0 followers · 0 following",
+      "source": "user",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Primary languages",
+      "detail": "JavaScript (16), Python (11), Rust (3), Shell (3), Jupyter Notebook (2)",
+      "source": "user",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Most-starred repository",
+      "detail": "NOOK — 1 ★ · Full-stack social media and messaging platform — feed, DMs, communities, notifications and PostgreSQL.",
+      "source": "user",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Handle \"sbdhkfl\" found on 3 of 27 platforms",
+      "detail": "Accounts: GitHub, Hugging Face, Roblox",
+      "source": "user",
+      "evidence": null
+    }
+  ],
+  "runs": [
+    {
+      "at": "2026-12-30T15:58:49.992Z",
+      "module": "user",
+      "selector": "sbdhkfl",
+      "title": "Username scan · sbdhkfl",
+      "summary": "3/27 platforms have \"sbdhkfl\" · GitHub: sbdhkfl, 52 repos, 0 followers · 2 unknown",
+      "ms": 3536,
+      "nodesAdded": 4,
+      "evidence": 5
+    }
+  ],
+  "pivots": [
+    {
+      "label": "Enumerate organizations of GitHub user sbdhkfl",
+      "cmd": "panoptes web https://github.com/sbdhkfl",
+      "why": "Full page teardown of the GitHub profile",
+      "source": "user"
+    }
+  ],
+  "tags": []
+}

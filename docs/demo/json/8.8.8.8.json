@@ -1,0 +1,347 @@
+{
+  "format": "panoptes-case",
+  "version": 1,
+  "id": "8.8.8.8",
+  "title": "IP · 8.8.8.8",
+  "createdAt": "2026-12-30T15:58:51.066Z",
+  "updatedAt": "2026-12-30T15:58:51.071Z",
+  "queryId": "ip:8.8.8.8",
+  "nodes": [
+    {
+      "id": "ip:8.8.8.8",
+      "type": "ip",
+      "value": "8.8.8.8",
+      "label": "8.8.8.8",
+      "props": {
+        "query": true,
+        "selector": "8.8.8.8",
+        "module": "ip",
+        "ptr": [
+          "dns.google"
+        ],
+        "country": "US",
+        "city": "Ashburn",
+        "region": "Virginia",
+        "org": "Google LLC",
+        "isp": "Google LLC",
+        "asn": "AS15169",
+        "network": "GOGL",
+        "networkHandle": "NET-8-8-8-0-2",
+        "range": "8.8.8.0 – 8.8.8.255",
+        "cidrs": [
+          "8.8.8.0/24"
+        ],
+        "type": "DIRECT ALLOCATION",
+        "statuses": [
+          "active"
+        ],
+        "geo": {
+          "lat": 39.03,
+          "lon": -77.5,
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "United States",
+          "countryCode": "US",
+          "zip": "20149",
+          "timezone": "America/New_York",
+          "isp": "Google LLC",
+          "org": "Google Public DNS",
+          "as": "AS15169 Google LLC",
+          "asname": "GOOGLE",
+          "mobile": false,
+          "proxy": true,
+          "hosting": true
+        },
+        "reverse": "dns.google",
+        "rdapSource": "https://rdap.arin.net/registry/ip/8.8.8.8"
+      },
+      "sources": [
+        "ip"
+      ],
+      "confidence": 1,
+      "firstSeen": "2026-12-30T15:58:51.068Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "case:8.8.8.8",
+      "type": "case",
+      "value": "8.8.8.8",
+      "label": "8.8.8.8",
+      "props": {
+        "title": "IP · 8.8.8.8"
+      },
+      "sources": [
+        "ip"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:51.068Z"
+    },
+    {
+      "id": "org:google llc",
+      "type": "org",
+      "value": "google llc",
+      "label": "Google LLC",
+      "props": {
+        "role": "network holder",
+        "handle": "GOGL",
+        "network": "GOGL"
+      },
+      "sources": [
+        "ip"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:51.069Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "asn:as15169",
+      "type": "asn",
+      "value": "as15169",
+      "label": "AS15169",
+      "props": {
+        "name": "GOOGLE",
+        "handle": "AS15169",
+        "start": 15169,
+        "end": 15169,
+        "org": "Google LLC",
+        "orgHandle": "GOGL",
+        "statuses": [
+          "active"
+        ],
+        "events": [
+          {
+            "eventAction": "last changed",
+            "eventDate": "2012-02-24T09:44:34-05:00"
+          },
+          {
+            "eventAction": "registration",
+            "eventDate": "2000-03-30T00:00:00-05:00"
+          }
+        ],
+        "range": "15169 – 15169"
+      },
+      "sources": [
+        "ip"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:51.069Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "location:39.0300,-77.5000",
+      "type": "location",
+      "value": "39.0300,-77.5000",
+      "label": "Ashburn, US",
+      "props": {
+        "lat": 39.03,
+        "lon": -77.5,
+        "city": "Ashburn",
+        "region": "Virginia",
+        "country": "United States",
+        "countryCode": "US",
+        "timezone": "America/New_York",
+        "accuracy": "city-level (IP geolocation)"
+      },
+      "sources": [
+        "ip"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:51.069Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "domain:dns.google",
+      "type": "domain",
+      "value": "dns.google",
+      "label": "dns.google",
+      "props": {
+        "role": "PTR",
+        "ptr": [
+          "dns.google"
+        ]
+      },
+      "sources": [
+        "ip"
+      ],
+      "confidence": 0.85,
+      "firstSeen": "2026-12-30T15:58:51.070Z"
+    }
+  ],
+  "links": [
+    {
+      "key": "case:8.8.8.8|ip:8.8.8.8|investigates",
+      "from": "case:8.8.8.8",
+      "to": "ip:8.8.8.8",
+      "label": "investigates",
+      "sources": [
+        "ip"
+      ],
+      "confidence": 1,
+      "evidence": []
+    },
+    {
+      "key": "ip:8.8.8.8|org:google llc|allocated to",
+      "from": "ip:8.8.8.8",
+      "to": "org:google llc",
+      "label": "allocated to",
+      "sources": [
+        "ip"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "ip:8.8.8.8|asn:as15169|announced by",
+      "from": "ip:8.8.8.8",
+      "to": "asn:as15169",
+      "label": "announced by",
+      "sources": [
+        "ip"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "ip:8.8.8.8|location:39.0300,-77.5000|geolocated near",
+      "from": "ip:8.8.8.8",
+      "to": "location:39.0300,-77.5000",
+      "label": "geolocated near",
+      "sources": [
+        "ip"
+      ],
+      "confidence": 0.55,
+      "evidence": []
+    },
+    {
+      "key": "ip:8.8.8.8|domain:dns.google|reverse DNS",
+      "from": "ip:8.8.8.8",
+      "to": "domain:dns.google",
+      "label": "reverse DNS",
+      "sources": [
+        "ip"
+      ],
+      "confidence": 0.85,
+      "evidence": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev:910b09d84522-1",
+      "tool": "ip",
+      "url": "https://rdap.arin.net/registry/autnum/15169",
+      "note": "RDAP autnum AS15169",
+      "sha256": "910b09d84522bc5557a589210a6633be8279feb7f2866b0daf4d195bc44a6493",
+      "bytes": 5773,
+      "fetchedAt": "2026-12-30T15:58:51.069Z"
+    },
+    {
+      "id": "ev:4680da2cb735-2",
+      "tool": "ip",
+      "url": "https://rdap.arin.net/registry/ip/8.8.8.8",
+      "note": "RDAP IP object for 8.8.8.8 (matched 8.0.0.0/8)",
+      "sha256": "4680da2cb7352762a201dc3927c43da1ee60667d0f7410ee06f8eaa442a246ac",
+      "bytes": 4978,
+      "fetchedAt": "2026-12-30T15:58:51.069Z"
+    },
+    {
+      "id": "ev:a57567e1377c-3",
+      "tool": "ip",
+      "url": "geo:ip-api:8.8.8.8",
+      "note": "geolocation JSON (ip-api)",
+      "sha256": "a57567e1377c8aff81faaa606e2141f34646972fc1e43106ba46325c598e4808",
+      "bytes": 361,
+      "fetchedAt": "2026-12-30T15:58:51.069Z"
+    },
+    {
+      "id": "ev:30ec9d7c1898-4",
+      "tool": "ip",
+      "url": "dns:PTR:8.8.8.8",
+      "note": "PTR lookup via DNS-over-HTTPS",
+      "sha256": "30ec9d7c18982fa16d0ab6ce6e1b9042e49c71cbff72c949a1fa766684fdedce",
+      "bytes": 14,
+      "fetchedAt": "2026-12-30T15:58:51.069Z"
+    }
+  ],
+  "findings": [
+    {
+      "level": "info",
+      "title": "Network: GOGL",
+      "detail": "8.8.8.0 – 8.8.8.255 · type DIRECT ALLOCATION · 8.8.8.0/24",
+      "source": "ip",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Geolocation: Ashburn, Virginia, United States",
+      "detail": "ISP Google LLC · AS AS15169 Google LLC · timezone America/New_York · postal 20149 · source ip-api. City-level accuracy only.",
+      "source": "ip",
+      "evidence": null
+    },
+    {
+      "level": "medium",
+      "title": "Geolocation service flags this IP as proxy / VPN / Tor",
+      "detail": "Treat the location as an exit-node location, not the user's.",
+      "source": "ip",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Datacenter / hosting IP",
+      "detail": "Likely a server or cloud egress, not a residential connection.",
+      "source": "ip",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Reverse DNS (PTR): dns.google",
+      "detail": "PTR names often reveal hosting providers or service roles.",
+      "source": "ip",
+      "evidence": null
+    }
+  ],
+  "runs": [
+    {
+      "at": "2026-12-30T15:58:51.071Z",
+      "module": "ip",
+      "selector": "8.8.8.8",
+      "title": "IP intelligence · 8.8.8.8",
+      "summary": "8.8.8.8 · GOGL · AS15169 · Ashburn, United States · PTR dns.google",
+      "ms": 781,
+      "nodesAdded": 4,
+      "evidence": 4
+    }
+  ],
+  "pivots": [
+    {
+      "label": "Nearby POIs around 39.03, -77.5",
+      "cmd": "panoptes geo 39.03,-77.5",
+      "why": "Identify the exact spot from buildings, shops and landmarks",
+      "auto": true
+    },
+    {
+      "label": "Website teardown of dns.google",
+      "cmd": "panoptes web https://dns.google",
+      "why": "Fingerprint the site, scrape entities and trackers",
+      "auto": true
+    },
+    {
+      "label": "Geolocate 39.030, -77.500",
+      "cmd": "panoptes geo 39.0300,-77.5000",
+      "why": "City-level IP location — see nearby landmarks",
+      "source": "ip"
+    },
+    {
+      "label": "Inspect AS15169",
+      "cmd": "panoptes asn AS15169",
+      "why": "ASN registration and other declared networks",
+      "source": "ip"
+    },
+    {
+      "label": "Domain recon on dns.google",
+      "cmd": "panoptes domain dns.google",
+      "why": "Reverse DNS hostname",
+      "source": "ip"
+    }
+  ],
+  "tags": []
+}

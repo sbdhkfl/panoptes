@@ -1,0 +1,1175 @@
+{
+  "format": "panoptes-case",
+  "version": 1,
+  "id": "torvalds",
+  "title": "USER · torvalds",
+  "createdAt": "2026-12-30T15:58:46.158Z",
+  "updatedAt": "2026-12-30T15:58:46.162Z",
+  "queryId": "handle:torvalds",
+  "nodes": [
+    {
+      "id": "handle:torvalds",
+      "type": "handle",
+      "value": "torvalds",
+      "label": "torvalds",
+      "props": {
+        "query": true,
+        "selector": "torvalds",
+        "module": "user"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 1,
+      "firstSeen": "2026-12-30T15:58:46.158Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "case:torvalds",
+      "type": "case",
+      "value": "torvalds",
+      "label": "torvalds",
+      "props": {
+        "title": "USER · torvalds"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:46.159Z"
+    },
+    {
+      "id": "account:github:torvalds",
+      "type": "account",
+      "value": "github:torvalds",
+      "label": "GitHub · torvalds",
+      "props": {
+        "site": "GitHub",
+        "category": "code",
+        "url": "https://github.com/torvalds",
+        "home": "https://github.com/",
+        "httpStatus": 200,
+        "hints": {
+          "title": "torvalds (Linus Torvalds) · GitHub",
+          "description": "torvalds has 13 repositories available. Follow their code on GitHub.",
+          "fullName": "Linus Torvalds",
+          "login": "torvalds"
+        },
+        "source": "username-enumeration",
+        "login": "torvalds",
+        "id": 1024025,
+        "name": "Linus Torvalds",
+        "company": "Linux Foundation",
+        "location": "Portland, OR",
+        "publicRepos": 13,
+        "publicGists": 1,
+        "followers": 336215,
+        "following": 0,
+        "createdAt": "2011-09-03T15:26:22Z",
+        "updatedAt": "2026-11-01T20:12:14Z",
+        "avatar": "https://avatars.githubusercontent.com/u/1024025?v=4",
+        "htmlUrl": "https://github.com/torvalds",
+        "type": "User",
+        "topRepos": [
+          {
+            "name": "linux",
+            "stars": 258429,
+            "language": "C",
+            "description": "Linux kernel source tree",
+            "url": "https://github.com/torvalds/linux"
+          },
+          {
+            "name": "AudioNoise",
+            "stars": 4553,
+            "language": "C",
+            "description": "Random digital audio effects",
+            "url": "https://github.com/torvalds/AudioNoise"
+          },
+          {
+            "name": "GuitarPedal",
+            "stars": 2588,
+            "language": "C",
+            "description": "Linus learns analog circuits",
+            "url": "https://github.com/torvalds/GuitarPedal"
+          },
+          {
+            "name": "uemacs",
+            "stars": 2227,
+            "language": "C",
+            "description": "Random version of microemacs with my private modificatons",
+            "url": "https://github.com/torvalds/uemacs"
+          },
+          {
+            "name": "test-tlb",
+            "stars": 1100,
+            "language": "C",
+            "description": "Stupid memory latency and TLB tester",
+            "url": "https://github.com/torvalds/test-tlb"
+          },
+          {
+            "name": "pesconvert",
+            "stars": 598,
+            "language": "C",
+            "description": "Brother PES file converter",
+            "url": "https://github.com/torvalds/pesconvert"
+          },
+          {
+            "name": "1590A",
+            "stars": 592,
+            "language": "OpenSCAD",
+            "description": "Random odd guitar pedal design in kicad",
+            "url": "https://github.com/torvalds/1590A"
+          },
+          {
+            "name": "subsurface-for-dirk",
+            "stars": 490,
+            "language": "C++",
+            "description": "Do not use - the real upstream is  Subsurface-divelog/subsurface",
+            "url": "https://github.com/torvalds/subsurface-for-dirk"
+          },
+          {
+            "name": "libdc-for-dirk",
+            "stars": 416,
+            "language": "C",
+            "description": "Only use for syncing with Dirk, don't use for anything else",
+            "url": "https://github.com/torvalds/libdc-for-dirk"
+          },
+          {
+            "name": "HunspellColorize",
+            "stars": 413,
+            "language": "C",
+            "description": "Wrapper around 'less' to colorize spelling mistakes using Hunspell",
+            "url": "https://github.com/torvalds/HunspellColorize"
+          },
+          {
+            "name": "libgit2",
+            "stars": 406,
+            "language": "C",
+            "description": "A cross-platform, linkable library implementation of Git that you can use in your application.",
+            "url": "https://github.com/torvalds/libgit2"
+          },
+          {
+            "name": "ScrollWheel",
+            "stars": 392,
+            "language": "C",
+            "description": "Minimalist RP2350 magnetic sensor scroll wheel toy project",
+            "url": "https://github.com/torvalds/ScrollWheel"
+          }
+        ],
+        "apiEnriched": true
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:46.160Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "person:linus torvalds",
+      "type": "person",
+      "value": "linus torvalds",
+      "label": "Linus Torvalds",
+      "props": {
+        "seenOn": [
+          "GitHub"
+        ],
+        "github": "torvalds",
+        "company": "Linux Foundation",
+        "location": "Portland, OR",
+        "avatar": "https://avatars.githubusercontent.com/u/1024025?v=4"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.85,
+      "firstSeen": "2026-12-30T15:58:46.160Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:gitlab:torvalds",
+      "type": "account",
+      "value": "gitlab:torvalds",
+      "label": "GitLab · torvalds",
+      "props": {
+        "site": "GitLab",
+        "category": "code",
+        "url": "https://gitlab.com/torvalds",
+        "home": "https://gitlab.com/",
+        "httpStatus": 200,
+        "hints": {
+          "title": "torvalds · GitLab",
+          "description": "GitLab.com"
+        },
+        "source": "username-enumeration"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:46.160Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:bitbucket:torvalds",
+      "type": "account",
+      "value": "bitbucket:torvalds",
+      "label": "Bitbucket · torvalds",
+      "props": {
+        "site": "Bitbucket",
+        "category": "code",
+        "url": "https://bitbucket.org/torvalds/",
+        "home": "https://bitbucket.org/",
+        "httpStatus": 200,
+        "hints": {
+          "title": "Bitbucket"
+        },
+        "source": "username-enumeration"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:46.160Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:keybase:torvalds",
+      "type": "account",
+      "value": "keybase:torvalds",
+      "label": "Keybase · torvalds",
+      "props": {
+        "site": "Keybase",
+        "category": "identity",
+        "url": "https://keybase.io/torvalds",
+        "home": "https://keybase.io/",
+        "httpStatus": 200,
+        "hints": {
+          "title": "torvalds | Keybase",
+          "description": "torvalds is now on Keybase, an open source app for encryption and cryptography."
+        },
+        "source": "username-enumeration"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:46.160Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:docker hub:torvalds",
+      "type": "account",
+      "value": "docker hub:torvalds",
+      "label": "Docker Hub · torvalds",
+      "props": {
+        "site": "Docker Hub",
+        "category": "code",
+        "url": "https://hub.docker.com/v2/users/torvalds/",
+        "home": "https://hub.docker.com/",
+        "httpStatus": 200,
+        "hints": {
+          "company": "DoLoop srls",
+          "location": "Italy",
+          "joined": "2018-05-14T16:45:58.207738Z"
+        },
+        "source": "username-enumeration"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:46.160Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:hugging face:torvalds",
+      "type": "account",
+      "value": "hugging face:torvalds",
+      "label": "Hugging Face · torvalds",
+      "props": {
+        "site": "Hugging Face",
+        "category": "ai",
+        "url": "https://huggingface.co/torvalds",
+        "home": "https://huggingface.co/",
+        "httpStatus": 200,
+        "hints": {
+          "title": "torvalds (Hemant)",
+          "description": "User profile of Hemant on Hugging Face"
+        },
+        "source": "username-enumeration"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:46.160Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:npm:torvalds",
+      "type": "account",
+      "value": "npm:torvalds",
+      "label": "npm · torvalds",
+      "props": {
+        "site": "npm",
+        "category": "code",
+        "url": "https://registry.npmjs.org/-/v1/search?text=maintainer:torvalds&size=1",
+        "home": "https://www.npmjs.com/",
+        "httpStatus": 200,
+        "hints": {},
+        "source": "username-enumeration"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:46.160Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:substack:torvalds",
+      "type": "account",
+      "value": "substack:torvalds",
+      "label": "Substack · torvalds",
+      "props": {
+        "site": "Substack",
+        "category": "writing",
+        "url": "https://torvalds.substack.com",
+        "home": "https://substack.com/",
+        "httpStatus": 200,
+        "hints": {
+          "title": "Nicolas | Substack",
+          "description": "Click to read Nicolas on Substack. Launched 5 months ago."
+        },
+        "source": "username-enumeration"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:46.160Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:wordpress.com:torvalds",
+      "type": "account",
+      "value": "wordpress.com:torvalds",
+      "label": "WordPress.com · torvalds",
+      "props": {
+        "site": "WordPress.com",
+        "category": "writing",
+        "url": "https://torvalds.wordpress.com",
+        "home": "https://wordpress.com/",
+        "httpStatus": 200,
+        "hints": {
+          "title": "Torvalds's Blog | Just another Information Technologi",
+          "description": "Just another Information Technologi"
+        },
+        "source": "username-enumeration"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:46.160Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:soundcloud:torvalds",
+      "type": "account",
+      "value": "soundcloud:torvalds",
+      "label": "SoundCloud · torvalds",
+      "props": {
+        "site": "SoundCloud",
+        "category": "music",
+        "url": "https://soundcloud.com/torvalds",
+        "home": "https://soundcloud.com/",
+        "httpStatus": 200,
+        "hints": {
+          "title": "Stream Torvalds music | Listen to songs, albums, playlists for free on SoundCloud",
+          "description": "Play Torvalds and discover followers on SoundCloud | Stream tracks, albums, playlists on desktop and mobile."
+        },
+        "source": "username-enumeration"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:46.160Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:telegram:torvalds",
+      "type": "account",
+      "value": "telegram:torvalds",
+      "label": "Telegram · torvalds",
+      "props": {
+        "site": "Telegram",
+        "category": "messaging",
+        "url": "https://t.me/torvalds",
+        "home": "https://telegram.org/",
+        "httpStatus": 200,
+        "hints": {
+          "title": "Telegram: Contact @torvalds",
+          "description": "You can contact @torvalds right away.",
+          "displayName": "ToRvaLDs",
+          "members": "@torvalds"
+        },
+        "source": "username-enumeration"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:46.160Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:mastodon:torvalds",
+      "type": "account",
+      "value": "mastodon:torvalds",
+      "label": "Mastodon · torvalds",
+      "props": {
+        "site": "Mastodon",
+        "category": "social",
+        "url": "https://mastodon.social/api/v1/accounts/lookup?acct=torvalds",
+        "home": "https://mastodon.social/",
+        "httpStatus": 200,
+        "hints": {
+          "displayName": "",
+          "bio": "",
+          "created": "2022-12-02T00:00:00.000Z",
+          "acct": "Torvalds",
+          "url": "https://mastodon.social/@Torvalds"
+        },
+        "source": "username-enumeration"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:46.160Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:bluesky:torvalds",
+      "type": "account",
+      "value": "bluesky:torvalds",
+      "label": "Bluesky · torvalds",
+      "props": {
+        "site": "Bluesky",
+        "category": "social",
+        "url": "https://public.api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=torvalds.bsky.social",
+        "home": "https://bsky.app/",
+        "httpStatus": 200,
+        "hints": {
+          "did": "did:plc:yxwoiryixgqcjwhv4wvy763y"
+        },
+        "source": "username-enumeration"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:46.160Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:lichess:torvalds",
+      "type": "account",
+      "value": "lichess:torvalds",
+      "label": "Lichess · torvalds",
+      "props": {
+        "site": "Lichess",
+        "category": "games",
+        "url": "https://lichess.org/api/user/torvalds",
+        "home": "https://lichess.org/",
+        "httpStatus": 200,
+        "hints": {
+          "title": "Torvalds",
+          "created": "2021-09-22T18:26:53.116Z",
+          "seen": 1749046972777
+        },
+        "source": "username-enumeration"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:46.160Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:codeforces:torvalds",
+      "type": "account",
+      "value": "codeforces:torvalds",
+      "label": "Codeforces · torvalds",
+      "props": {
+        "site": "Codeforces",
+        "category": "games",
+        "url": "https://codeforces.com/api/user.info?handles=torvalds",
+        "home": "https://codeforces.com/",
+        "httpStatus": 200,
+        "hints": {
+          "fullName": "",
+          "created": "2016-03-13T14:06:18.000Z"
+        },
+        "source": "username-enumeration"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:46.160Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:duolingo:torvalds",
+      "type": "account",
+      "value": "duolingo:torvalds",
+      "label": "Duolingo · torvalds",
+      "props": {
+        "site": "Duolingo",
+        "category": "games",
+        "url": "https://www.duolingo.com/2017-06-30/users?username=torvalds",
+        "home": "https://www.duolingo.com/",
+        "httpStatus": 200,
+        "hints": {
+          "created": "2013-10-30T19:05:41.000Z",
+          "courseCount": 3
+        },
+        "source": "username-enumeration"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:46.160Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:roblox:torvalds",
+      "type": "account",
+      "value": "roblox:torvalds",
+      "label": "Roblox · torvalds",
+      "props": {
+        "site": "Roblox",
+        "category": "games",
+        "url": "https://www.roblox.com/users/profile?username=torvalds",
+        "home": "https://www.roblox.com/",
+        "httpStatus": 200,
+        "hints": {
+          "title": "Torvalds - Roblox",
+          "description": "Torvalds is one of the millions creating and exploring the endless possibilities of Roblox. Join Torvalds on Roblox and explore together!"
+        },
+        "source": "username-enumeration"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:46.160Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:vk:torvalds",
+      "type": "account",
+      "value": "vk:torvalds",
+      "label": "VK · torvalds",
+      "props": {
+        "site": "VK",
+        "category": "social",
+        "url": "https://vk.com/torvalds",
+        "home": "https://vk.com/",
+        "httpStatus": 200,
+        "hints": {},
+        "source": "username-enumeration"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:46.160Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:patreon:torvalds",
+      "type": "account",
+      "value": "patreon:torvalds",
+      "label": "Patreon · torvalds",
+      "props": {
+        "site": "Patreon",
+        "category": "creator",
+        "url": "https://www.patreon.com/torvalds",
+        "home": "https://www.patreon.com/",
+        "httpStatus": 200,
+        "hints": {
+          "title": "Torvalds | Patreon",
+          "description": "Join Torvalds on Patreon for exclusive content and member-only benefits from your favorite creators. Get access today!"
+        },
+        "source": "username-enumeration"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:46.160Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:steam:torvalds",
+      "type": "account",
+      "value": "steam:torvalds",
+      "label": "Steam · torvalds",
+      "props": {
+        "site": "Steam",
+        "category": "games",
+        "url": "https://steamcommunity.com/id/torvalds",
+        "home": "https://store.steampowered.com/",
+        "httpStatus": 200,
+        "hints": {
+          "title": "Steam Community :: NaraKa"
+        },
+        "source": "username-enumeration"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:46.161Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "location:portland, or",
+      "type": "location",
+      "value": "portland, or",
+      "label": "portland, or",
+      "props": {
+        "label": "Portland, OR",
+        "source": "github-profile"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.6,
+      "firstSeen": "2026-12-30T15:58:46.161Z"
+    },
+    {
+      "id": "org:linux foundation",
+      "type": "org",
+      "value": "linux foundation",
+      "label": "linux foundation",
+      "props": {
+        "from": "github-profile"
+      },
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.6,
+      "firstSeen": "2026-12-30T15:58:46.161Z"
+    }
+  ],
+  "links": [
+    {
+      "key": "case:torvalds|handle:torvalds|investigates",
+      "from": "case:torvalds",
+      "to": "handle:torvalds",
+      "label": "investigates",
+      "sources": [
+        "user"
+      ],
+      "confidence": 1,
+      "evidence": []
+    },
+    {
+      "key": "handle:torvalds|account:github:torvalds|registered on",
+      "from": "handle:torvalds",
+      "to": "account:github:torvalds",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "handle:torvalds|account:gitlab:torvalds|registered on",
+      "from": "handle:torvalds",
+      "to": "account:gitlab:torvalds",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "handle:torvalds|account:bitbucket:torvalds|registered on",
+      "from": "handle:torvalds",
+      "to": "account:bitbucket:torvalds",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "handle:torvalds|account:keybase:torvalds|registered on",
+      "from": "handle:torvalds",
+      "to": "account:keybase:torvalds",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "handle:torvalds|account:docker hub:torvalds|registered on",
+      "from": "handle:torvalds",
+      "to": "account:docker hub:torvalds",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "handle:torvalds|account:hugging face:torvalds|registered on",
+      "from": "handle:torvalds",
+      "to": "account:hugging face:torvalds",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "handle:torvalds|account:npm:torvalds|registered on",
+      "from": "handle:torvalds",
+      "to": "account:npm:torvalds",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "handle:torvalds|account:substack:torvalds|registered on",
+      "from": "handle:torvalds",
+      "to": "account:substack:torvalds",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "handle:torvalds|account:wordpress.com:torvalds|registered on",
+      "from": "handle:torvalds",
+      "to": "account:wordpress.com:torvalds",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "handle:torvalds|account:soundcloud:torvalds|registered on",
+      "from": "handle:torvalds",
+      "to": "account:soundcloud:torvalds",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "handle:torvalds|account:telegram:torvalds|registered on",
+      "from": "handle:torvalds",
+      "to": "account:telegram:torvalds",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "handle:torvalds|account:mastodon:torvalds|registered on",
+      "from": "handle:torvalds",
+      "to": "account:mastodon:torvalds",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "handle:torvalds|account:bluesky:torvalds|registered on",
+      "from": "handle:torvalds",
+      "to": "account:bluesky:torvalds",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "handle:torvalds|account:lichess:torvalds|registered on",
+      "from": "handle:torvalds",
+      "to": "account:lichess:torvalds",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "handle:torvalds|account:codeforces:torvalds|registered on",
+      "from": "handle:torvalds",
+      "to": "account:codeforces:torvalds",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "handle:torvalds|account:duolingo:torvalds|registered on",
+      "from": "handle:torvalds",
+      "to": "account:duolingo:torvalds",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "handle:torvalds|account:roblox:torvalds|registered on",
+      "from": "handle:torvalds",
+      "to": "account:roblox:torvalds",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "handle:torvalds|account:vk:torvalds|registered on",
+      "from": "handle:torvalds",
+      "to": "account:vk:torvalds",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "handle:torvalds|account:patreon:torvalds|registered on",
+      "from": "handle:torvalds",
+      "to": "account:patreon:torvalds",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "handle:torvalds|account:steam:torvalds|registered on",
+      "from": "handle:torvalds",
+      "to": "account:steam:torvalds",
+      "label": "registered on",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "account:github:torvalds|person:linus torvalds|display name",
+      "from": "account:github:torvalds",
+      "to": "person:linus torvalds",
+      "label": "display name",
+      "sources": [
+        "user"
+      ],
+      "confidence": 0.85,
+      "evidence": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev:1f0f974f27e4-1",
+      "tool": "user",
+      "url": "https://github.com/torvalds",
+      "note": "GitHub profile page for \"torvalds\" (HTTP 200)",
+      "sha256": "1f0f974f27e4c82fccacceb576991509e6b826535e4a95bffe5786a0534c69e7",
+      "bytes": 171143,
+      "fetchedAt": "2026-12-30T15:58:46.159Z"
+    },
+    {
+      "id": "ev:628378bf9fa7-2",
+      "tool": "user",
+      "url": "https://gitlab.com/torvalds",
+      "note": "GitLab profile page for \"torvalds\" (HTTP 200)",
+      "sha256": "628378bf9fa75afa619051f8fe93da9e2155bb1717d54455e70458db6732efa9",
+      "bytes": 32337,
+      "fetchedAt": "2026-12-30T15:58:46.159Z"
+    },
+    {
+      "id": "ev:a10c09a5c66f-3",
+      "tool": "user",
+      "url": "https://bitbucket.org/torvalds/",
+      "note": "Bitbucket profile page for \"torvalds\" (HTTP 200)",
+      "sha256": "a10c09a5c66f3dec75062ec11e380e458e24d31e3fc860d16c902c32ad4a6de8",
+      "bytes": 16197,
+      "fetchedAt": "2026-12-30T15:58:46.159Z"
+    },
+    {
+      "id": "ev:b70876d04027-4",
+      "tool": "user",
+      "url": "https://keybase.io/torvalds",
+      "note": "Keybase profile page for \"torvalds\" (HTTP 200)",
+      "sha256": "b70876d04027b561a3d3a696b90c4dd799be31d0a4964972514afd90c59892df",
+      "bytes": 21060,
+      "fetchedAt": "2026-12-30T15:58:46.159Z"
+    },
+    {
+      "id": "ev:448f04f657ef-5",
+      "tool": "user",
+      "url": "https://hub.docker.com/v2/users/torvalds/",
+      "note": "Docker Hub profile page for \"torvalds\" (HTTP 200)",
+      "sha256": "448f04f657ef5a156f14b3af64dd6321b128f36f3c2ebd966172f0ef44f3183b",
+      "bytes": 281,
+      "fetchedAt": "2026-12-30T15:58:46.159Z"
+    },
+    {
+      "id": "ev:226eb221780a-6",
+      "tool": "user",
+      "url": "https://huggingface.co/torvalds",
+      "note": "Hugging Face profile page for \"torvalds\" (HTTP 200)",
+      "sha256": "226eb221780abab79eaedb28e51d0eb9c6cb8609beea6275eec1125236319fe3",
+      "bytes": 86606,
+      "fetchedAt": "2026-12-30T15:58:46.159Z"
+    },
+    {
+      "id": "ev:1b8f6090be7e-7",
+      "tool": "user",
+      "url": "https://registry.npmjs.org/-/v1/search?text=maintainer:torvalds&size=1",
+      "note": "npm profile page for \"torvalds\" (HTTP 200)",
+      "sha256": "1b8f6090be7e82127ac8e9e3557a46f5f5f0f46e7ac0dbec8fadd454da205b7b",
+      "bytes": 829,
+      "fetchedAt": "2026-12-30T15:58:46.159Z"
+    },
+    {
+      "id": "ev:8cb0be494318-8",
+      "tool": "user",
+      "url": "https://torvalds.substack.com",
+      "note": "Substack profile page for \"torvalds\" (HTTP 200)",
+      "sha256": "8cb0be49431842156df5959b51ded145f6a497b76328a9d262c8723cfa12e79c",
+      "bytes": 103490,
+      "fetchedAt": "2026-12-30T15:58:46.159Z"
+    },
+    {
+      "id": "ev:8515e023b199-9",
+      "tool": "user",
+      "url": "https://torvalds.wordpress.com",
+      "note": "WordPress.com profile page for \"torvalds\" (HTTP 200)",
+      "sha256": "8515e023b199edc8dff60ba55868d91dbf01c4d57ce619abe2b30dba5f5309ae",
+      "bytes": 62873,
+      "fetchedAt": "2026-12-30T15:58:46.159Z"
+    },
+    {
+      "id": "ev:d59869ae4680-10",
+      "tool": "user",
+      "url": "https://soundcloud.com/torvalds",
+      "note": "SoundCloud profile page for \"torvalds\" (HTTP 200)",
+      "sha256": "d59869ae468087d2f918708c44475995ef732b0ddab2980bc46b69855872bdb8",
+      "bytes": 125570,
+      "fetchedAt": "2026-12-30T15:58:46.159Z"
+    },
+    {
+      "id": "ev:37eb7e20b498-11",
+      "tool": "user",
+      "url": "https://t.me/torvalds",
+      "note": "Telegram profile page for \"torvalds\" (HTTP 200)",
+      "sha256": "37eb7e20b4989608f4ca108ed5b6cad00e1c629a7633395005a3f6df96696244",
+      "bytes": 10770,
+      "fetchedAt": "2026-12-30T15:58:46.159Z"
+    },
+    {
+      "id": "ev:30dd938b78d2-12",
+      "tool": "user",
+      "url": "https://mastodon.social/api/v1/accounts/lookup?acct=torvalds",
+      "note": "Mastodon profile page for \"torvalds\" (HTTP 200)",
+      "sha256": "30dd938b78d2a8e437dd1c890e7d7abac7e866b5e16777ee598de6562fdd68d4",
+      "bytes": 933,
+      "fetchedAt": "2026-12-30T15:58:46.160Z"
+    },
+    {
+      "id": "ev:8de49d222560-13",
+      "tool": "user",
+      "url": "https://public.api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=torvalds.bsky.social",
+      "note": "Bluesky profile page for \"torvalds\" (HTTP 200)",
+      "sha256": "8de49d22256029af3cfd4b9b4f10d4cdb06e6ca796557decf9401a69cb290e70",
+      "bytes": 42,
+      "fetchedAt": "2026-12-30T15:58:46.160Z"
+    },
+    {
+      "id": "ev:dd0ab0c382eb-14",
+      "tool": "user",
+      "url": "https://lichess.org/api/user/torvalds",
+      "note": "Lichess profile page for \"torvalds\" (HTTP 200)",
+      "sha256": "dd0ab0c382ebf446b9b29694510e34cf856b8b898f9884d36f94af2190ef7dda",
+      "bytes": 722,
+      "fetchedAt": "2026-12-30T15:58:46.160Z"
+    },
+    {
+      "id": "ev:c3554b860249-15",
+      "tool": "user",
+      "url": "https://codeforces.com/api/user.info?handles=torvalds",
+      "note": "Codeforces profile page for \"torvalds\" (HTTP 200)",
+      "sha256": "c3554b8602495f0b2e375b63ac76e4bd6b2d6890e4c14631b8893ab98ed1838b",
+      "bytes": 270,
+      "fetchedAt": "2026-12-30T15:58:46.160Z"
+    },
+    {
+      "id": "ev:31631be2561e-16",
+      "tool": "user",
+      "url": "https://www.duolingo.com/2017-06-30/users?username=torvalds",
+      "note": "Duolingo profile page for \"torvalds\" (HTTP 200)",
+      "sha256": "31631be2561e2c2ad61488fe99ad765b31b3c2c572b0a8cee8016470ad1e9772",
+      "bytes": 1522,
+      "fetchedAt": "2026-12-30T15:58:46.160Z"
+    },
+    {
+      "id": "ev:d829d16d74f4-17",
+      "tool": "user",
+      "url": "https://www.roblox.com/users/profile?username=torvalds",
+      "note": "Roblox profile page for \"torvalds\" (HTTP 200)",
+      "sha256": "d829d16d74f44390d70fff12d59af2a13a00b205fab84248ecf763ffd2cd3937",
+      "bytes": 78817,
+      "fetchedAt": "2026-12-30T15:58:46.160Z"
+    },
+    {
+      "id": "ev:5f0b48f911ec-18",
+      "tool": "user",
+      "url": "https://vk.com/torvalds",
+      "note": "VK profile page for \"torvalds\" (HTTP 200)",
+      "sha256": "5f0b48f911ec6bc1d6493f0041838f8374e36f6643ce0efce627a90b6cefb91b",
+      "bytes": 937629,
+      "fetchedAt": "2026-12-30T15:58:46.160Z"
+    },
+    {
+      "id": "ev:272b42fbe541-19",
+      "tool": "user",
+      "url": "https://www.patreon.com/torvalds",
+      "note": "Patreon profile page for \"torvalds\" (HTTP 200)",
+      "sha256": "272b42fbe5411635a71d66c1e626ea245191e5fedd26ceac9c6a8636b8060b49",
+      "bytes": 759663,
+      "fetchedAt": "2026-12-30T15:58:46.160Z"
+    },
+    {
+      "id": "ev:f6e11952e7ba-20",
+      "tool": "user",
+      "url": "https://steamcommunity.com/id/torvalds",
+      "note": "Steam profile page for \"torvalds\" (HTTP 200)",
+      "sha256": "f6e11952e7ba87a38360f0dfd3dc7fcb13c641962cbbfcdcdd7bd3127f44cdcb",
+      "bytes": 37510,
+      "fetchedAt": "2026-12-30T15:58:46.160Z"
+    },
+    {
+      "id": "ev:11465805610d-21",
+      "tool": "user",
+      "url": "https://api.github.com/users/torvalds",
+      "note": "GitHub public API profile",
+      "sha256": "11465805610d16f4d001f799c625fff6ccb9e2e30e9beab28ec35b6b3f5399de",
+      "bytes": 0,
+      "fetchedAt": "2026-12-30T15:58:46.160Z"
+    },
+    {
+      "id": "ev:eeed7c0b5659-22",
+      "tool": "user",
+      "url": "https://sites.json/torvalds",
+      "note": "username scan manifest — 27 platforms checked for \"torvalds\"",
+      "sha256": "eeed7c0b56597988f02e74a7efa1279096cfb1d7953f37b10f1733d710f9a4da",
+      "bytes": 2770,
+      "fetchedAt": "2026-12-30T15:58:46.160Z"
+    }
+  ],
+  "findings": [
+    {
+      "level": "info",
+      "title": "1 site(s) could not be classified",
+      "detail": "Blocked, rate-limited or changed markup: PyPI",
+      "source": "user",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "GitHub account age 15.3 years",
+      "detail": "Created 2011-09-03 · 13 public repos · 336215 followers · 0 following",
+      "source": "user",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Primary languages",
+      "detail": "C (10), OpenSCAD (1), C++ (1)",
+      "source": "user",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Most-starred repository",
+      "detail": "linux — 258429 ★ · Linux kernel source tree",
+      "source": "user",
+      "evidence": null
+    },
+    {
+      "level": "medium",
+      "title": "Same handle \"torvalds\" found on 20 platforms",
+      "detail": "Accounts: GitHub, GitLab, Bitbucket, Keybase, Docker Hub, Hugging Face, npm, Substack, WordPress.com, SoundCloud, Telegram, Mastodon, Bluesky, Lichess, Codeforces, Duolingo, Roblox, VK, Patreon, Steam. High reuse makes cross-platform correlation reliable.",
+      "source": "user",
+      "evidence": null
+    }
+  ],
+  "runs": [
+    {
+      "at": "2026-12-30T15:58:46.162Z",
+      "module": "user",
+      "selector": "torvalds",
+      "title": "Username scan · torvalds",
+      "summary": "20/27 platforms have \"torvalds\" · GitHub: Linus Torvalds, 13 repos, 336215 followers · 1 unknown",
+      "ms": 2843,
+      "nodesAdded": 23,
+      "evidence": 22
+    }
+  ],
+  "pivots": [
+    {
+      "label": "Enumerate organizations of GitHub user torvalds",
+      "cmd": "panoptes web https://github.com/torvalds",
+      "why": "Full page teardown of the GitHub profile",
+      "source": "user"
+    }
+  ],
+  "tags": []
+}

@@ -1,0 +1,233 @@
+{
+  "format": "panoptes-case",
+  "version": 1,
+  "id": "photo",
+  "title": "META · photo",
+  "createdAt": "2026-12-30T15:58:57.197Z",
+  "updatedAt": "2026-12-30T15:58:57.202Z",
+  "queryId": "file:C:\\Users\\sbdhk\\.deepai-code\\scratch\\2026-12-29-make-a-direct-manipulated-3d-e52279c3\\panoptes\\_demo\\fixtures\\photo.jpg",
+  "nodes": [
+    {
+      "id": "file:C:\\Users\\sbdhk\\.deepai-code\\scratch\\2026-12-29-make-a-direct-manipulated-3d-e52279c3\\panoptes\\_demo\\fixtures\\photo.jpg",
+      "type": "file",
+      "value": "C:\\Users\\sbdhk\\.deepai-code\\scratch\\2026-12-29-make-a-direct-manipulated-3d-e52279c3\\panoptes\\_demo\\fixtures\\photo.jpg",
+      "label": "C:\\Users\\sbdhk\\.deepai-code\\scratch\\2026-12-29-make-a-direct-manipulated-3d-e52279c3\\panoptes\\_demo\\fixtures\\photo.jpg",
+      "props": {
+        "query": true,
+        "selector": "C:\\Users\\sbdhk\\.deepai-code\\scratch\\2026-12-29-make-a-direct-manipulated-3d-e52279c3\\panoptes\\_demo\\fixtures\\photo.jpg",
+        "module": "meta"
+      },
+      "sources": [
+        "meta"
+      ],
+      "confidence": 1,
+      "firstSeen": "2026-12-30T15:58:57.199Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "case:photo",
+      "type": "case",
+      "value": "photo",
+      "label": "photo",
+      "props": {
+        "title": "META · photo"
+      },
+      "sources": [
+        "meta"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:57.199Z"
+    },
+    {
+      "id": "image:photo.jpg",
+      "type": "image",
+      "value": "photo.jpg",
+      "label": "photo.jpg",
+      "props": {
+        "path": "C:\\Users\\sbdhk\\.deepai-code\\scratch\\2026-12-29-make-a-direct-manipulated-3d-e52279c3\\panoptes\\_demo\\fixtures\\photo.jpg",
+        "kind": "jpeg",
+        "magic": "jpeg",
+        "bytes": 686,
+        "sizeText": "686 B",
+        "sha256": "c9e92864d5d1dfe033fe65bbb8f4271fc47b76615741331d5a6c6eeb5e0f9958",
+        "md5": "5df7d7b789642f233ba0d80dc30dcb0d",
+        "fields": {
+          "make": "PanoptesCam",
+          "model": "PX-1",
+          "software": "FixtureEditor 2.0",
+          "modifyDate": "2025:06:21 14:00:00",
+          "exposureTime": 0.004,
+          "fNumber": 2.8,
+          "dateTimeOriginal": "2025:06:21 14:00:00",
+          "dateTimeDigitized": "2025:06:21 14:00:00",
+          "pixelXDimension": 4000,
+          "pixelYDimension": 3000,
+          "focalLength35": 35,
+          "fNumberText": "f/2.8",
+          "exposureTimeText": "1/250 s"
+        },
+        "gps": {
+          "lat": 48.8584,
+          "lon": 2.2945,
+          "alt": 35,
+          "timestamp": "2025-06-21T14:00:00Z",
+          "direction": 90,
+          "mapDatum": null,
+          "source": "EXIF GPS"
+        },
+        "privacy": {
+          "score": 50,
+          "level": "high",
+          "flags": [
+            {
+              "level": "high",
+              "text": "Exact GPS position embedded: 48.8584, 2.2945 (35 m)"
+            },
+            {
+              "level": "low",
+              "text": "Camera / lens model present"
+            },
+            {
+              "level": "low",
+              "text": "Software / generator fingerprint present"
+            },
+            {
+              "level": "low",
+              "text": "Creation / modification timestamps present"
+            }
+          ]
+        }
+      },
+      "sources": [
+        "meta"
+      ],
+      "confidence": 1,
+      "firstSeen": "2026-12-30T15:58:57.201Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "location:48.858400,2.294500",
+      "type": "location",
+      "value": "48.858400,2.294500",
+      "label": "48.858400,2.294500",
+      "props": {
+        "lat": 48.8584,
+        "lon": 2.2945,
+        "alt": 35,
+        "dms": "48°51'30.2\"N 2°17'40.2\"E",
+        "timestamp": "2025-06-21T14:00:00Z",
+        "timestampAssumedUTC": true,
+        "source": "EXIF GPS"
+      },
+      "sources": [
+        "meta"
+      ],
+      "confidence": 0.98,
+      "firstSeen": "2026-12-30T15:58:57.201Z",
+      "labelExplicit": true
+    }
+  ],
+  "links": [
+    {
+      "key": "case:photo|file:C:\\Users\\sbdhk\\.deepai-code\\scratch\\2026-12-29-make-a-direct-manipulated-3d-e52279c3\\panoptes\\_demo\\fixtures\\photo.jpg|investigates",
+      "from": "case:photo",
+      "to": "file:C:\\Users\\sbdhk\\.deepai-code\\scratch\\2026-12-29-make-a-direct-manipulated-3d-e52279c3\\panoptes\\_demo\\fixtures\\photo.jpg",
+      "label": "investigates",
+      "sources": [
+        "meta"
+      ],
+      "confidence": 1,
+      "evidence": []
+    },
+    {
+      "key": "file:C:\\Users\\sbdhk\\.deepai-code\\scratch\\2026-12-29-make-a-direct-manipulated-3d-e52279c3\\panoptes\\_demo\\fixtures\\photo.jpg|image:photo.jpg|analysed file",
+      "from": "file:C:\\Users\\sbdhk\\.deepai-code\\scratch\\2026-12-29-make-a-direct-manipulated-3d-e52279c3\\panoptes\\_demo\\fixtures\\photo.jpg",
+      "to": "image:photo.jpg",
+      "label": "analysed file",
+      "sources": [
+        "meta"
+      ],
+      "confidence": 1,
+      "evidence": []
+    },
+    {
+      "key": "image:photo.jpg|location:48.858400,2.294500|GPS coordinates",
+      "from": "image:photo.jpg",
+      "to": "location:48.858400,2.294500",
+      "label": "GPS coordinates",
+      "sources": [
+        "meta"
+      ],
+      "confidence": 0.98,
+      "evidence": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev:c9e92864d5d1-1",
+      "tool": "meta",
+      "url": "file:photo.jpg",
+      "note": "SHA-256 recorded for photo.jpg (686 bytes) — computed from the file bytes",
+      "sha256": "c9e92864d5d1dfe033fe65bbb8f4271fc47b76615741331d5a6c6eeb5e0f9958",
+      "bytes": 686,
+      "fetchedAt": "2026-12-30T15:58:57.200Z"
+    }
+  ],
+  "findings": [
+    {
+      "level": "high",
+      "title": "GPS location embedded in photo.jpg",
+      "detail": "48.8584, 2.2945 · altitude 35 m · GPS time 2025-06-21T14:00:00Z UTC · heading 90° · WGS-84 map datum assumed",
+      "source": "meta",
+      "evidence": null
+    },
+    {
+      "level": "high",
+      "title": "Metadata privacy risk 50/100 (high) — photo.jpg",
+      "detail": "Exact GPS position embedded: 48.8584, 2.2945 (35 m) · Camera / lens model present · Software / generator fingerprint present · Creation / modification timestamps present",
+      "source": "meta",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Strip metadata before sharing photo.jpg",
+      "detail": "Tools: exiftool -all= \"photo.jpg\" · mat2 \"photo.jpg\" · or re-encode / \"remove properties\" in your editor.",
+      "source": "meta",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "photo.jpg: 13 metadata field(s)",
+      "detail": "Camera make: PanoptesCam · Camera model: PX-1 · Software: FixtureEditor 2.0 · Modified at: 2025:06:21 14:00:00 · Exposure Time: 0.004 · F Number: 2.8 · Captured at: 2025:06:21 14:00:00 · Digitised at: 2025:06:21 14:00:00 · Pixel X Dimension: 4000 · Pixel Y Dimension: 3000",
+      "source": "meta",
+      "evidence": null
+    }
+  ],
+  "runs": [
+    {
+      "at": "2026-12-30T15:58:57.202Z",
+      "module": "meta",
+      "selector": "C:\\Users\\sbdhk\\.deepai-code\\scratch\\2026-12-29-make-a-direct-manipulated-3d-e52279c3\\panoptes\\_demo\\fixtures\\photo.jpg",
+      "title": "Metadata forensics · photo.jpg",
+      "summary": "photo.jpg (jpeg, 686 B, risk 50) GPS 48.8584,2.2945",
+      "ms": 14,
+      "nodesAdded": 2,
+      "evidence": 1
+    }
+  ],
+  "pivots": [
+    {
+      "label": "Nearby POIs around 48.8584, 2.2945",
+      "cmd": "panoptes geo 48.8584,2.2945",
+      "why": "Identify the exact spot from buildings, shops and landmarks",
+      "auto": true
+    },
+    {
+      "label": "Geolocate 48.858400,2.294500 (POIs, reverse geocode, shadow)",
+      "cmd": "panoptes geo --exif \"C:\\Users\\sbdhk\\.deepai-code\\scratch\\2026-12-29-make-a-direct-manipulated-3d-e52279c3\\panoptes\\_demo\\fixtures\\photo.jpg\"",
+      "why": "EXIF GPS + timestamp from this file",
+      "source": "meta"
+    }
+  ],
+  "tags": []
+}

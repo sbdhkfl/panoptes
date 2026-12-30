@@ -18,7 +18,7 @@ window.PANOPTES_DEMO_CASES = [
       "info": 1
     },
     "updatedAt": "2026-12-30T15:58:33.740Z",
-    "json": "./demo/cases/lenteor.netlify.app.json",
+    "json": "./demo/json/lenteor.netlify.app.json",
     "html": "./demo/case/lenteor.netlify.app.html"
   },
   {
@@ -39,7 +39,7 @@ window.PANOPTES_DEMO_CASES = [
       "medium": 1
     },
     "updatedAt": "2026-12-30T15:58:43.018Z",
-    "json": "./demo/cases/github.com.json",
+    "json": "./demo/json/github.com.json",
     "html": "./demo/case/github.com.html"
   },
   {
@@ -60,7 +60,7 @@ window.PANOPTES_DEMO_CASES = [
       "info": 1
     },
     "updatedAt": "2026-12-30T15:58:36.740Z",
-    "json": "./demo/cases/example.com.json",
+    "json": "./demo/json/example.com.json",
     "html": "./demo/case/example.com.html"
   },
   {
@@ -77,7 +77,7 @@ window.PANOPTES_DEMO_CASES = [
     "vulns": 0,
     "vulnBy": {},
     "updatedAt": "2026-12-30T16:23:41.551Z",
-    "json": "./demo/cases/torvalds-email.json",
+    "json": "./demo/json/torvalds-email.json",
     "html": "./demo/case/torvalds-email.html"
   },
   {
@@ -94,7 +94,7 @@ window.PANOPTES_DEMO_CASES = [
     "vulns": 0,
     "vulnBy": {},
     "updatedAt": "2026-12-30T15:58:46.162Z",
-    "json": "./demo/cases/torvalds.json",
+    "json": "./demo/json/torvalds.json",
     "html": "./demo/case/torvalds.html"
   },
   {
@@ -111,7 +111,7 @@ window.PANOPTES_DEMO_CASES = [
     "vulns": 0,
     "vulnBy": {},
     "updatedAt": "2026-12-30T15:58:49.992Z",
-    "json": "./demo/cases/sbdhkfl.json",
+    "json": "./demo/json/sbdhkfl.json",
     "html": "./demo/case/sbdhkfl.html"
   },
   {
@@ -128,7 +128,7 @@ window.PANOPTES_DEMO_CASES = [
     "vulns": 0,
     "vulnBy": {},
     "updatedAt": "2026-12-30T15:58:51.071Z",
-    "json": "./demo/cases/8.8.8.8.json",
+    "json": "./demo/json/8.8.8.8.json",
     "html": "./demo/case/8.8.8.8.html"
   },
   {
@@ -145,7 +145,7 @@ window.PANOPTES_DEMO_CASES = [
     "vulns": 0,
     "vulnBy": {},
     "updatedAt": "2026-12-30T15:58:55.486Z",
-    "json": "./demo/cases/as15169.json",
+    "json": "./demo/json/as15169.json",
     "html": "./demo/case/as15169.html"
   },
   {
@@ -162,7 +162,7 @@ window.PANOPTES_DEMO_CASES = [
     "vulns": 0,
     "vulnBy": {},
     "updatedAt": "2026-12-30T15:58:56.887Z",
-    "json": "./demo/cases/eiffel.json",
+    "json": "./demo/json/eiffel.json",
     "html": "./demo/case/eiffel.html"
   },
   {
@@ -179,7 +179,7 @@ window.PANOPTES_DEMO_CASES = [
     "vulns": 0,
     "vulnBy": {},
     "updatedAt": "2026-12-30T15:58:57.202Z",
-    "json": "./demo/cases/photo.json",
+    "json": "./demo/json/photo.json",
     "html": "./demo/case/photo.html"
   }
 ];

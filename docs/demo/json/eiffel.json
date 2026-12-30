@@ -1,0 +1,1484 @@
+{
+  "format": "panoptes-case",
+  "version": 1,
+  "id": "eiffel",
+  "title": "GEO · 48.8584,2.2945",
+  "createdAt": "2026-12-30T15:58:56.882Z",
+  "updatedAt": "2026-12-30T15:58:56.887Z",
+  "queryId": "location:48.858400,2.294500",
+  "nodes": [
+    {
+      "id": "location:48.858400,2.294500",
+      "type": "location",
+      "value": "48.858400,2.294500",
+      "label": "48.858400,2.294500",
+      "props": {
+        "query": true,
+        "selector": "48.858400,2.294500",
+        "module": "geo",
+        "lat": 48.8584,
+        "lon": 2.2945,
+        "dms": "48°51'30.2\"N 2°17'40.2\"E",
+        "utm": "31U 448252 5411955",
+        "utmZone": 31,
+        "utmBand": "U",
+        "displayName": "Avenue Gustave Eiffel, Quartier du Gros-Caillou, Paris 7e Arrondissement, Paris, Île-de-France, France métropolitaine, 75007, France",
+        "address": {
+          "road": "Avenue Gustave Eiffel",
+          "quarter": "Quartier du Gros-Caillou",
+          "suburb": "Paris 7e Arrondissement",
+          "city_district": "Paris",
+          "city": "Paris",
+          "ISO3166-2-lvl6": "FR-75C",
+          "state": "Île-de-France",
+          "ISO3166-2-lvl4": "FR-IDF",
+          "region": "France métropolitaine",
+          "postcode": "75007",
+          "country": "France",
+          "country_code": "fr"
+        },
+        "category": "elevator",
+        "solar": {
+          "date": "2025-06-21T14:00:00.000Z",
+          "elevation": 54.34,
+          "azimuth": 236.1,
+          "sunrise": "2025-06-21T03:47:18.141Z",
+          "sunset": "2025-06-21T19:58:07.622Z",
+          "dayLengthMinutes": 971,
+          "polar": null,
+          "shadowLength": 1.26,
+          "shadowDirection": 56.1,
+          "shadowCompass": "NE",
+          "note": "Sun at azimuth 236.1° (SW), elevation 54.3° → a 1.75 m object casts a 1.26 m shadow toward 56.1° (NE).",
+          "timeBasis": "user-supplied time (UTC assumed)"
+        },
+        "source": "coordinates"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 1,
+      "firstSeen": "2026-12-30T15:58:56.882Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "case:eiffel",
+      "type": "case",
+      "value": "eiffel",
+      "label": "eiffel",
+      "props": {
+        "title": "GEO · 48.8584,2.2945"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.883Z"
+    },
+    {
+      "id": "note:country:France",
+      "type": "note",
+      "value": "country:France",
+      "label": "France",
+      "props": {
+        "part": "country"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:56.884Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "note:city:Paris",
+      "type": "note",
+      "value": "city:Paris",
+      "label": "Paris",
+      "props": {
+        "part": "city",
+        "postcode": "75007",
+        "state": "Île-de-France"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:56.884Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/2347326343",
+      "type": "poi",
+      "value": "poi:node/2347326343",
+      "label": "surveillance (46 m)",
+      "props": {
+        "id": "node/2347326343",
+        "category": "man_made",
+        "kind": "surveillance",
+        "lat": 48.8588028,
+        "lon": 2.2946539,
+        "distance": 46,
+        "tags": {
+          "camera:mount": "wall",
+          "camera:type": "dome",
+          "check_date": "2024-04-17",
+          "height": "3.5",
+          "man_made": "surveillance",
+          "surveillance": "public",
+          "surveillance:type": "camera"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/2347326343"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.884Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/996025427",
+      "type": "poi",
+      "value": "poi:node/996025427",
+      "label": "post_box (74 m)",
+      "props": {
+        "id": "node/996025427",
+        "category": "amenity",
+        "kind": "post_box",
+        "lat": 48.8577356,
+        "lon": 2.2946051,
+        "distance": 74,
+        "tags": {
+          "addr:postcode": "75007",
+          "amenity": "post_box",
+          "level": "0",
+          "operator": "La Poste",
+          "operator:wikidata": "Q373724",
+          "operator:wikipedia": "fr:La Poste (entreprise française)",
+          "ref": "A5S6D7",
+          "source": "data.gouv.fr:LaPoste - 06/2015"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/996025427"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.884Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/2347304803",
+      "type": "poi",
+      "value": "poi:node/2347304803",
+      "label": "surveillance (77 m)",
+      "props": {
+        "id": "node/2347304803",
+        "category": "man_made",
+        "kind": "surveillance",
+        "lat": 48.858009,
+        "lon": 2.2953647,
+        "distance": 77,
+        "tags": {
+          "camera:mount": "pole",
+          "camera:type": "dome",
+          "check_date": "2021-11-23",
+          "height": "4",
+          "man_made": "surveillance",
+          "operator": "Préfecture de police de Paris",
+          "operator:wikidata": "Q163265",
+          "ref": "10583",
+          "source:ref": "http://www.prefecturedepolice.interieur.gouv.fr/Prevention/Videoprotection/Videoprotection-repartition-des-cameras-par-arrondissement",
+          "surveillance": "public",
+          "surveillance:type": "camera"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/2347304803"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.884Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/2347326171",
+      "type": "poi",
+      "value": "poi:node/2347326171",
+      "label": "surveillance (77 m)",
+      "props": {
+        "id": "node/2347326171",
+        "category": "man_made",
+        "kind": "surveillance",
+        "lat": 48.8588651,
+        "lon": 2.2937267,
+        "distance": 77,
+        "tags": {
+          "camera:mount": "pole",
+          "camera:type": "dome",
+          "check_date": "2026-03-20",
+          "height": "5",
+          "man_made": "surveillance",
+          "operator": "Préfecture de police de Paris",
+          "operator:wikidata": "Q163265",
+          "ref": "49553",
+          "source:ref": "http://www.prefecturedepolice.interieur.gouv.fr/Prevention/Videoprotection/Videoprotection-repartition-des-cameras-par-arrondissement",
+          "surveillance": "public",
+          "surveillance:type": "camera"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/2347326171"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.884Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/2347326141",
+      "type": "poi",
+      "value": "poi:node/2347326141",
+      "label": "surveillance (79 m)",
+      "props": {
+        "id": "node/2347326141",
+        "category": "man_made",
+        "kind": "surveillance",
+        "lat": 48.8587461,
+        "lon": 2.2935585,
+        "distance": 79,
+        "tags": {
+          "camera:mount": "pole",
+          "camera:type": "dome",
+          "check_date": "2021-11-23",
+          "height": "5",
+          "man_made": "surveillance",
+          "operator": "Préfecture de police de Paris",
+          "operator:wikidata": "Q163265",
+          "ref": "19899",
+          "source:ref": "http://www.prefecturedepolice.interieur.gouv.fr/Prevention/Videoprotection/Videoprotection-repartition-des-cameras-par-arrondissement",
+          "surveillance": "public",
+          "surveillance:type": "camera"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/2347326141"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.884Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/2347304805",
+      "type": "poi",
+      "value": "poi:node/2347304805",
+      "label": "surveillance (83 m)",
+      "props": {
+        "id": "node/2347304805",
+        "category": "man_made",
+        "kind": "surveillance",
+        "lat": 48.8576963,
+        "lon": 2.2948941,
+        "distance": 83,
+        "tags": {
+          "camera:mount": "pole",
+          "camera:type": "dome",
+          "check_date": "2021-11-23",
+          "height": "4",
+          "man_made": "surveillance",
+          "operator": "Préfecture de police de Paris",
+          "operator:wikidata": "Q163265",
+          "ref": "86298",
+          "source:ref": "http://www.prefecturedepolice.interieur.gouv.fr/Prevention/Videoprotection/Videoprotection-repartition-des-cameras-par-arrondissement",
+          "surveillance": "public",
+          "surveillance:type": "camera"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/2347304805"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.884Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/2347304806",
+      "type": "poi",
+      "value": "poi:node/2347304806",
+      "label": "surveillance (83 m)",
+      "props": {
+        "id": "node/2347304806",
+        "category": "man_made",
+        "kind": "surveillance",
+        "lat": 48.8576962,
+        "lon": 2.2948942,
+        "distance": 83,
+        "tags": {
+          "camera:mount": "pole",
+          "camera:type": "dome",
+          "check_date": "2021-11-23",
+          "height": "4.5",
+          "man_made": "surveillance",
+          "surveillance": "public",
+          "surveillance:type": "camera"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/2347304806"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.884Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/2347304804",
+      "type": "poi",
+      "value": "poi:node/2347304804",
+      "label": "surveillance (84 m)",
+      "props": {
+        "id": "node/2347304804",
+        "category": "man_made",
+        "kind": "surveillance",
+        "lat": 48.8576918,
+        "lon": 2.2948823,
+        "distance": 84,
+        "tags": {
+          "camera:mount": "pole",
+          "camera:type": "dome",
+          "check_date": "2021-11-23",
+          "height": "4.5",
+          "man_made": "surveillance",
+          "surveillance": "public",
+          "surveillance:type": "camera"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/2347304804"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/2347304818",
+      "type": "poi",
+      "value": "poi:node/2347304818",
+      "label": "surveillance (88 m)",
+      "props": {
+        "id": "node/2347304818",
+        "category": "man_made",
+        "kind": "surveillance",
+        "lat": 48.8576226,
+        "lon": 2.2942823,
+        "distance": 88,
+        "tags": {
+          "camera:angle": "0",
+          "camera:direction": "135",
+          "camera:mount": "wall",
+          "camera:type": "fixed",
+          "check_date": "2021-10-26",
+          "height": "2.5",
+          "man_made": "surveillance",
+          "surveillance": "outdoor",
+          "surveillance:type": "camera"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/2347304818"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/3097855305",
+      "type": "poi",
+      "value": "poi:node/3097855305",
+      "label": "tree (88 m)",
+      "props": {
+        "id": "node/3097855305",
+        "category": "natural",
+        "kind": "tree",
+        "lat": 48.857639,
+        "lon": 2.2941591,
+        "distance": 88,
+        "tags": {
+          "circumference": "0.30",
+          "denotation": "park",
+          "height": "4",
+          "leaf_type": "broadleaved",
+          "natural": "tree",
+          "species": "Acer griseum"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/3097855305"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/2347304817",
+      "type": "poi",
+      "value": "poi:node/2347304817",
+      "label": "surveillance (89 m)",
+      "props": {
+        "id": "node/2347304817",
+        "category": "man_made",
+        "kind": "surveillance",
+        "lat": 48.8576121,
+        "lon": 2.2942751,
+        "distance": 89,
+        "tags": {
+          "camera:angle": "45",
+          "camera:direction": "290",
+          "camera:mount": "wall",
+          "camera:type": "fixed",
+          "check_date": "2021-10-26",
+          "height": "3.5",
+          "man_made": "surveillance",
+          "surveillance": "outdoor",
+          "surveillance:type": "camera"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/2347304817"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/1168595158",
+      "type": "poi",
+      "value": "poi:node/1168595158",
+      "label": "Toilette Tour Eiffel",
+      "props": {
+        "id": "node/1168595158",
+        "name": "Toilette Tour Eiffel",
+        "category": "amenity",
+        "kind": "toilets",
+        "lat": 48.8584294,
+        "lon": 2.2957348,
+        "distance": 90,
+        "tags": {
+          "access": "yes",
+          "amenity": "toilets",
+          "fee": "no",
+          "name": "Toilette Tour Eiffel",
+          "toilets:wheelchair": "no",
+          "wheelchair": "yes",
+          "wheelchair:description": "Wheelchair access to restroom out of order"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/1168595158"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/2347326366",
+      "type": "poi",
+      "value": "poi:node/2347326366",
+      "label": "surveillance (91 m)",
+      "props": {
+        "id": "node/2347326366",
+        "category": "man_made",
+        "kind": "surveillance",
+        "lat": 48.8582659,
+        "lon": 2.2957328,
+        "distance": 91,
+        "tags": {
+          "camera:angle": "30",
+          "camera:direction": "340",
+          "camera:mount": "pole",
+          "camera:type": "fixed",
+          "check_date": "2022-06-11",
+          "height": "5",
+          "man_made": "surveillance",
+          "surveillance": "outdoor",
+          "surveillance:type": "camera"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/2347326366"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/2347304816",
+      "type": "poi",
+      "value": "poi:node/2347304816",
+      "label": "surveillance (92 m)",
+      "props": {
+        "id": "node/2347304816",
+        "category": "man_made",
+        "kind": "surveillance",
+        "lat": 48.8575861,
+        "lon": 2.2942462,
+        "distance": 92,
+        "tags": {
+          "camera:angle": "35",
+          "camera:direction": "240",
+          "camera:mount": "wall",
+          "camera:type": "fixed",
+          "check_date": "2021-10-26",
+          "height": "3.5",
+          "man_made": "surveillance",
+          "surveillance": "outdoor",
+          "surveillance:type": "camera"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/2347304816"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/2347326401",
+      "type": "poi",
+      "value": "poi:node/2347326401",
+      "label": "surveillance (92 m)",
+      "props": {
+        "id": "node/2347326401",
+        "category": "man_made",
+        "kind": "surveillance",
+        "lat": 48.858268,
+        "lon": 2.2957428,
+        "distance": 92,
+        "tags": {
+          "camera:angle": "30",
+          "camera:direction": "355",
+          "camera:features": "nightvision",
+          "camera:mount": "pole",
+          "camera:type": "fixed",
+          "check_date": "2026-03-20",
+          "height": "4.5",
+          "man_made": "surveillance",
+          "surveillance": "outdoor",
+          "surveillance:type": "camera"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/2347326401"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/3097855286",
+      "type": "poi",
+      "value": "poi:node/3097855286",
+      "label": "tree (93 m)",
+      "props": {
+        "id": "node/3097855286",
+        "category": "natural",
+        "kind": "tree",
+        "lat": 48.8575746,
+        "lon": 2.2946924,
+        "distance": 93,
+        "tags": {
+          "circumference": "0.40",
+          "denotation": "park",
+          "height": "5",
+          "natural": "tree",
+          "species": "Prunus cerasifera",
+          "taxon": "Pissardii"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/3097855286"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/2347370025",
+      "type": "poi",
+      "value": "poi:node/2347370025",
+      "label": "surveillance (95 m)",
+      "props": {
+        "id": "node/2347370025",
+        "category": "man_made",
+        "kind": "surveillance",
+        "lat": 48.8590279,
+        "lon": 2.293623,
+        "distance": 95,
+        "tags": {
+          "camera:mount": "pole",
+          "camera:type": "dome",
+          "check_date": "2021-11-23",
+          "height": "6",
+          "man_made": "surveillance",
+          "operator": "Préfecture de police de Paris",
+          "operator:wikidata": "Q163265",
+          "ref": "39992",
+          "source:ref": "http://www.prefecturedepolice.interieur.gouv.fr/Prevention/Videoprotection/Videoprotection-repartition-des-cameras-par-arrondissement",
+          "surveillance": "public",
+          "surveillance:type": "camera"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/2347370025"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/3097855297",
+      "type": "poi",
+      "value": "poi:node/3097855297",
+      "label": "tree (95 m)",
+      "props": {
+        "id": "node/3097855297",
+        "category": "natural",
+        "kind": "tree",
+        "lat": 48.857609,
+        "lon": 2.2940008,
+        "distance": 95,
+        "tags": {
+          "circumference": "0.80",
+          "denotation": "park",
+          "height": "5",
+          "leaf_type": "broadleaved",
+          "natural": "tree",
+          "species": "Cydonia oblonga"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/3097855297"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/2347304809",
+      "type": "poi",
+      "value": "poi:node/2347304809",
+      "label": "surveillance (98 m)",
+      "props": {
+        "id": "node/2347304809",
+        "category": "man_made",
+        "kind": "surveillance",
+        "lat": 48.8575162,
+        "lon": 2.2944531,
+        "distance": 98,
+        "tags": {
+          "camera:angle": "20",
+          "camera:direction": "315",
+          "camera:mount": "wall",
+          "camera:type": "fixed",
+          "check_date": "2021-11-23",
+          "height": "3.5",
+          "man_made": "surveillance",
+          "surveillance": "outdoor",
+          "surveillance:type": "camera"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/2347304809"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/3097855270",
+      "type": "poi",
+      "value": "poi:node/3097855270",
+      "label": "tree (99 m)",
+      "props": {
+        "id": "node/3097855270",
+        "category": "natural",
+        "kind": "tree",
+        "lat": 48.8575108,
+        "lon": 2.2946017,
+        "distance": 99,
+        "tags": {
+          "circumference": "0.80",
+          "denotation": "park",
+          "height": "6",
+          "leaf_type": "broadleaved",
+          "natural": "tree",
+          "species": "Koelreuteria paniculata"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/3097855270"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/2347304810",
+      "type": "poi",
+      "value": "poi:node/2347304810",
+      "label": "surveillance (100 m)",
+      "props": {
+        "id": "node/2347304810",
+        "category": "man_made",
+        "kind": "surveillance",
+        "lat": 48.8575041,
+        "lon": 2.2944345,
+        "distance": 100,
+        "tags": {
+          "camera:angle": "0",
+          "camera:direction": "270",
+          "camera:mount": "roof",
+          "camera:type": "fixed",
+          "check_date": "2022-06-11",
+          "height": "3.5",
+          "man_made": "surveillance",
+          "surveillance": "outdoor",
+          "surveillance:type": "camera"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/2347304810"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/2347304807",
+      "type": "poi",
+      "value": "poi:node/2347304807",
+      "label": "surveillance (101 m)",
+      "props": {
+        "id": "node/2347304807",
+        "category": "man_made",
+        "kind": "surveillance",
+        "lat": 48.8574915,
+        "lon": 2.2944546,
+        "distance": 101,
+        "tags": {
+          "camera:angle": "70",
+          "camera:direction": "190",
+          "camera:mount": "wall",
+          "camera:type": "fixed",
+          "check_date": "2021-11-23",
+          "height": "3.5",
+          "man_made": "surveillance",
+          "surveillance": "outdoor",
+          "surveillance:type": "camera"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/2347304807"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/3097855292",
+      "type": "poi",
+      "value": "poi:node/3097855292",
+      "label": "tree (101 m)",
+      "props": {
+        "id": "node/3097855292",
+        "category": "natural",
+        "kind": "tree",
+        "lat": 48.8575949,
+        "lon": 2.2938538,
+        "distance": 101,
+        "tags": {
+          "circumference": "0.85",
+          "denotation": "park",
+          "genus": "Liquidambar",
+          "height": "10",
+          "leaf_type": "broadleaved",
+          "natural": "tree",
+          "species": "Liquidambar styraciflua"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/3097855292"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/653598360",
+      "type": "poi",
+      "value": "poi:node/653598360",
+      "label": "crossing (104 m)",
+      "props": {
+        "id": "node/653598360",
+        "category": "highway",
+        "kind": "crossing",
+        "lat": 48.8591266,
+        "lon": 2.2936068,
+        "distance": 104,
+        "tags": {
+          "button_operated": "yes",
+          "crossing": "traffic_signals",
+          "crossing:island": "no",
+          "crossing:markings": "zebra",
+          "crossing:signals": "no",
+          "highway": "crossing",
+          "kerb": "lowered",
+          "tactile_paving": "no"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/653598360"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/3097855278",
+      "type": "poi",
+      "value": "poi:node/3097855278",
+      "label": "tree (105 m)",
+      "props": {
+        "id": "node/3097855278",
+        "category": "natural",
+        "kind": "tree",
+        "lat": 48.8575376,
+        "lon": 2.293928,
+        "distance": 105,
+        "tags": {
+          "circumference": "1.20",
+          "denotation": "park",
+          "genus": "Prunus",
+          "height": "13",
+          "leaf_type": "broadleaved",
+          "natural": "tree",
+          "species": "Prunus persica"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/3097855278"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/3097855279",
+      "type": "poi",
+      "value": "poi:node/3097855279",
+      "label": "tree (105 m)",
+      "props": {
+        "id": "node/3097855279",
+        "category": "natural",
+        "kind": "tree",
+        "lat": 48.8575377,
+        "lon": 2.2950955,
+        "distance": 105,
+        "tags": {
+          "circumference": "0.35",
+          "denotation": "park",
+          "genus": "Platanus",
+          "height": "6",
+          "leaf_cycle": "deciduous",
+          "leaf_type": "broadleaved",
+          "natural": "tree",
+          "species": "Platanus × hispanica",
+          "species:wikidata": "Q161374"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/3097855279"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/3097855298",
+      "type": "poi",
+      "value": "poi:node/3097855298",
+      "label": "tree (106 m)",
+      "props": {
+        "id": "node/3097855298",
+        "category": "natural",
+        "kind": "tree",
+        "lat": 48.8576242,
+        "lon": 2.2936669,
+        "distance": 106,
+        "tags": {
+          "circumference": "0.80",
+          "denotation": "park",
+          "height": "5",
+          "leaf_type": "broadleaved",
+          "natural": "tree",
+          "species": "Salix rosmarinifolia"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/3097855298"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/2347304808",
+      "type": "poi",
+      "value": "poi:node/2347304808",
+      "label": "surveillance (107 m)",
+      "props": {
+        "id": "node/2347304808",
+        "category": "man_made",
+        "kind": "surveillance",
+        "lat": 48.8574376,
+        "lon": 2.2943673,
+        "distance": 107,
+        "tags": {
+          "camera:angle": "60",
+          "camera:direction": "200",
+          "camera:mount": "wall",
+          "camera:type": "fixed",
+          "check_date": "2022-06-11",
+          "height": "3.5",
+          "man_made": "surveillance",
+          "surveillance": "outdoor",
+          "surveillance:type": "camera"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/2347304808"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/653598358",
+      "type": "poi",
+      "value": "poi:node/653598358",
+      "label": "crossing (108 m)",
+      "props": {
+        "id": "node/653598358",
+        "category": "highway",
+        "kind": "crossing",
+        "lat": 48.8588269,
+        "lon": 2.2931729,
+        "distance": 108,
+        "tags": {
+          "button_operated": "yes",
+          "crossing": "traffic_signals",
+          "crossing:island": "no",
+          "crossing:markings": "zebra",
+          "highway": "crossing",
+          "kerb": "lowered",
+          "tactile_paving": "yes"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/653598358"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "poi:poi:node/3097855263",
+      "type": "poi",
+      "value": "poi:node/3097855263",
+      "label": "tree (108 m)",
+      "props": {
+        "id": "node/3097855263",
+        "category": "natural",
+        "kind": "tree",
+        "lat": 48.8574923,
+        "lon": 2.2950209,
+        "distance": 108,
+        "tags": {
+          "circumference": "2.10",
+          "denotation": "park",
+          "genus": "Platanus",
+          "height": "12",
+          "leaf_cycle": "deciduous",
+          "leaf_type": "broadleaved",
+          "natural": "tree",
+          "species": "Platanus × hispanica",
+          "species:wikidata": "Q161374"
+        },
+        "osmUrl": "https://www.openstreetmap.org/node/3097855263"
+      },
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:56.885Z",
+      "labelExplicit": true
+    }
+  ],
+  "links": [
+    {
+      "key": "case:eiffel|location:48.858400,2.294500|investigates",
+      "from": "case:eiffel",
+      "to": "location:48.858400,2.294500",
+      "label": "investigates",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 1,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|note:city:Paris|in city",
+      "from": "location:48.858400,2.294500",
+      "to": "note:city:Paris",
+      "label": "in city",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/2347326343|46 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/2347326343",
+      "label": "46 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/996025427|74 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/996025427",
+      "label": "74 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/2347304803|77 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/2347304803",
+      "label": "77 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/2347326171|77 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/2347326171",
+      "label": "77 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/2347326141|79 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/2347326141",
+      "label": "79 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/2347304805|83 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/2347304805",
+      "label": "83 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/2347304806|83 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/2347304806",
+      "label": "83 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/2347304804|84 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/2347304804",
+      "label": "84 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/2347304818|88 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/2347304818",
+      "label": "88 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/3097855305|88 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/3097855305",
+      "label": "88 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/2347304817|89 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/2347304817",
+      "label": "89 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/1168595158|90 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/1168595158",
+      "label": "90 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/2347326366|91 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/2347326366",
+      "label": "91 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/2347304816|92 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/2347304816",
+      "label": "92 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/2347326401|92 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/2347326401",
+      "label": "92 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/3097855286|93 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/3097855286",
+      "label": "93 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/2347370025|95 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/2347370025",
+      "label": "95 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/3097855297|95 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/3097855297",
+      "label": "95 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/2347304809|98 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/2347304809",
+      "label": "98 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/3097855270|99 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/3097855270",
+      "label": "99 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/2347304810|100 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/2347304810",
+      "label": "100 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/2347304807|101 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/2347304807",
+      "label": "101 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/3097855292|101 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/3097855292",
+      "label": "101 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/653598360|104 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/653598360",
+      "label": "104 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/3097855278|105 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/3097855278",
+      "label": "105 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/3097855279|105 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/3097855279",
+      "label": "105 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/3097855298|106 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/3097855298",
+      "label": "106 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/2347304808|107 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/2347304808",
+      "label": "107 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/653598358|108 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/653598358",
+      "label": "108 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "location:48.858400,2.294500|poi:poi:node/3097855263|108 m away",
+      "from": "location:48.858400,2.294500",
+      "to": "poi:poi:node/3097855263",
+      "label": "108 m away",
+      "sources": [
+        "geo"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev:d95e988daa88-1",
+      "tool": "geo",
+      "url": "nominatim:48.8584,2.2945",
+      "note": "reverse geocode result",
+      "sha256": "d95e988daa883c630a55ebe0d72eb79b439214eba89affe5ef4e9f5985093ae9",
+      "bytes": 496,
+      "fetchedAt": "2026-12-30T15:58:56.883Z"
+    },
+    {
+      "id": "ev:974b29ff331c-2",
+      "tool": "geo",
+      "url": "overpass:48.8584,2.2945:150",
+      "note": "OpenStreetMap features within 150 m (Overpass)",
+      "sha256": "974b29ff331cc95de3c7286631c449485f8e254414c1cd8c24803a78d0ae03e0",
+      "bytes": 6210,
+      "fetchedAt": "2026-12-30T15:58:56.883Z"
+    }
+  ],
+  "findings": [
+    {
+      "level": "info",
+      "title": "Reverse geocode",
+      "detail": "Avenue Gustave Eiffel, Quartier du Gros-Caillou, Paris 7e Arrondissement, Paris, Île-de-France, France métropolitaine, 75007, France (nominatim)",
+      "source": "geo",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "50 OSM features within 150 m",
+      "detail": "Toilette Tour Eiffel [toilets] (90 m) · surveillance (46 m) · post_box (74 m) · surveillance (77 m) · surveillance (77 m) · surveillance (79 m) · surveillance (83 m) · surveillance (83 m) · surveillance (84 m) · surveillance (88 m)",
+      "source": "geo",
+      "evidence": null
+    },
+    {
+      "level": "medium",
+      "title": "Notable feature(s) nearby",
+      "detail": "surveillance — landmarks, cameras and sensitive sites help confirm or refute the exact position.",
+      "source": "geo",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Sun at 236° azimuth, 54.3° elevation",
+      "detail": "Sun at azimuth 236.1° (SW), elevation 54.3° → a 1.75 m object casts a 1.26 m shadow toward 56.1° (NE). (user-supplied time (UTC assumed))",
+      "source": "geo",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Sunrise 03:47 UTC · sunset 19:58:07 UTC (approx., computed)",
+      "detail": "Day length 16.18 h · solar noon 11:52 UTC. Times assume the photo timestamp is UTC; shift by the local UTC offset if needed.",
+      "source": "geo",
+      "evidence": null
+    }
+  ],
+  "runs": [
+    {
+      "at": "2026-12-30T15:58:56.886Z",
+      "module": "geo",
+      "selector": "48.858400,2.294500",
+      "title": "Geolocation · 48.858400,2.294500",
+      "summary": "48.858400,2.294500 · Avenue Gustave Eiffel,  Quartier du Gros-Caillou,  Paris 7e Arrondissement · 50 POIs in 150 m · sun 54° / az 236°",
+      "ms": 1107,
+      "nodesAdded": 32,
+      "evidence": 2
+    }
+  ],
+  "pivots": [
+    {
+      "label": "Nearby POIs around 48.8584, 2.2945",
+      "cmd": "panoptes geo 48.8584,2.2945",
+      "why": "Identify the exact spot from buildings, shops and landmarks",
+      "auto": true
+    }
+  ],
+  "tags": []
+}

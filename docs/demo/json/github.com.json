@@ -1,0 +1,1830 @@
+{
+  "format": "panoptes-case",
+  "version": 1,
+  "id": "github.com",
+  "title": "DOMAIN · github.com",
+  "createdAt": "2026-12-30T15:58:43.014Z",
+  "updatedAt": "2026-12-30T15:58:43.018Z",
+  "queryId": "domain:github.com",
+  "nodes": [
+    {
+      "id": "domain:github.com",
+      "type": "domain",
+      "value": "github.com",
+      "label": "github.com",
+      "props": {
+        "query": true,
+        "selector": "github.com",
+        "module": "domain",
+        "domain": "github.com",
+        "a": [
+          "140.82.114.3"
+        ],
+        "aaaa": [],
+        "mx": [
+          {
+            "priority": 0,
+            "host": "github-com.mail.protection.outlook.com"
+          }
+        ],
+        "ns": [
+          "dns2.p08.nsone.net",
+          "dns4.p08.nsone.net",
+          "dns3.p08.nsone.net",
+          "dns1.p08.nsone.net",
+          "ns-421.awsdns-52.com",
+          "ns-1707.awsdns-21.co.uk",
+          "ns-520.awsdns-01.net",
+          "ns-1283.awsdns-32.org"
+        ],
+        "txt": [
+          "MS=ms58704441",
+          "google-site-verification=82Le34Flgtd15ojYhHlGF_6g72muSjamlMVThBOJpks",
+          "v=spf1 ip4:192.30.252.0/22 ip4:172.170.10.240/28 ip4:40.78.162.192/28 ip4:172.170.3.48/28 include:spf.protection.outlook.com include:_netblocks.google.com include:_netblocks2.google.com include:mail.zendesk.com include:_spf.salesforce.com include:servers.mcsv.net include:mktomail.com include:sendgrid.net ip4:62.253.227.114 ip4:166.78.69.169 ip4:166.78.69.170 ip4:166.78.71.131 ~all",
+          "google-site-verification=UTM-3akMgubp6tQtgEuAkYNYLyYAvpTnnSrDMWoDR3o",
+          "docusign=087098e3-3d46-47b7-9b4e-8a23028154cd",
+          "MS=6BF03E6AF5CB689E315FB6199603BABF2C88D805",
+          "adobe-idp-site-verification=b92c9e999aef825edc36e0a3d847d2dbad5b2fc0e05c79ddd7a16139b48ecf4b",
+          "00Dd0000000hHE0=1TBKg000000TN2r",
+          "serval-domain-verification-ydryhj=qbkiEakpwEpTvHh5fIiCqtaue",
+          "apple-domain-verification=RyQhdzTl6Z6x8ZP4",
+          "openai-domain-verification=dv-3nh33eQwdkotMIAzLrIDVZo1",
+          "anthropic-domain-verification-4az7qn=if8YWuRRqwLycGJDooumzHtxm"
+        ],
+        "soa": {
+          "mname": "dns1.p08.nsone.net",
+          "rname": "hostmaster.nsone.net",
+          "serial": 1656468023,
+          "refresh": 43200,
+          "retry": 7200,
+          "expire": 1209600,
+          "minimum": 3600
+        },
+        "caa": [
+          {
+            "flags": 0,
+            "tag": "issuewild",
+            "value": "letsencrypt.org"
+          },
+          {
+            "flags": 0,
+            "tag": "issue",
+            "value": "globalsign.com"
+          },
+          {
+            "flags": 0,
+            "tag": "issuewild",
+            "value": "digicert.com"
+          },
+          {
+            "flags": 0,
+            "tag": "issue",
+            "value": "sectigo.com"
+          },
+          {
+            "flags": 0,
+            "tag": "issuewild",
+            "value": "sectigo.com"
+          },
+          {
+            "flags": 0,
+            "tag": "issue",
+            "value": "digicert.com"
+          },
+          {
+            "flags": 0,
+            "tag": "issue",
+            "value": "letsencrypt.org"
+          }
+        ],
+        "cname": [],
+        "registrar": "MarkMonitor Inc.",
+        "registrarAbuseEmail": "abusecomplaints@markmonitor.com",
+        "created": "2007-10-09T18:20:50Z",
+        "updated": "2026-09-07T09:22:52Z",
+        "expires": "2028-10-09T18:20:50Z",
+        "statuses": [
+          "client delete prohibited",
+          "client transfer prohibited",
+          "client update prohibited"
+        ],
+        "nameservers": [
+          "dns1.p08.nsone.net",
+          "dns2.p08.nsone.net",
+          "dns3.p08.nsone.net",
+          "dns4.p08.nsone.net",
+          "ns-1283.awsdns-32.org",
+          "ns-1707.awsdns-21.co.uk",
+          "ns-421.awsdns-52.com",
+          "ns-520.awsdns-01.net"
+        ],
+        "dnssec": false,
+        "emailSecurity": {
+          "spf": "v=spf1 ip4:192.30.252.0/22 ip4:172.170.10.240/28 ip4:40.78.162.192/28 ip4:172.170.3.48/28 include:spf.protection.outlook.com include:_netblocks.google.com include:_netblocks2.google.com include:mail.zendesk.com include:_spf.salesforce.com include:servers.mcsv.net include:mktomail.com include:sendgrid.net ip4:62.253.227.114 ip4:166.78.69.169 ip4:166.78.69.170 ip4:166.78.71.131 ~all",
+          "spfAll": "~all",
+          "dmarc": "quarantine",
+          "dmarcRaw": "v=DMARC1; p=quarantine; sp=reject; pct=100; rua=mailto:dmarc@github.com; ruf=mailto:dmarc@github.com; fo=1",
+          "dkimSelectors": [
+            "google",
+            "selector1",
+            "k1",
+            "s1",
+            "s2"
+          ],
+          "dkim": [
+            {
+              "selector": "google",
+              "key": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAj6T5sl/RwdSqGoYWaWaFbS2UAeyPrEmd0gogocmRfS441qwR8/0KB81Hw89P0l4YiFRrXYk7NVIGfy"
+            },
+            {
+              "selector": "selector1",
+              "key": "v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCxZC/z2cK+2s1f/ktzSDSeFzkfIHrjwtGFsfKMAYvKaXjPVNzKykpbXBkX5nB7dVUTFttda7aROr2iSrIseQ"
+            },
+            {
+              "selector": "k1",
+              "key": "k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDbNrX2cY/GUKIFx2G/1I00ftdAj713WP9AQ1xir85i89sA2guU0ta4UX1Xzm06XIU6iBP41VwmPwBGRNofhBVR+e6WHUo"
+            },
+            {
+              "selector": "s1",
+              "key": "k=rsa; t=s; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyn3fMCVpb7ryIRKOGXhXVGYmsWUitNlSckqGHOwNFZgFadplOrD+Qzf1XQkP7MH/VB/97DsAAJGtEXW1Uq"
+            },
+            {
+              "selector": "s2",
+              "key": "k=rsa; t=s; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnNt2/H6bKs99C6DAaokPp62KN9mKaD20D1PBakkObejkJvzM6Un/fKHPeI2/qXdvFFBPQE3mxMNoe+hwBV"
+            }
+          ],
+          "dnssec": false,
+          "score": 80
+        },
+        "subdomains": [],
+        "wildcardCert": [],
+        "website": {
+          "url": "https://github.com/",
+          "finalUrl": "https://github.com/",
+          "status": 200,
+          "title": "GitHub · Change is constant. GitHub keeps you ahead. · GitHub · GitHub",
+          "description": "Join the world's most widely adopted, AI-powered developer platform where millions of developers, businesses, and the largest open source community build software that advances humanity.",
+          "server": "github.com",
+          "poweredBy": null,
+          "tech": [
+            "GitHub Pages"
+          ],
+          "security": {
+            "grade": "B",
+            "score": 88,
+            "missing": [
+              "Permissions-Policy",
+              "Cross-Origin-Opener-Policy"
+            ]
+          },
+          "favicon": 784597167,
+          "tls": {
+            "subject": {
+              "CN": "github.com",
+              "O": null,
+              "C": null
+            },
+            "issuer": {
+              "CN": "YE2",
+              "O": "Let's Encrypt",
+              "C": "US"
+            },
+            "validTo": "2027-03-27T23:42:09.000Z",
+            "daysLeft": 87,
+            "sanCount": 2,
+            "selfSigned": false
+          },
+          "wayback": null,
+          "robots": {
+            "disallow": 100,
+            "interesting": [
+              "/account-login",
+              "/.git/",
+              "*/.git/",
+              "/*.git$"
+            ]
+          },
+          "sitemap": null,
+          "vulns": [
+            {
+              "id": "csp-object-src",
+              "title": "CSP does not block object-src",
+              "severity": "info",
+              "score": 0,
+              "cwe": "CWE-1021",
+              "owasp": null,
+              "cve": null,
+              "confidence": 0.7,
+              "evidence": "default-src 'none'; base-uri 'self'; child-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/; connect-src 'self' uploads.github.com www.githubstatus.com colle",
+              "impact": "Legacy plugin/object content can still be embedded.",
+              "remediation": "Add object-src 'none' to the policy.",
+              "verify": "Inspect the Content-Security-Policy header.",
+              "category": "web",
+              "source": "passive"
+            },
+            {
+              "id": "missing-permissions-policy",
+              "title": "Missing Permissions-Policy",
+              "severity": "low",
+              "score": 3,
+              "cwe": "CWE-1021",
+              "owasp": null,
+              "cve": null,
+              "confidence": 0.7,
+              "evidence": "No Permissions-Policy header",
+              "impact": "Embedded third-party frames may request camera, microphone, geolocation or payment access.",
+              "remediation": "Send Permissions-Policy: camera=(), microphone=(), geolocation=().",
+              "verify": "curl -sI https://github.com",
+              "category": "web",
+              "source": "passive"
+            },
+            {
+              "id": "missing-coop",
+              "title": "Missing Cross-Origin-Opener-Policy",
+              "severity": "low",
+              "score": 3,
+              "cwe": "CWE-1021",
+              "owasp": null,
+              "cve": null,
+              "confidence": 0.7,
+              "evidence": "No Cross-Origin-Opener-Policy header",
+              "impact": "Pages opened from this site share a browsing-context group with cross-origin openers (window reference / XS-Leak surface).",
+              "remediation": "Send Cross-Origin-Opener-Policy: same-origin.",
+              "verify": "curl -sI https://github.com",
+              "category": "web",
+              "source": "passive"
+            },
+            {
+              "id": "missing-corp",
+              "title": "Missing Cross-Origin-Resource-Policy",
+              "severity": "info",
+              "score": 0,
+              "cwe": "CWE-1021",
+              "owasp": null,
+              "cve": null,
+              "confidence": 0.7,
+              "evidence": "No Cross-Origin-Resource-Policy header",
+              "impact": "Other origins can embed this site's resources (image/script inclusion).",
+              "remediation": "Send Cross-Origin-Resource-Policy: same-origin (or same-site) if the site does not serve third-party assets.",
+              "verify": "curl -sI https://github.com",
+              "category": "web",
+              "source": "passive"
+            },
+            {
+              "id": "robots-sensitive",
+              "title": "robots.txt reveals 3 sensitive/backup path(s)",
+              "severity": "medium",
+              "score": 5.5,
+              "cwe": "CWE-538",
+              "owasp": "A01:2021",
+              "cve": null,
+              "confidence": 0.7,
+              "evidence": "/.git/, */.git/, /*.git$",
+              "impact": "robots.txt is public; paths like /.git, /.env, /backup.zip or /admin are direct targets. If they exist, source code, credentials or databases leak.",
+              "remediation": "Remove sensitive paths from robots.txt, deny them at the server/WAF and verify they return 404/403.",
+              "verify": "curl -s -o NUL -w \"%{http_code}\" https://github.com/.git/",
+              "category": "web",
+              "source": "passive"
+            },
+            {
+              "id": "spf-soft",
+              "title": "SPF is permissive (~all)",
+              "severity": "low",
+              "score": 3,
+              "cwe": "CWE-290",
+              "owasp": null,
+              "cve": null,
+              "confidence": 0.7,
+              "evidence": "v=spf1 ip4:192.30.252.0/22 ip4:172.170.10.240/28 ip4:40.78.162.192/28 ip4:172.170.3.48/28 include:spf.protection.outlook.com include:_netblocks.google.com include:_netblocks2.google.com include:mail.zendesk.com include:_spf.salesforce.com include:servers.mcsv.net include:mktomail.com include:sendgrid.net ip4:62.253.227.114 ip4:166.78.69.169 ip4:166.78.69.170 ip4:166.78.71.131 ~all",
+              "impact": "Spoofed mail is accepted or marked rather than rejected.",
+              "remediation": "Finish the SPF record with -all after confirming all legitimate senders are listed.",
+              "verify": "nslookup -type=txt github.com",
+              "category": "web",
+              "source": "passive"
+            },
+            {
+              "id": "no-dnssec",
+              "title": "DNSSEC not detected",
+              "severity": "low",
+              "score": 3,
+              "cwe": "CWE-350",
+              "owasp": null,
+              "cve": null,
+              "confidence": 0.7,
+              "evidence": "No AD flag on the DNS response",
+              "impact": "DNS answers can be spoofed/cache-poisoned without detection.",
+              "remediation": "Sign the zone (DS record at the registrar) if the registrar/TLD supports it.",
+              "verify": "dig +dnssec <domain> NS",
+              "category": "web",
+              "source": "passive"
+            }
+          ],
+          "vulnSummary": {
+            "total": 7,
+            "by": {
+              "critical": 0,
+              "high": 0,
+              "medium": 1,
+              "low": 4,
+              "info": 2
+            },
+            "weighted": 7,
+            "grade": "C",
+            "riskScore": 28
+          }
+        }
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 1,
+      "firstSeen": "2026-12-30T15:58:43.015Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "case:github.com",
+      "type": "case",
+      "value": "github.com",
+      "label": "github.com",
+      "props": {
+        "title": "DOMAIN · github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.015Z"
+    },
+    {
+      "id": "ip:140.82.114.3",
+      "type": "ip",
+      "value": "140.82.114.3",
+      "label": "140.82.114.3",
+      "props": {
+        "resolvedFrom": "github.com",
+        "record": "A"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T15:58:43.016Z"
+    },
+    {
+      "id": "domain:github-com.mail.protection.outlook.com",
+      "type": "domain",
+      "value": "github-com.mail.protection.outlook.com",
+      "label": "github-com.mail.protection.outlook.com",
+      "props": {
+        "role": "MX",
+        "priority": 0
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.85,
+      "firstSeen": "2026-12-30T15:58:43.016Z"
+    },
+    {
+      "id": "org:markmonitor inc.",
+      "type": "org",
+      "value": "markmonitor inc.",
+      "label": "MarkMonitor Inc.",
+      "props": {
+        "role": "registrar",
+        "handle": "292",
+        "abuseEmail": "abusecomplaints@markmonitor.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.95,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "cert:2d:57:6e:b2:c5:39:4b:d7:b3:ea:d4:d1:01:be:a4:70:3b:fe:20:77:99:18:16:40:b9:51:27:52:70:f0:fb:22",
+      "type": "cert",
+      "value": "2d:57:6e:b2:c5:39:4b:d7:b3:ea:d4:d1:01:be:a4:70:3b:fe:20:77:99:18:16:40:b9:51:27:52:70:f0:fb:22",
+      "label": "github.com",
+      "props": {
+        "subject": {
+          "CN": "github.com",
+          "O": null,
+          "C": null
+        },
+        "issuer": {
+          "CN": "YE2",
+          "O": "Let's Encrypt",
+          "C": "US"
+        },
+        "validFrom": "2026-12-27T23:42:10.000Z",
+        "validTo": "2027-03-27T23:42:09.000Z",
+        "daysLeft": 87,
+        "sanCount": 2,
+        "san": [
+          "github.com",
+          "www.github.com"
+        ],
+        "serial": "0569B07CA1BB03348820B56CBCB3C23C687F",
+        "selfSigned": false,
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_128_GCM_SHA256"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 1,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "tech:github pages",
+      "type": "tech",
+      "value": "github pages",
+      "label": "github pages",
+      "props": {
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z"
+    },
+    {
+      "id": "account:github:platform",
+      "type": "account",
+      "value": "github:platform",
+      "label": "GitHub · platform",
+      "props": {
+        "site": "GitHub",
+        "handle": "platform",
+        "url": "https://github.com/platform",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:github:open-source",
+      "type": "account",
+      "value": "github:open-source",
+      "label": "GitHub · open-source",
+      "props": {
+        "site": "GitHub",
+        "handle": "open-source",
+        "url": "https://github.com/open-source",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:github:resources",
+      "type": "account",
+      "value": "github:resources",
+      "label": "GitHub · resources",
+      "props": {
+        "site": "GitHub",
+        "handle": "resources",
+        "url": "https://github.com/resources",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:github:team",
+      "type": "account",
+      "value": "github:team",
+      "label": "GitHub · team",
+      "props": {
+        "site": "GitHub",
+        "handle": "team",
+        "url": "https://github.com/team",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:github:solutions",
+      "type": "account",
+      "value": "github:solutions",
+      "label": "GitHub · solutions",
+      "props": {
+        "site": "GitHub",
+        "handle": "solutions",
+        "url": "https://github.com/solutions",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:github:why-github",
+      "type": "account",
+      "value": "github:why-github",
+      "label": "GitHub · why-github",
+      "props": {
+        "site": "GitHub",
+        "handle": "why-github",
+        "url": "https://github.com/why-github",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:github:customer-stories",
+      "type": "account",
+      "value": "github:customer-stories",
+      "label": "GitHub · customer-stories",
+      "props": {
+        "site": "GitHub",
+        "handle": "customer-stories",
+        "url": "https://github.com/customer-stories",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:github:trust-center",
+      "type": "account",
+      "value": "github:trust-center",
+      "label": "GitHub · trust-center",
+      "props": {
+        "site": "GitHub",
+        "handle": "trust-center",
+        "url": "https://github.com/trust-center",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:github:partners",
+      "type": "account",
+      "value": "github:partners",
+      "label": "GitHub · partners",
+      "props": {
+        "site": "GitHub",
+        "handle": "partners",
+        "url": "https://github.com/partners",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:github:jrouwe",
+      "type": "account",
+      "value": "github:jrouwe",
+      "label": "GitHub · jrouwe",
+      "props": {
+        "site": "GitHub",
+        "handle": "jrouwe",
+        "url": "https://github.com/jrouwe",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:github:nvidia",
+      "type": "account",
+      "value": "github:nvidia",
+      "label": "GitHub · NVIDIA",
+      "props": {
+        "site": "GitHub",
+        "handle": "NVIDIA",
+        "url": "https://github.com/NVIDIA",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:github:nautechsystems",
+      "type": "account",
+      "value": "github:nautechsystems",
+      "label": "GitHub · nautechsystems",
+      "props": {
+        "site": "GitHub",
+        "handle": "nautechsystems",
+        "url": "https://github.com/nautechsystems",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:github:lollipopkit",
+      "type": "account",
+      "value": "github:lollipopkit",
+      "label": "GitHub · lollipopkit",
+      "props": {
+        "site": "GitHub",
+        "handle": "lollipopkit",
+        "url": "https://github.com/lollipopkit",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:github:darktable-org",
+      "type": "account",
+      "value": "github:darktable-org",
+      "label": "GitHub · darktable-org",
+      "props": {
+        "site": "GitHub",
+        "handle": "darktable-org",
+        "url": "https://github.com/darktable-org",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:github:servo",
+      "type": "account",
+      "value": "github:servo",
+      "label": "GitHub · servo",
+      "props": {
+        "site": "GitHub",
+        "handle": "servo",
+        "url": "https://github.com/servo",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:github:codecrafters-io",
+      "type": "account",
+      "value": "github:codecrafters-io",
+      "label": "GitHub · codecrafters-io",
+      "props": {
+        "site": "GitHub",
+        "handle": "codecrafters-io",
+        "url": "https://github.com/codecrafters-io",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:github:apache",
+      "type": "account",
+      "value": "github:apache",
+      "label": "GitHub · apache",
+      "props": {
+        "site": "GitHub",
+        "handle": "apache",
+        "url": "https://github.com/apache",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:github:microsoft",
+      "type": "account",
+      "value": "github:microsoft",
+      "label": "GitHub · microsoft",
+      "props": {
+        "site": "GitHub",
+        "handle": "microsoft",
+        "url": "https://github.com/microsoft",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:github:openai",
+      "type": "account",
+      "value": "github:openai",
+      "label": "GitHub · openai",
+      "props": {
+        "site": "GitHub",
+        "handle": "openai",
+        "url": "https://github.com/openai",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:github:floating-ui",
+      "type": "account",
+      "value": "github:floating-ui",
+      "label": "GitHub · floating-ui",
+      "props": {
+        "site": "GitHub",
+        "handle": "floating-ui",
+        "url": "https://github.com/floating-ui",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:github:services",
+      "type": "account",
+      "value": "github:services",
+      "label": "GitHub · services",
+      "props": {
+        "site": "GitHub",
+        "handle": "services",
+        "url": "https://github.com/services",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:github:github",
+      "type": "account",
+      "value": "github:github",
+      "label": "GitHub · github",
+      "props": {
+        "site": "GitHub",
+        "handle": "github",
+        "url": "https://github.com/github",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:twitter/x:github",
+      "type": "account",
+      "value": "twitter/x:github",
+      "label": "Twitter/X · github",
+      "props": {
+        "site": "Twitter/X",
+        "handle": "github",
+        "url": "https://x.com/github",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:instagram:github",
+      "type": "account",
+      "value": "instagram:github",
+      "label": "Instagram · github",
+      "props": {
+        "site": "Instagram",
+        "handle": "github",
+        "url": "https://www.instagram.com/github",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:linkedin (company):github",
+      "type": "account",
+      "value": "linkedin (company):github",
+      "label": "LinkedIn (company) · github",
+      "props": {
+        "site": "LinkedIn (company)",
+        "handle": "github",
+        "url": "https://www.linkedin.com/company/github",
+        "seenOn": "github.com"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "crypto:357eb9fb276287b62ba56911668cf2e8",
+      "type": "crypto",
+      "value": "357eb9fb276287b62ba56911668cf2e8",
+      "label": "BTC (legacy) 357eb9fb27…",
+      "props": {
+        "chain": "BTC (legacy)",
+        "address": "357eb9fb276287b62ba56911668cf2e8"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.85,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "vuln:csp-object-src",
+      "type": "vuln",
+      "value": "csp-object-src",
+      "label": "[INFO] CSP does not block object-src",
+      "props": {
+        "severity": "info",
+        "score": 0,
+        "cwe": "CWE-1021",
+        "confidence": 0.7,
+        "category": "web",
+        "evidence": "default-src 'none'; base-uri 'self'; child-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/; connect-src 'self' uploads.github.com www.githubstatus.com colle",
+        "impact": "Legacy plugin/object content can still be embedded.",
+        "remediation": "Add object-src 'none' to the policy.",
+        "verify": "Inspect the Content-Security-Policy header.",
+        "source": "passive"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "vuln:missing-permissions-policy",
+      "type": "vuln",
+      "value": "missing-permissions-policy",
+      "label": "[LOW] Missing Permissions-Policy",
+      "props": {
+        "severity": "low",
+        "score": 3,
+        "cwe": "CWE-1021",
+        "confidence": 0.7,
+        "category": "web",
+        "evidence": "No Permissions-Policy header",
+        "impact": "Embedded third-party frames may request camera, microphone, geolocation or payment access.",
+        "remediation": "Send Permissions-Policy: camera=(), microphone=(), geolocation=().",
+        "verify": "curl -sI https://github.com",
+        "source": "passive"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "vuln:missing-coop",
+      "type": "vuln",
+      "value": "missing-coop",
+      "label": "[LOW] Missing Cross-Origin-Opener-Policy",
+      "props": {
+        "severity": "low",
+        "score": 3,
+        "cwe": "CWE-1021",
+        "confidence": 0.7,
+        "category": "web",
+        "evidence": "No Cross-Origin-Opener-Policy header",
+        "impact": "Pages opened from this site share a browsing-context group with cross-origin openers (window reference / XS-Leak surface).",
+        "remediation": "Send Cross-Origin-Opener-Policy: same-origin.",
+        "verify": "curl -sI https://github.com",
+        "source": "passive"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "vuln:missing-corp",
+      "type": "vuln",
+      "value": "missing-corp",
+      "label": "[INFO] Missing Cross-Origin-Resource-Policy",
+      "props": {
+        "severity": "info",
+        "score": 0,
+        "cwe": "CWE-1021",
+        "confidence": 0.7,
+        "category": "web",
+        "evidence": "No Cross-Origin-Resource-Policy header",
+        "impact": "Other origins can embed this site's resources (image/script inclusion).",
+        "remediation": "Send Cross-Origin-Resource-Policy: same-origin (or same-site) if the site does not serve third-party assets.",
+        "verify": "curl -sI https://github.com",
+        "source": "passive"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "vuln:robots-sensitive",
+      "type": "vuln",
+      "value": "robots-sensitive",
+      "label": "[MEDIUM] robots.txt reveals 3 sensitive/backup path(s)",
+      "props": {
+        "severity": "medium",
+        "score": 5.5,
+        "cwe": "CWE-538",
+        "owasp": "A01:2021",
+        "confidence": 0.7,
+        "category": "web",
+        "evidence": "/.git/, */.git/, /*.git$",
+        "impact": "robots.txt is public; paths like /.git, /.env, /backup.zip or /admin are direct targets. If they exist, source code, credentials or databases leak.",
+        "remediation": "Remove sensitive paths from robots.txt, deny them at the server/WAF and verify they return 404/403.",
+        "verify": "curl -s -o NUL -w \"%{http_code}\" https://github.com/.git/",
+        "source": "passive"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "vuln:spf-soft",
+      "type": "vuln",
+      "value": "spf-soft",
+      "label": "[LOW] SPF is permissive (~all)",
+      "props": {
+        "severity": "low",
+        "score": 3,
+        "cwe": "CWE-290",
+        "confidence": 0.7,
+        "category": "web",
+        "evidence": "v=spf1 ip4:192.30.252.0/22 ip4:172.170.10.240/28 ip4:40.78.162.192/28 ip4:172.170.3.48/28 include:spf.protection.outlook.com include:_netblocks.google.com include:_netblocks2.google.com include:mail.zendesk.com include:_spf.salesforce.com include:servers.mcsv.net include:mktomail.com include:sendgrid.net ip4:62.253.227.114 ip4:166.78.69.169 ip4:166.78.69.170 ip4:166.78.71.131 ~all",
+        "impact": "Spoofed mail is accepted or marked rather than rejected.",
+        "remediation": "Finish the SPF record with -all after confirming all legitimate senders are listed.",
+        "verify": "nslookup -type=txt github.com",
+        "source": "passive"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "vuln:no-dnssec",
+      "type": "vuln",
+      "value": "no-dnssec",
+      "label": "[LOW] DNSSEC not detected",
+      "props": {
+        "severity": "low",
+        "score": 3,
+        "cwe": "CWE-350",
+        "confidence": 0.7,
+        "category": "web",
+        "evidence": "No AD flag on the DNS response",
+        "impact": "DNS answers can be spoofed/cache-poisoned without detection.",
+        "remediation": "Sign the zone (DS record at the registrar) if the registrar/TLD supports it.",
+        "verify": "dig +dnssec <domain> NS",
+        "source": "passive"
+      },
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T15:58:43.016Z",
+      "labelExplicit": true
+    }
+  ],
+  "links": [
+    {
+      "key": "case:github.com|domain:github.com|investigates",
+      "from": "case:github.com",
+      "to": "domain:github.com",
+      "label": "investigates",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 1,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|ip:140.82.114.3|A record",
+      "from": "domain:github.com",
+      "to": "ip:140.82.114.3",
+      "label": "A record",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.9,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|domain:github-com.mail.protection.outlook.com|MX (priority 0)",
+      "from": "domain:github.com",
+      "to": "domain:github-com.mail.protection.outlook.com",
+      "label": "MX (priority 0)",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.85,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|org:markmonitor inc.|registrar",
+      "from": "domain:github.com",
+      "to": "org:markmonitor inc.",
+      "label": "registrar",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.95,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|cert:2d:57:6e:b2:c5:39:4b:d7:b3:ea:d4:d1:01:be:a4:70:3b:fe:20:77:99:18:16:40:b9:51:27:52:70:f0:fb:22|TLS certificate",
+      "from": "domain:github.com",
+      "to": "cert:2d:57:6e:b2:c5:39:4b:d7:b3:ea:d4:d1:01:be:a4:70:3b:fe:20:77:99:18:16:40:b9:51:27:52:70:f0:fb:22",
+      "label": "TLS certificate",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 1,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|tech:github pages|technology",
+      "from": "domain:github.com",
+      "to": "tech:github pages",
+      "label": "technology",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:github:platform|social link",
+      "from": "domain:github.com",
+      "to": "account:github:platform",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:github:open-source|social link",
+      "from": "domain:github.com",
+      "to": "account:github:open-source",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:github:resources|social link",
+      "from": "domain:github.com",
+      "to": "account:github:resources",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:github:team|social link",
+      "from": "domain:github.com",
+      "to": "account:github:team",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:github:solutions|social link",
+      "from": "domain:github.com",
+      "to": "account:github:solutions",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:github:why-github|social link",
+      "from": "domain:github.com",
+      "to": "account:github:why-github",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:github:customer-stories|social link",
+      "from": "domain:github.com",
+      "to": "account:github:customer-stories",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:github:trust-center|social link",
+      "from": "domain:github.com",
+      "to": "account:github:trust-center",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:github:partners|social link",
+      "from": "domain:github.com",
+      "to": "account:github:partners",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:github:jrouwe|social link",
+      "from": "domain:github.com",
+      "to": "account:github:jrouwe",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:github:nvidia|social link",
+      "from": "domain:github.com",
+      "to": "account:github:nvidia",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:github:nautechsystems|social link",
+      "from": "domain:github.com",
+      "to": "account:github:nautechsystems",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:github:lollipopkit|social link",
+      "from": "domain:github.com",
+      "to": "account:github:lollipopkit",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:github:darktable-org|social link",
+      "from": "domain:github.com",
+      "to": "account:github:darktable-org",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:github:servo|social link",
+      "from": "domain:github.com",
+      "to": "account:github:servo",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:github:codecrafters-io|social link",
+      "from": "domain:github.com",
+      "to": "account:github:codecrafters-io",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:github:apache|social link",
+      "from": "domain:github.com",
+      "to": "account:github:apache",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:github:microsoft|social link",
+      "from": "domain:github.com",
+      "to": "account:github:microsoft",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:github:openai|social link",
+      "from": "domain:github.com",
+      "to": "account:github:openai",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:github:floating-ui|social link",
+      "from": "domain:github.com",
+      "to": "account:github:floating-ui",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:github:services|social link",
+      "from": "domain:github.com",
+      "to": "account:github:services",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:github:github|social link",
+      "from": "domain:github.com",
+      "to": "account:github:github",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:twitter/x:github|social link",
+      "from": "domain:github.com",
+      "to": "account:twitter/x:github",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:instagram:github|social link",
+      "from": "domain:github.com",
+      "to": "account:instagram:github",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|account:linkedin (company):github|social link",
+      "from": "domain:github.com",
+      "to": "account:linkedin (company):github",
+      "label": "social link",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.75,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|crypto:357eb9fb276287b62ba56911668cf2e8|crypto address on site",
+      "from": "domain:github.com",
+      "to": "crypto:357eb9fb276287b62ba56911668cf2e8",
+      "label": "crypto address on site",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.85,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|vuln:csp-object-src|vulnerable: info",
+      "from": "domain:github.com",
+      "to": "vuln:csp-object-src",
+      "label": "vulnerable: info",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.7,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|vuln:missing-permissions-policy|vulnerable: low",
+      "from": "domain:github.com",
+      "to": "vuln:missing-permissions-policy",
+      "label": "vulnerable: low",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.7,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|vuln:missing-coop|vulnerable: low",
+      "from": "domain:github.com",
+      "to": "vuln:missing-coop",
+      "label": "vulnerable: low",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.7,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|vuln:missing-corp|vulnerable: info",
+      "from": "domain:github.com",
+      "to": "vuln:missing-corp",
+      "label": "vulnerable: info",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.7,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|vuln:robots-sensitive|vulnerable: medium",
+      "from": "domain:github.com",
+      "to": "vuln:robots-sensitive",
+      "label": "vulnerable: medium",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.7,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|vuln:spf-soft|vulnerable: low",
+      "from": "domain:github.com",
+      "to": "vuln:spf-soft",
+      "label": "vulnerable: low",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.7,
+      "evidence": []
+    },
+    {
+      "key": "domain:github.com|vuln:no-dnssec|vulnerable: low",
+      "from": "domain:github.com",
+      "to": "vuln:no-dnssec",
+      "label": "vulnerable: low",
+      "sources": [
+        "domain"
+      ],
+      "confidence": 0.7,
+      "evidence": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev:4f9ba215d97a-1",
+      "tool": "domain",
+      "url": "https://github.com/",
+      "note": "homepage of github.com (HTTP 200)",
+      "sha256": "4f9ba215d97aca038cef1fb5982dae367610c1aa8d7ef4da8f2b8f0239f99827",
+      "bytes": 533130,
+      "fetchedAt": "2026-12-30T15:58:43.015Z"
+    },
+    {
+      "id": "ev:292c81cf5ada-2",
+      "tool": "domain",
+      "url": "https://rdap.verisign.com/com/v1/domain/github.com",
+      "note": "RDAP domain object for github.com",
+      "sha256": "292c81cf5ada87b23084a16f3ed697a7944b93016b4894fec078fa0460f7e02c",
+      "bytes": 2955,
+      "fetchedAt": "2026-12-30T15:58:43.015Z"
+    },
+    {
+      "id": "ev:e66a1ba5e6ae-3",
+      "tool": "domain",
+      "url": "dns:github.com",
+      "note": "DNS records + email security snapshot",
+      "sha256": "e66a1ba5e6ae0775990b16ee891830cc0074908475c6e05c27494f4f4596e958",
+      "bytes": 5562,
+      "fetchedAt": "2026-12-30T15:58:43.016Z"
+    }
+  ],
+  "findings": [
+    {
+      "level": "info",
+      "title": "[INFO] CSP does not block object-src (CWE-1021)",
+      "detail": "default-src 'none'; base-uri 'self'; child-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/; connect-src 'self' uploads.github.com www.githubstatus.com colle — Legacy plugin/object content can still be embedded. — Fix: Add object-src 'none' to the policy. — Verify: Inspect the Content-Security-Policy header.",
+      "source": "domain",
+      "evidence": null,
+      "vuln": {
+        "id": "csp-object-src",
+        "severity": "info",
+        "score": 0,
+        "cwe": "CWE-1021",
+        "owasp": null,
+        "cve": null,
+        "confidence": 0.7,
+        "evidence": "default-src 'none'; base-uri 'self'; child-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/; connect-src 'self' uploads.github.com www.githubstatus.com colle",
+        "impact": "Legacy plugin/object content can still be embedded.",
+        "remediation": "Add object-src 'none' to the policy.",
+        "verify": "Inspect the Content-Security-Policy header.",
+        "category": "web",
+        "source": "passive"
+      }
+    },
+    {
+      "level": "low",
+      "title": "[LOW] Missing Permissions-Policy (CWE-1021)",
+      "detail": "No Permissions-Policy header — Embedded third-party frames may request camera, microphone, geolocation or payment access. — Fix: Send Permissions-Policy: camera=(), microphone=(), geolocation=(). — Verify: curl -sI https://github.com",
+      "source": "domain",
+      "evidence": null,
+      "vuln": {
+        "id": "missing-permissions-policy",
+        "severity": "low",
+        "score": 3,
+        "cwe": "CWE-1021",
+        "owasp": null,
+        "cve": null,
+        "confidence": 0.7,
+        "evidence": "No Permissions-Policy header",
+        "impact": "Embedded third-party frames may request camera, microphone, geolocation or payment access.",
+        "remediation": "Send Permissions-Policy: camera=(), microphone=(), geolocation=().",
+        "verify": "curl -sI https://github.com",
+        "category": "web",
+        "source": "passive"
+      }
+    },
+    {
+      "level": "low",
+      "title": "[LOW] Missing Cross-Origin-Opener-Policy (CWE-1021)",
+      "detail": "No Cross-Origin-Opener-Policy header — Pages opened from this site share a browsing-context group with cross-origin openers (window reference / XS-Leak surface). — Fix: Send Cross-Origin-Opener-Policy: same-origin. — Verify: curl -sI https://github.com",
+      "source": "domain",
+      "evidence": null,
+      "vuln": {
+        "id": "missing-coop",
+        "severity": "low",
+        "score": 3,
+        "cwe": "CWE-1021",
+        "owasp": null,
+        "cve": null,
+        "confidence": 0.7,
+        "evidence": "No Cross-Origin-Opener-Policy header",
+        "impact": "Pages opened from this site share a browsing-context group with cross-origin openers (window reference / XS-Leak surface).",
+        "remediation": "Send Cross-Origin-Opener-Policy: same-origin.",
+        "verify": "curl -sI https://github.com",
+        "category": "web",
+        "source": "passive"
+      }
+    },
+    {
+      "level": "info",
+      "title": "[INFO] Missing Cross-Origin-Resource-Policy (CWE-1021)",
+      "detail": "No Cross-Origin-Resource-Policy header — Other origins can embed this site's resources (image/script inclusion). — Fix: Send Cross-Origin-Resource-Policy: same-origin (or same-site) if the site does not serve third-party assets. — Verify: curl -sI https://github.com",
+      "source": "domain",
+      "evidence": null,
+      "vuln": {
+        "id": "missing-corp",
+        "severity": "info",
+        "score": 0,
+        "cwe": "CWE-1021",
+        "owasp": null,
+        "cve": null,
+        "confidence": 0.7,
+        "evidence": "No Cross-Origin-Resource-Policy header",
+        "impact": "Other origins can embed this site's resources (image/script inclusion).",
+        "remediation": "Send Cross-Origin-Resource-Policy: same-origin (or same-site) if the site does not serve third-party assets.",
+        "verify": "curl -sI https://github.com",
+        "category": "web",
+        "source": "passive"
+      }
+    },
+    {
+      "level": "medium",
+      "title": "[MEDIUM] robots.txt reveals 3 sensitive/backup path(s) (CWE-538 · A01:2021)",
+      "detail": "/.git/, */.git/, /*.git$ — robots.txt is public; paths like /.git, /.env, /backup.zip or /admin are direct targets. If they exist, source code, credentials or databases leak. — Fix: Remove sensitive paths from robots.txt, deny them at the server/WAF and verify they return 404/403. — Verify: curl -s -o NUL -w \"%{http_code}\" https://github.com/.git/",
+      "source": "domain",
+      "evidence": null,
+      "vuln": {
+        "id": "robots-sensitive",
+        "severity": "medium",
+        "score": 5.5,
+        "cwe": "CWE-538",
+        "owasp": "A01:2021",
+        "cve": null,
+        "confidence": 0.7,
+        "evidence": "/.git/, */.git/, /*.git$",
+        "impact": "robots.txt is public; paths like /.git, /.env, /backup.zip or /admin are direct targets. If they exist, source code, credentials or databases leak.",
+        "remediation": "Remove sensitive paths from robots.txt, deny them at the server/WAF and verify they return 404/403.",
+        "verify": "curl -s -o NUL -w \"%{http_code}\" https://github.com/.git/",
+        "category": "web",
+        "source": "passive"
+      }
+    },
+    {
+      "level": "low",
+      "title": "[LOW] SPF is permissive (~all) (CWE-290)",
+      "detail": "v=spf1 ip4:192.30.252.0/22 ip4:172.170.10.240/28 ip4:40.78.162.192/28 ip4:172.170.3.48/28 include:spf.protection.outlook.com include:_netblocks.google.com include:_netblocks2.google.com include:mail.zendesk.com include:_spf.salesforce.com include:servers.mcsv.net include:mktomail.com include:sendgrid.net ip4:62.253.227.114 ip4:166.78.69.169 ip4:166.78.69.170 ip4:166.78.71.131 ~all — Spoofed mail is accepted or marked rather than rejected. — Fix: Finish the SPF record with -all after confirming all legitimate senders are listed. — Verify: nslookup -type=txt github.com",
+      "source": "domain",
+      "evidence": null,
+      "vuln": {
+        "id": "spf-soft",
+        "severity": "low",
+        "score": 3,
+        "cwe": "CWE-290",
+        "owasp": null,
+        "cve": null,
+        "confidence": 0.7,
+        "evidence": "v=spf1 ip4:192.30.252.0/22 ip4:172.170.10.240/28 ip4:40.78.162.192/28 ip4:172.170.3.48/28 include:spf.protection.outlook.com include:_netblocks.google.com include:_netblocks2.google.com include:mail.zendesk.com include:_spf.salesforce.com include:servers.mcsv.net include:mktomail.com include:sendgrid.net ip4:62.253.227.114 ip4:166.78.69.169 ip4:166.78.69.170 ip4:166.78.71.131 ~all",
+        "impact": "Spoofed mail is accepted or marked rather than rejected.",
+        "remediation": "Finish the SPF record with -all after confirming all legitimate senders are listed.",
+        "verify": "nslookup -type=txt github.com",
+        "category": "web",
+        "source": "passive"
+      }
+    },
+    {
+      "level": "low",
+      "title": "[LOW] DNSSEC not detected (CWE-350)",
+      "detail": "No AD flag on the DNS response — DNS answers can be spoofed/cache-poisoned without detection. — Fix: Sign the zone (DS record at the registrar) if the registrar/TLD supports it. — Verify: dig +dnssec <domain> NS",
+      "source": "domain",
+      "evidence": null,
+      "vuln": {
+        "id": "no-dnssec",
+        "severity": "low",
+        "score": 3,
+        "cwe": "CWE-350",
+        "owasp": null,
+        "cve": null,
+        "confidence": 0.7,
+        "evidence": "No AD flag on the DNS response",
+        "impact": "DNS answers can be spoofed/cache-poisoned without detection.",
+        "remediation": "Sign the zone (DS record at the registrar) if the registrar/TLD supports it.",
+        "verify": "dig +dnssec <domain> NS",
+        "category": "web",
+        "source": "passive"
+      }
+    },
+    {
+      "level": "info",
+      "title": "Certificate transparency lookup skipped",
+      "detail": "Disabled with --no-ct.",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "HTTP security headers grade B (88/100)",
+      "detail": "Missing: Permissions-Policy, Cross-Origin-Opener-Policy",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "medium",
+      "title": "robots.txt hints at sensitive paths",
+      "detail": "/.git/, */.git/, /*.git$",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Favicon hash (Shodan): 784597167",
+      "detail": "mmh3 of base64 favicon — search https://www.shodan.io/search?query=http.favicon.hash%3A784597167 to find other hosts with the same favicon.",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Website: GitHub · Change is constant. GitHub keeps you ahead. · GitHub · GitHub",
+      "detail": "https://github.com/ · HTTP 200 · github.com · GitHub Pages",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "medium",
+      "title": "Vulnerability assessment: 7 finding(s) — grade C",
+      "detail": "1 medium · 4 low · 2 info · risk score 28/100 (passive analysis only).",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "A records: 140.82.114.3",
+      "detail": "NS: dns2.p08.nsone.net, dns4.p08.nsone.net, dns3.p08.nsone.net, dns1.p08.nsone.net, ns-421.awsdns-52.com, ns-1707.awsdns-21.co.uk, ns-520.awsdns-01.net, ns-1283.awsdns-32.org · MX: github-com.mail.protection.outlook.com",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "low",
+      "title": "SPF ends with ~all (soft/neutral)",
+      "detail": "Spoofed mail is not rejected outright.",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "DMARC policy p=quarantine",
+      "detail": "v=DMARC1; p=quarantine; sp=reject; pct=100; rua=mailto:dmarc@github.com; ruf=mailto:dmarc@github.com; fo=1",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "DNSSEC not detected",
+      "detail": "No AD flag — zone is probably unsigned.",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Registration: MarkMonitor Inc. · 19.2 years old",
+      "detail": "Created 2007-10-09T18:20:50Z · expires 2028-10-09T18:20:50Z · status client delete prohibited, client transfer prohibited, client update prohibited · registry DNSSEC unsigned",
+      "source": "domain",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Registrant redacted for privacy",
+      "detail": "RDAP exposes no registrant identity (common with privacy/proxy services).",
+      "source": "domain",
+      "evidence": null
+    }
+  ],
+  "runs": [
+    {
+      "at": "2026-12-30T15:58:43.018Z",
+      "module": "domain",
+      "selector": "github.com",
+      "title": "Domain recon · github.com",
+      "summary": "github.com · A 1 · NS 8 · MX 1 · MarkMonitor Inc. since 2007-10-09 · CT n/a · site HTTP 200 (B) · vulns: 7 vuln(s) 1 medium / 4 low / 2 info · grade C",
+      "ms": 5976,
+      "nodesAdded": 38,
+      "evidence": 3
+    }
+  ],
+  "pivots": [
+    {
+      "label": "Website teardown of github.com",
+      "cmd": "panoptes web https://github.com",
+      "why": "Fingerprint the site, scrape entities and trackers",
+      "auto": true
+    },
+    {
+      "label": "Inspect IP 140.82.114.3",
+      "cmd": "panoptes ip 140.82.114.3",
+      "why": "Map hosting, ASN and geolocation",
+      "auto": true
+    },
+    {
+      "label": "Website teardown of github-com.mail.protection.outlook.com",
+      "cmd": "panoptes web https://github-com.mail.protection.outlook.com",
+      "why": "Fingerprint the site, scrape entities and trackers",
+      "auto": true
+    },
+    {
+      "label": "Scan handle \"platform\" (GitHub)",
+      "cmd": "panoptes user platform",
+      "why": "Social account linked from the website",
+      "source": "domain"
+    }
+  ],
+  "tags": []
+}
