@@ -1,0 +1,52 @@
+{
+  "name": "panoptes-osint",
+  "version": "1.0.0",
+  "description": "PANOPTES - OSINT entity-graph workbench. Username, email, domain, IP, ASN, geolocation and file-metadata reconnaissance that fuses every finding into one evidence-hashed graph with a self-contained interactive dossier, local web UI and STIX 2.1 export. Zero dependencies.",
+  "type": "module",
+  "bin": {
+    "panoptes": "bin/panoptes.mjs"
+  },
+  "main": "src/cli.mjs",
+  "scripts": {
+    "start": "node bin/panoptes.mjs help",
+    "test": "node tests/test.mjs",
+    "test:live": "node tests/live.mjs",
+    "ui": "node bin/panoptes.mjs ui",
+    "sites": "node bin/panoptes.mjs sites"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sbdhkfl/panoptes.git"
+  },
+  "homepage": "https://github.com/sbdhkfl/panoptes#readme",
+  "bugs": {
+    "url": "https://github.com/sbdhkfl/panoptes/issues"
+  },
+  "keywords": [
+    "osint",
+    "osint-tools",
+    "reconnaissance",
+    "username-enumeration",
+    "email-osint",
+    "domain-recon",
+    "entity-graph",
+    "exif",
+    "metadata",
+    "rdap",
+    "certificate-transparency",
+    "stix2",
+    "threat-intelligence",
+    "cli"
+  ],
+  "license": "MIT",
+  "files": [
+    "bin",
+    "src",
+    "sites.json",
+    "README.md",
+    "LICENSE"
+  ]
+}
