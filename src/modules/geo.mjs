@@ -67,7 +67,8 @@ export async function runGeo(selector, opts = {}) {
     if (SENSITIVE_POI.test(`${p.name || ''} ${p.kind || ''} ${JSON.stringify(p.tags || {})}`)) nearSensitive.push(p.name || p.kind);
   }
   if (pois.ok) {
-    findings.push({ level: 'info', title: `${pois.pois.length} OSM features within ${radius} m`, detail: pois.pois.slice(0, 10).filter((p) => p.name || p.kind).map((p) => `${p.name || p.kind} (${p.distance} m)`).join(' · ') });
+    const highlights = [...pois.pois].sort((a, b) => (b.name ? 1 : 0) - (a.name ? 1 : 0) || a.distance - b.distance).slice(0, 10);
+    findings.push({ level: 'info', title: `${pois.pois.length} OSM features within ${radius} m`, detail: highlights.map((p) => `${p.name || p.kind || p.category}${p.name && p.kind ? ' [' + p.kind + ']' : ''} (${p.distance} m)`).join(' · ') });
     if (nearSensitive.length) findings.push({ level: 'medium', title: 'Notable feature(s) nearby', detail: unique(nearSensitive).slice(0, 8).join(', ') + ' — landmarks, cameras and sensitive sites help confirm or refute the exact position.' });
     evidence.push({ tool: 'geo', url: `overpass:${lat},${lon}:${radius}`, body: JSON.stringify((pois.pois || []).map((p) => ({ id: p.id, name: p.name, category: p.category, kind: p.kind, lat: p.lat, lon: p.lon, distance: p.distance }))), note: `OpenStreetMap features within ${radius} m (Overpass)` });
     const nearest = pois.pois.slice(0, 3).filter((p) => p.name).map((p) => `${p.name} (${p.distance} m)`);

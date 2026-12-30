@@ -149,7 +149,7 @@ function printHuman(out) {
   }
   if (out.module === 'asn') {
     const d = result.data;
-    const rows = [['ASN', d.asn], ['Name', d.rdap.name || '—'], ['Organisation', d.rdap.org || '—'], ['Range', `${d.rdap.start} – ${d.rdap.end}`], ['Country', d.rdap.country || '—'], ['Type', d.info?.type || '—'], ['Prefixes', (d.info?.prefixes || []).slice(0, 8).join(', ') + ((d.info?.prefixes || []).length > 8 ? ` … (+${d.info.prefixes.length - 8})` : '')], ['Domains', (d.info?.domains || []).join(', ') || '—']];
+    const rows = [['ASN', d.asn], ['Name', d.rdap.name || d.info?.holder || '—'], ['Organisation', d.rdap.org || '—'], ['Range', `${d.rdap.start} – ${d.rdap.end}`], ['Country', d.rdap.country || '—'], ['Type', d.info?.type || '—'], ['Announced', d.info?.announced === true ? 'yes' : d.info?.announced === false ? 'no' : '—'], ['Prefixes', (d.info?.prefixes || []).slice(0, 8).join(', ') + ((d.info?.prefixes || []).length > 8 ? ` … (+${d.info.prefixes.length - 8})` : '')]];
     console.log(table(rows.map(([k, v]) => [C.bold(k), v || '—'])));
   }
   if (out.module === 'geo') {

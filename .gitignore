@@ -1,6 +1,7 @@
 node_modules/
 cases/
 _home/
+_demo/
 _fixtures/
 _tmp/
 *.log
