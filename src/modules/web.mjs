@@ -1,5 +1,6 @@
 import { probeWeb } from '../core/fingerprint.mjs';
 import { hostOf } from '../core/util.mjs';
+import { vulnToFindings, vulnSummary, vulnBrief, sevRank } from '../core/vulns.mjs';
 
 /**
  * Website teardown: HTTP fingerprint + technology stack + security-header grade +
@@ -71,6 +72,18 @@ export async function runWeb(input, opts = {}) {
   }
   for (const ph of site.entities.phones.slice(0, 10)) nodes.push({ type: 'note', value: `phone:${ph}`, label: `☎ ${ph}`, props: { phone: ph, seenOn: domain }, confidence: 0.75 });
 
+  // passive vulnerability nodes (one per finding, linked to the service)
+  const vulns = site.vulns || [];
+  for (const v of vulns) {
+    const vVal = `${v.id}`;
+    nodes.push({
+      type: 'vuln', value: vVal, label: `[${String(v.severity || 'info').toUpperCase()}] ${v.title}`,
+      props: { severity: v.severity, score: v.score, cwe: v.cwe, owasp: v.owasp, cve: v.cve, confidence: v.confidence, category: v.category, evidence: v.evidence, impact: v.impact, remediation: v.remediation, verify: v.verify, source: v.source },
+      confidence: v.confidence ?? 0.7,
+    });
+    links.push({ from: '@query', to: { type: 'vuln', value: vVal }, label: `vulnerable: ${v.severity}`, confidence: v.confidence ?? 0.7 });
+  }
+
   evidence.push({ tool: 'web', url: site.finalUrl, sha256: site.sha256, bytes: site.bytes, note: `HTML of ${site.finalUrl} (HTTP ${site.status})` });
   if (site.favicon?.hash != null) evidence.push({ tool: 'web', url: site.favicon.url, sha256: site.favicon.sha256, bytes: site.favicon.bytes, note: `favicon mmh3=${site.favicon.hash}` });
   evidence.push({ tool: 'web', url: `headers:${site.finalUrl}`, body: JSON.stringify(site.headers), note: 'HTTP response headers' });
@@ -79,6 +92,10 @@ export async function runWeb(input, opts = {}) {
   // findings
   findings.push({ level: 'info', title: `${site.title || domain} — HTTP ${site.status}${site.server ? ' · ' + site.server : ''}`, detail: `${site.description || 'No description meta tag.'}${site.generator ? ' · generator: ' + site.generator : ''}` });
   findings.push({ level: ['D', 'E'].includes(site.security.grade) ? 'medium' : 'info', title: `Security headers: grade ${site.security.grade} (${site.security.score}/100)`, detail: site.security.missing.length ? `Missing: ${site.security.missing.join(', ')}` : 'All checked headers present.' });
+  // vulnerability findings first (highest severity first)
+  findings.unshift(...vulnToFindings(vulns, 'web'));
+  const vSum = vulnSummary(vulns);
+  if (vSum.total) findings.push({ level: vSum.by.critical || vSum.by.high ? 'high' : vSum.by.medium ? 'medium' : 'info', title: `Vulnerability assessment: ${vSum.total} finding(s) — grade ${vSum.grade}`, detail: Object.entries(vSum.by).filter(([, n]) => n > 0).map(([k, n]) => `${n} ${k}`).join(' · ') + ` · risk score ${vSum.riskScore}/100 (passive analysis only — nothing was attacked).` });
   if (site.security.checks.some((c) => c.name.startsWith('Cookie') && !c.present)) findings.push({ level: 'low', title: 'Cookies without Secure/HttpOnly flags', detail: site.security.checks.find((c) => c.name.startsWith('Cookie')).detail });
   if (site.tech.length) findings.push({ level: 'info', title: `Technology stack (${site.tech.length})`, detail: site.tech.join(', ') });
   if (site.favicon?.hash != null) findings.push({ level: 'info', title: `Favicon hash (Shodan): ${site.favicon.hash}`, detail: `Search https://www.shodan.io/search?query=http.favicon.hash%3A${site.favicon.hash} for other hosts serving the same favicon.` });
@@ -108,10 +125,14 @@ export async function runWeb(input, opts = {}) {
   if (site.favicon?.hash != null) pivots.push({ label: `Shodan favicon search (${site.favicon.hash})`, cmd: `https://www.shodan.io/search?query=http.favicon.hash%3A${site.favicon.hash}`, why: 'Find other hosts using the same favicon' });
   if (site.wayback?.url) pivots.push({ label: 'Open archived snapshot', cmd: site.wayback.url, why: 'Historical version of this page' });
 
-  const summary = `${site.finalUrl} · HTTP ${site.status}${site.title ? ' · "' + site.title.slice(0, 60) + '"' : ''} · headers ${site.security.grade} (${site.security.score}) · ${site.tech.length} tech · ${emails.length} emails · ${socials.length} socials · ${site.entities.trackers.length} trackers${site.wayback?.available ? ' · archived' : ''}`;
+  if (vSum.by.critical || vSum.by.high) pivots.push({ label: `Vulnerability details (${vSum.by.critical} critical, ${vSum.by.high} high)`, cmd: `panoptes web ${site.finalUrl}`, why: 'Re-run with full evidence to review remediation steps for each vulnerability' });
+  if (vulns.some((v) => v.id === 'missing-csp' || v.id === 'missing-hsts' || v.id === 'missing-xfo')) pivots.push({ label: 'Security headers reference (OWASP Secure Headers)', cmd: 'https://owasp.org/www-project-secure-headers/', why: 'Missing CSP/HSTS/X-Frame-Options are one config block away from fixed' });
+  for (const v of vulns.filter((x) => x.cve).slice(0, 2)) pivots.push({ label: `Look up ${v.cve} (${v.title.slice(0, 50)})`, cmd: `https://nvd.nist.gov/vuln/detail/${v.cve}`, why: 'Official NVD entry with affected versions and references' });
+
+  const summary = `${site.finalUrl} · HTTP ${site.status}${site.title ? ' · "' + site.title.slice(0, 60) + '"' : ''} · headers ${site.security.grade} (${site.security.score}) · ${site.tech.length} tech · ${emails.length} emails · ${socials.length} socials · ${site.entities.trackers.length} trackers${site.wayback?.available ? ' · archived' : ''} · vulns: ${vulnBrief(vulns)}`;
   return {
     module: 'web', selector: input, queryType: 'service', title: `Website teardown · ${domain}`, summary,
     nodes, links, evidence, findings, pivots,
-    data: { ...site, headers: site.headers }, ms: Date.now() - started,
+    data: { ...site, headers: site.headers, vulns, vulnSummary: vSum }, ms: Date.now() - started,
   };
 }

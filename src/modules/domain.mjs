@@ -3,6 +3,7 @@ import { rdapDomain } from '../core/rdap.mjs';
 import { probeWeb } from '../core/fingerprint.mjs';
 import { httpGet } from '../core/http.mjs';
 import { sha256, unique, sleep } from '../core/util.mjs';
+import { assessWebVulnerabilities, vulnToFindings, vulnSummary, vulnBrief } from '../core/vulns.mjs';
 
 const SENSITIVE_SUB = /^(admin|administrator|staging|stage|dev|develop|development|test|testing|qa|uat|preprod|pre-prod|internal|intranet|vpn|remote|backup|backups|legacy|old|jenkins|gitlab|git|jira|confluence|phpmyadmin|pma|webmail|mail|autodiscover|exchange|owa|api-dev|api-test|sandbox|demo|portal|sso|auth|db|database|sql|monitor|grafana|kibana|prometheus|metrics|debug|trace|files|ftp|s3|assets|static|cdn|beta|alpha|preview|ci|cd|drone|registry|harbor|nexus|sonar|vault|secrets|k8s|kubernetes|docker|proxy|gw|gateway|ns1|ns2|mx1|mx2)(\.|$|-)/i;
 
@@ -155,6 +156,17 @@ export async function runDomain(input, opts = {}) {
     if (site.favicon?.hash != null) findings.push({ level: 'info', title: `Favicon hash (Shodan): ${site.favicon.hash}`, detail: `mmh3 of base64 favicon — search https://www.shodan.io/search?query=http.favicon.hash%3A${site.favicon.hash} to find other hosts with the same favicon.` });
     if (site.wayback?.available) findings.push({ level: 'info', title: 'Wayback Machine snapshot available', detail: `Most recent closest snapshot: ${String(site.wayback.timestamp || '').slice(0, 8)} — ${site.wayback.url}` });
     if (site.title) findings.push({ level: 'info', title: `Website: ${site.title}`, detail: `${site.finalUrl} · HTTP ${site.status} · ${site.server || 'server unknown'} · ${site.tech.slice(0, 8).join(', ') || 'no fingerprints'}` });
+    // passive vulnerability assessment — includes DNS/mail posture, which the web module does not see
+    const vulns = assessWebVulnerabilities({ url: site.url, finalUrl: site.finalUrl, headers: site.headers, html: '', tech: site.tech, tls: site.tls, robots: site.robots, sitemap: site.sitemap, security: site.security, server: site.server, dns: { domain, mx: dns.mx, spf: sec.spf, dmarc: sec.dmarc, dkim: sec.dkim, dnssec: sec.dnssec } });
+    const vSum = vulnSummary(vulns);
+    findings.unshift(...vulnToFindings(vulns, 'domain'));
+    if (vSum.total) findings.push({ level: vSum.by.critical || vSum.by.high ? 'high' : vSum.by.medium ? 'medium' : 'info', title: `Vulnerability assessment: ${vSum.total} finding(s) — grade ${vSum.grade}`, detail: Object.entries(vSum.by).filter(([, n]) => n > 0).map(([k, n]) => `${n} ${k}`).join(' · ') + ` · risk score ${vSum.riskScore}/100 (passive analysis only).` });
+    for (const v of vulns) {
+      nodes.push({ type: 'vuln', value: v.id, label: `[${String(v.severity).toUpperCase()}] ${v.title}`, props: { severity: v.severity, score: v.score, cwe: v.cwe, owasp: v.owasp, cve: v.cve, confidence: v.confidence, category: v.category, evidence: v.evidence, impact: v.impact, remediation: v.remediation, verify: v.verify, source: v.source }, confidence: v.confidence ?? 0.7 });
+      links.push({ from: '@query', to: { type: 'vuln', value: v.id }, label: `vulnerable: ${v.severity}`, confidence: v.confidence ?? 0.7 });
+    }
+    props.website.vulns = vulns;
+    props.website.vulnSummary = vSum;
   } else if (site && !site.ok) {
     findings.push({ level: 'low', title: 'No reachable website on 80/443', detail: site.error || 'The domain does not answer HTTP(S) requests — it may be parked, mail-only or offline.' });
   }
@@ -200,11 +212,11 @@ export async function runDomain(input, opts = {}) {
   for (const em of (site?.entities?.emails || []).slice(0, 1)) pivots.push({ label: `Email recon on ${em}`, cmd: `panoptes email ${em}`, why: 'Email address published on the website' });
   if (ct.ok && ct.url) pivots.push({ label: 'Open full certificate list', cmd: ct.url, why: 'All certificates ever issued for this domain (crt.sh)' });
 
-  const summary = `${domain} · A ${dns.a.length || 0} · NS ${dns.ns.length} · MX ${dns.mx.length} · ${rd?.registrar ? rd.registrar.split(',')[0] + (rdapScope ? ` (${rdapScope})` : '') : 'RDAP n/a'}${rd?.created ? ' since ' + String(rd.created).slice(0, 10) : ''} · ${ct.ok ? ct.certs + ' certs / ' + realSubs.length + ' subs' : 'CT n/a'} · site ${site?.ok ? 'HTTP ' + site.status + ' (' + site.security.grade + ')' : 'unreachable'}`;
+  const summary = `${domain} · A ${dns.a.length || 0} · NS ${dns.ns.length} · MX ${dns.mx.length} · ${rd?.registrar ? rd.registrar.split(',')[0] + (rdapScope ? ` (${rdapScope})` : '') : 'RDAP n/a'}${rd?.created ? ' since ' + String(rd.created).slice(0, 10) : ''} · ${ct.ok ? ct.certs + ' certs / ' + realSubs.length + ' subs' : 'CT n/a'} · site ${site?.ok ? 'HTTP ' + site.status + ' (' + site.security.grade + ')' : 'unreachable'}${site?.ok ? ' · vulns: ' + vulnBrief(props.website.vulns) : ''}`;
   return {
     module: 'domain', selector: domain, queryType: 'domain', title: `Domain recon · ${domain}`, summary,
     nodes, links, evidence, findings, pivots,
-    data: { domain, dns, security: sec, rdap: rd ? { source: rdapUsed.source, scope: rdapScope || domain, ...rd } : { ok: false, error: rdap.error }, ct: { ok: ct.ok, certs: ct.certs, subdomains: ct.subdomains, issuers: ct.issuers, firstCert: ct.firstCert, lastCertExpiry: ct.lastCertExpiry, error: ct.error }, website: site },
+    data: { domain, dns, security: sec, rdap: rd ? { source: rdapUsed.source, scope: rdapScope || domain, ...rd } : { ok: false, error: rdap.error }, ct: { ok: ct.ok, certs: ct.certs, subdomains: ct.subdomains, issuers: ct.issuers, firstCert: ct.firstCert, lastCertExpiry: ct.lastCertExpiry, error: ct.error }, website: site, vulns: props.website?.vulns || [], vulnSummary: props.website?.vulnSummary || null },
     ms: Date.now() - started,
   };
 }

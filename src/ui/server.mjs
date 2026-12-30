@@ -5,6 +5,7 @@ import { Case } from '../core/graph.mjs';
 import { casesDir, slug, VERSION } from '../core/util.mjs';
 import { renderReport } from '../report/html.mjs';
 import { investigate, MODULES, autoModule } from '../modules/run.mjs';
+import { vulnSummary } from '../core/vulns.mjs';
 import { workbenchHtml } from './workbench.mjs';
 
 function send(res, status, type, body, extra = {}) {
@@ -30,7 +31,9 @@ function listCases(dir) {
     try {
       const j = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
       if (j.format !== 'panoptes-case') continue;
-      out.push({ id: j.id, title: j.title, updatedAt: j.updatedAt, createdAt: j.createdAt, runs: (j.runs || []).length, stats: { nodes: (j.nodes || []).length, links: (j.links || []).length, evidence: (j.evidence || []).length, findings: (j.findings || []).length } });
+      const bySev = {};
+      for (const f of j.findings || []) if (f.vuln) bySev[f.vuln.severity] = (bySev[f.vuln.severity] || 0) + 1;
+      out.push({ id: j.id, title: j.title, updatedAt: j.updatedAt, createdAt: j.createdAt, runs: (j.runs || []).length, stats: { nodes: (j.nodes || []).length, links: (j.links || []).length, evidence: (j.evidence || []).length, findings: (j.findings || []).length, vulns: Object.values(bySev).reduce((a, b) => a + b, 0), bySeverity: bySev } });
     } catch { /* skip broken case files */ }
   }
   return out.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
@@ -58,7 +61,9 @@ export function createWorkbenchServer({ dir = casesDir(), defaultModule = null }
         if (!module || module === 'auto') { const auto = autoModule(selector, options); if (!auto) return sendJson(res, 400, { ok: false, error: 'could not auto-detect selector type — choose a module' }); }
         try {
           const out = await investigate({ module, selector, opts: options, caseName: body.caseName || null, dir, save: true });
-          return sendJson(res, 200, { ok: true, case: out.case.id, module: out.module, summary: out.result.summary, title: out.case.title, elapsedMs: out.elapsedMs, reportUrl: `/case/${encodeURIComponent(out.case.id)}/report` });
+          const vulns = out.result.data?.vulnSummary || (out.result.data?.vulns ? vulnSummary(out.result.data.vulns) : null);
+          const vulnText = vulns && vulns.total ? `${vulns.total} vulnerability finding(s) — grade ${vulns.grade} (${Object.entries(vulns.by).filter(([, n]) => n > 0).map(([k, n]) => `${n} ${k}`).join(' / ')})` : null;
+          return sendJson(res, 200, { ok: true, case: out.case.id, module: out.module, summary: out.result.summary, title: out.case.title, elapsedMs: out.elapsedMs, reportUrl: `/case/${encodeURIComponent(out.case.id)}/report`, vulns: vulnText, vulnSummary: vulns || null });
         } catch (e) { return sendJson(res, 422, { ok: false, error: e.message || String(e) }); }
       }
       const repMatch = /^\/case\/([^/]+)\/report$/.exec(pathname);

@@ -33,7 +33,7 @@ button.primary:disabled { opacity: .5; cursor: wait; }
 .examples button { font: inherit; font-size: 10.5px; color: var(--cyan); background: rgba(62,232,255,.07); border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; cursor: pointer; }
 .examples button:hover { border-color: var(--cyan); }
 #status { margin-top: 10px; font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: pre-wrap; word-break: break-word; min-height: 18px; }
-#status.err { color: #ffb3ba; } #status.ok { color: #b8ffd9; }
+#status.err { color: #ffb3ba; } #status.ok { color: #b8ffd9; } #status.warn { color: #ffe0b0; }
 .cases-wrap { flex: 1; min-height: 0; overflow: auto; margin-top: 12px; border-top: 1px solid var(--line); padding: 8px 10px 14px; }
 .cases-head { display: flex; align-items: center; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 4px 4px 6px; }
 .cases-head button { margin-left: auto; font: inherit; font-size: 10px; color: var(--cyan); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; cursor: pointer; }
@@ -71,10 +71,10 @@ main { position: relative; min-width: 0; }
         <option value="auto">Auto-detect</option>
         <option value="user">Username scan (26 platforms + GitHub API)</option>
         <option value="email">Email recon (MX, SPF/DMARC, Gravatar)</option>
-        <option value="domain">Domain recon (DNS, RDAP, CT, headers)</option>
+        <option value="domain">Domain recon (DNS, RDAP, CT, headers, vulns)</option>
         <option value="ip">IP intelligence (RDAP, ASN, geo, ports)</option>
         <option value="asn">ASN intelligence</option>
-        <option value="web">Website teardown (tech, entities, TLS)</option>
+        <option value="web">Website teardown (tech, TLS, vulnerabilities)</option>
         <option value="geo">Geolocation (POIs, solar/shadow)</option>
         <option value="meta">File metadata forensics (local path)</option>
       </select>
@@ -98,7 +98,7 @@ main { position: relative; min-width: 0; }
         <button data-ex="https://example.com" data-mod="web">web example.com</button>
       </div>
       <div id="status">Ready. Passive collection only — nothing is sent to third parties except the public data sources each module queries.</div>
-      <div class="note">⚖ Use only for lawful research on assets you own or are authorised to assess. Modules are rate-limited and passive by default; port scanning runs only when you list ports explicitly.</div>
+      <div class="note">⚖ Use only for lawful research on assets you own or are authorised to assess. Vulnerability checks are passive (headers, HTML, TLS, DNS, versions) — nothing is attacked or exploited; port scanning runs only when you list ports explicitly.</div>
     </div>
     <div class="cases-wrap">
       <div class="cases-head"><span>Cases</span><button id="refresh">⟳ refresh</button></div>
@@ -112,7 +112,7 @@ main { position: relative; min-width: 0; }
       <p>Pick a module (or leave <code>auto</code>), type a selector and press <b>Run</b>.</p>
       <div class="cards">
         <div class="card"><b>👤 Username → identity</b><span>26 platform checks, GitHub API profile, orgs, repos, linked social accounts.</span></div>
-        <div class="card"><b>🏷 Domain → infrastructure</b><span>DNS, RDAP, 100+ certificate-transparency subdomains, headers grade, favicon hash.</span></div>
+        <div class="card"><b>🏷 Domain → infrastructure</b><span>DNS, RDAP, 100+ certificate-transparency subdomains, headers grade, favicon hash, passive vulnerabilities.</span></div>
         <div class="card"><b>📡 IP → network</b><span>RDAP ownership, ASN, reverse DNS, city geolocation, optional TCP connect scan.</span></div>
         <div class="card"><b>📍 Geo → place</b><span>EXIF GPS → reverse geocode, OSM POIs, UTM, sun angle &amp; shadow direction.</span></div>
       </div>
@@ -161,7 +161,9 @@ main { position: relative; min-width: 0; }
     var btn = $('run'); btn.disabled = true; setStatus('⏳ running ' + module + ' on ' + selector + ' … please wait (some public APIs take 5–20 s)');
     try {
       var res = await api('/api/run', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ module: module, selector: selector, options: opts, authorized: true }) });
-      setStatus('✓ ' + (res.summary || (res.result && res.result.summary) || 'done'), 'ok');
+      var line = '✓ ' + (res.summary || (res.result && res.result.summary) || 'done');
+      if (res.vulns) line += '\\n⚠ ' + res.vulns;
+      setStatus(line, res.vulns ? 'warn' : 'ok');
       await loadCases(); openCase(res.case);
       if (!$('selector').value) $('selector').value = '';
     } catch (e) { setStatus('✖ ' + e.message, 'err'); }

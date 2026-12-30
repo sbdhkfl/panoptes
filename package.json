@@ -39,6 +39,10 @@
     "certificate-transparency",
     "stix2",
     "threat-intelligence",
+    "vulnerability-scanner",
+    "security-headers",
+    "cve",
+    "owasp",
     "cli"
   ],
   "license": "MIT",

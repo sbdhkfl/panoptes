@@ -95,6 +95,9 @@ await step('website teardown — example.com', async () => {
   check('TLS certificate inspected', r.data.tls?.ok && r.data.tls.daysLeft > -30 && r.data.tls.san.length >= 1);
   check('security headers graded', r.data.security && /^[A-E]$/.test(r.data.security.grade));
   check('service + domain + cert nodes', r.nodes.some((n) => n.type === 'service') && r.nodes.some((n) => n.type === 'domain' && n.value === 'example.com') && r.nodes.some((n) => n.type === 'cert'));
+  check('passive vulnerability scan produced findings', Array.isArray(r.data.vulns) && r.data.vulns.length > 0 && r.data.vulnSummary.total === r.data.vulns.length && /^[A-F]$/.test(r.data.vulnSummary.grade), JSON.stringify(r.data.vulnSummary));
+  check('vulnerability findings + nodes carry evidence and remediation', r.findings.some((f) => f.vuln && f.vuln.evidence && f.vuln.remediation && f.vuln.cwe) && r.nodes.filter((n) => n.type === 'vuln').length === r.data.vulns.length);
+  check('every vulnerability has id/title/severity/impact', r.data.vulns.every((v) => v.id && v.title && ['critical', 'high', 'medium', 'low', 'info'].includes(v.severity) && v.impact && v.remediation));
 });
 
 await step('geolocation — Eiffel Tower + OSM POIs + shadow', async () => {

@@ -10,7 +10,7 @@
 <p align="center">
   <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A518.17-3ee8ff?style=flat-square">
   <img alt="dependencies" src="https://img.shields.io/badge/dependencies-0-57f2a4?style=flat-square">
-  <img alt="tests" src="https://img.shields.io/badge/tests-167%20hermetic%20%2B%2039%20live-57f2a4?style=flat-square">
+  <img alt="tests" src="https://img.shields.io/badge/tests-212%20hermetic%20%2B%2042%20live-57f2a4?style=flat-square">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-ffb547?style=flat-square">
 </p>
 
@@ -29,7 +29,7 @@ Most OSINT tools are single-purpose scripts that print a wall of text and forget
 | 🖥 **Local workbench UI** | `panoptes ui` starts a localhost web app with a run form, live case list and embedded dossier viewer. |
 | 📤 **Standards-ready exports** | Markdown dossier, CSV (`entities` / `links` / `evidence` / `findings`), raw JSON and a **STIX 2.1 bundle** (report + SCOs + relationships + notes + artifact hashes) for MISP/OpenCTI-style pipelines. |
 | 📦 **Zero dependencies** | Pure Node.js ESM (`>=18.17`). No `npm install`, no build step, no native modules. |
-| 🧪 **Tested for real** | 167 hermetic tests (local mock HTTP servers + generated EXIF JPEG / PNG / PDF / DOCX / ODT / HTML fixtures) and 39 live end-to-end checks against real public data sources. |
+| 🧪 **Tested for real** | 212 hermetic tests (local mock HTTP servers + generated EXIF JPEG / PNG / PDF / DOCX / ODT / HTML fixtures) and 42 live end-to-end checks against real public data sources. |
 
 <p align="center">
   <img src="docs/screenshots/dossier.png" alt="PANOPTES interactive dossier" width="100%">
@@ -82,14 +82,38 @@ Everything is saved to `./cases/` (or `$PANOPTES_HOME/cases`):
 |---|---|---|---|
 | **`user`** | handle | 27 platforms (GitHub, GitLab, Bitbucket, Keybase, Docker Hub, Hugging Face, npm, PyPI, crates.io, Dev.to, Substack, WordPress.com, Replit, Dribbble, SoundCloud, YouTube, Telegram, Mastodon, Bluesky, Hacker News, Lichess, Codeforces, Duolingo, Roblox, VK, Patreon, Steam). GitHub API enrichment: profile, social accounts, organisations, top repos, languages, account age. | site probes + `api.github.com` |
 | **`email`** | address | Syntax + provider/disposable classification, MX, SPF/DMARC/DKIM/DNSSEC posture score, Gravatar profile & linked accounts, domain pivot. | DNS-over-HTTPS (Google/Cloudflare), Gravatar |
-| **`domain`** | domain | A/AAAA, MX, NS, TXT, CAA, SOA, DNSSEC; RDAP registration (registrar, dates, statuses, registrant); certificate transparency subdomains; website headers, tech, TLS, favicon hash, robots/sitemap, Wayback; emails, socials, trackers, crypto addresses. | DoH, IANA RDAP bootstrap, crt.sh, site |
-| **`ip`** | IPv4 / IPv6 | RDAP network ownership (longest-prefix match), ASN, org, reverse DNS, city-level geolocation with proxy/hosting flags, **optional opt-in TCP connect scan** of explicit ports. | DoH PTR, RDAP, ip-api / ipwho.is |
+| **`domain`** | domain | A/AAAA, MX, NS, TXT, CAA, SOA, DNSSEC; RDAP registration (registrar, dates, statuses, registrant); certificate transparency subdomains; website headers, tech, TLS, favicon hash, robots/sitemap, Wayback; emails, socials, trackers, crypto addresses; **passive vulnerability assessment incl. mail spoofing posture**. | DoH, IANA RDAP bootstrap, crt.sh, site |
+| **`ip`** | IPv4 / IPv6 | RDAP network ownership (longest-prefix match), ASN, org, reverse DNS, city-level geolocation with proxy/hosting flags, **optional opt-in TCP connect scan** of explicit ports, plus vulnerability findings for risky open ports. | DoH PTR, RDAP, ip-api / ipwho.is |
 | **`asn`** | `AS15169` | RDAP autnum holder + range + country, announced prefixes and AS overview, sample-IP pivot. | RDAP, RIPEstat |
-| **`web`** | URL | Full page teardown: HTTP status/headers, 70+ technology signatures, security-header grade (A–E, 100-pt score), TLS certificate (issuer, SAN, expiry, cipher), Shodan-compatible favicon mmh3 hash, robots.txt sensitive-path analysis, sitemap, Wayback snapshot, entity extraction (emails, social profiles, crypto addresses, analytics IDs, outbound domains, phones). | target site, archive.org |
+| **`web`** | URL | Full page teardown: HTTP status/headers, 70+ technology signatures, security-header grade (A–E, 100-pt score), TLS certificate (issuer, SAN, expiry, cipher), Shodan-compatible favicon mmh3 hash, robots.txt sensitive-path analysis, sitemap, Wayback snapshot, entity extraction (emails, social profiles, crypto addresses, analytics IDs, outbound domains, phones), and a **passive vulnerability assessment** with CWE/OWASP/CVE mapping, evidence and remediation. | target site, archive.org |
 | **`geo`** | `lat,lon` / `--at place` / `--exif photo.jpg` | DD + DMS parsing, UTM, reverse geocode (Nominatim → BigDataCloud fallback), nearby OpenStreetMap features (Overpass with fallback), sun position + sunrise/sunset, **shadow length & compass direction** from a timestamp, EXIF GPS + heading intake. | Nominatim, Overpass, solar maths |
 | **`meta`** | one or more files | Magic-byte sniffing; JPEG EXIF (camera, lens, exposure, timestamps, GPS lat/lon/alt/heading/date+time); PNG chunks; PDF Info + XMP; DOCX/XLSX/PPTX core/app/custom; ODF; HTML meta; SHA-256 + MD5; **privacy risk score 0–100** with concrete flags and strip advice. | offline (no network) |
 
 All selectors are validated; output is human-readable in a terminal, structured in JSON with `--json`, and always persisted to the case graph.
+
+---
+
+## Vulnerability assessment (passive)
+
+Every `web`, `domain` and port-scanned `ip` run now includes a **vulnerability assessment**. It sends **no exploit traffic** — it interprets what the other modules already collected (headers, HTML, cookies, TLS session, DNS/mail records, component versions, robots.txt, port results) against public OWASP/CWE/CVE knowledge. Use `panoptes vulns <url>` as a shortcut for `panoptes web <url>`.
+
+Each vulnerability is a structured record — `{ id, severity, cvss, cwe, owasp, cve, confidence, evidence, impact, remediation, verify, category }` — stored as a graph node (`vuln`), a findings tab card in the dossier, and a `VULNERABILITIES` section in the terminal, sorted by severity. Cases also expose a **vulnerability grade (A–F)** and risk score (0–100).
+
+| Category | Checks |
+|---|---|
+| **Security headers** | missing CSP, `'unsafe-inline'` / `'unsafe-eval'` / missing `object-src`, HSTS missing/short/no-subdomains, X-Frame-Options / `frame-ancestors`, `nosniff`, Referrer-Policy, Permissions-Policy, COOP, CORP, permissive CORS (`*` or reflection with credentials) |
+| **Cookies** | Secure / HttpOnly / SameSite per cookie, broad Domain scope on session-like cookies |
+| **TLS** | expired, expiring soon (<14 days), self-signed, obsolete protocol (TLS 1.0/1.1/SSLv3), weak cipher (`RC4/DES/3DES/MD5/NULL/EXPORT`), SAN hostname mismatch, not-yet-valid, non-AEAD TLS 1.2 |
+| **Client-side** | plain HTTP, mixed content, `target="_blank"` without `noopener`, `javascript:` URIs, inline handlers without blocking CSP, third-party scripts without SRI, exposed source maps, suspicious HTML comments, hidden emails in comments, directory listing |
+| **Forms** | password form over HTTP, credentials posted to another origin, GET login forms, `autocomplete=on` on passwords, missing CSRF token |
+| **Components & CVEs** | version extraction from `Server` / `X-Powered-By` / generator meta / script URLs → curated CVE rules (Apache 2.4.49/50/52, nginx 1.20.0 / 1.23.1-2, Log4j, OpenSSL, WordPress, Drupal, Elementor, jQuery, Next.js, Laravel/Spring/Jenkins/Confluence/MOVEit/Citrix/Fortinet/PaperCut/Panel appliances, npm packages loaded from unpkg/jsdelivr/cdnjs, …) plus an outdated front-end library table (jQuery, Bootstrap, Lodash, AngularJS, Vue, React, Moment, DOMPurify, Three.js, Axios) |
+| **Exposure** | sensitive/backup paths leaked by `robots.txt` or sitemap |
+| **Mail / DNS** | SPF absent or soft, DMARC absent or `p=none`, DKIM missing, DNSSEC not detected (only when the host has MX) |
+| **Ports** *(explicit `--ports` only)* | database/remote-access ports reachable from the internet, multiple web ports |
+
+Findings are deduplicated by vulnerability id across `domain` + `web` runs in the same case. Confidence is shown for heuristic matches (for example a product-level CVE detected from a login page gets 40–45 %, a version-matched CVE 85 %). Severity → finding level: `critical`/`high` → `high`, `medium` → `medium`, `low` → `low`, `info` → `info`.
+
+**Limits:** this is not an exploit scanner. It does not send payloads, brute-force, fuzz endpoints or verify exploitability; a `CVE` match is a version-or-product heuristic to confirm before acting. Always test on assets you own or are authorised to assess.
 
 ---
 
@@ -161,6 +185,7 @@ Each case gets a single-file HTML report (`cases/<id>.html`, ~50–75 KB) that w
 - searchable, type-filtered entity tree with per-type colour coding
 - node inspector: properties (primitives + expandable JSON), confidence bar, sources, clickable connections
 - **findings** grouped by severity
+- **Vulns tab** with severity chips, CWE / OWASP / CVE tags, CVSS estimate, confidence, evidence, impact, fix and verification command
 - **evidence ledger** with SHA-256 prefixes, byte counts and live source links
 - **pivot cards** with copy-to-clipboard commands
 - **collection timeline**
@@ -179,7 +204,8 @@ panoptes ui --port 7777 --open
   <img src="docs/screenshots/workbench-home.png" alt="PANOPTES workbench home" width="100%">
 </p>
 
-- pick a module (or auto-detect), enter a selector, run — results stream into a new/updated case and the dossier opens in the viewer
+- pick a module (or auto-detect), enter a selector, run — results stream into a new/updated case and the dossier opens in the viewer; vulnerability results also show a one-line grade in the status line
+- case list carries entity/link/evidence/finding counts plus vulnerability counts per severity
 - optional fields: geo radius, IP port list, UTC time, EXIF file path
 - case list with entity/link/evidence/finding counts and delete
 - HTTP API (used by the UI, handy for scripts):
@@ -218,6 +244,7 @@ IDs are deterministic (`<type>--<uuid5-style uuid>`), so re-exporting the same c
 
 ```
 panoptes <module> <selector> [options]
+panoptes vulns <url>                  # shortcut for passive vulnerability assessment (same as web)
 panoptes auto <selector>
 panoptes ui [--port 7777] [--open]
 panoptes report <case> [--out file.html]
@@ -268,8 +295,8 @@ panoptes asn AS15169
 ## Testing
 
 ```bash
-npm test           # 167 hermetic checks — no internet required
-npm run test:live  # 39 live checks against real public data sources
+npm test           # 212 hermetic checks — no internet required
+npm run test:live  # 42 live checks against real public data sources
 ```
 
 The hermetic suite spins up **local mock HTTP servers** and generates binary fixtures at runtime (an EXIF/GPS JPEG built from scratch with a TIFF IFD writer, a PNG with tEXt/tIME chunks, a PDF with Info dict, a DOCX with core/app/custom XML, an ODT, and an HTML page full of entities/trackers). It covers:
@@ -279,7 +306,9 @@ The hermetic suite spins up **local mock HTTP servers** and generates binary fix
 - EXIF/PNG/PDF/OOXML/ODF/HTML parsing + privacy scoring + southern-hemisphere GPS
 - haversine, UTM, DMS parsing, solar position and shadow geometry
 - RDAP summaries, favicon mmh3 hash, tech detection, header grading, entity extraction, robots/sitemap parsing
-- web probe & web module end-to-end against a mock site (favicon, robots, sitemap, entities, evidence hash)
+- web probe & web module end-to-end against a mock site (favicon, robots, sitemap, entities, evidence hash, vulnerability nodes/findings/summary)
+- passive vulnerability engine: header/CSP/CORS/cookie/TLS/form/mixed-content/SRI/robots/mail/port checks, version comparison, CVE rules (version-bound vs product-level), outdated libraries, CDN package refs, severity→finding mapping, dedupe + grade/risk score
+- dossier inline script (with Vulns tab) parses cleanly; workbench API exposes vuln summary/counts
 - username classification rules including npm maintainer matching and login-wall handling
 - case graph merge, persistence, pivot generation
 - HTML dossier escaping + inline-script syntax validation
@@ -306,6 +335,7 @@ panoptes/
 │   │   ├── exif.mjs          # file metadata forensics + privacy score
 │   │   ├── geo.mjs           # coordinates, UTM, solar/shadow, geocoding, Overpass
 │   │   ├── fingerprint.mjs   # tech detection, headers grade, favicon hash, entities
+│   │   ├── vulns.mjs         # passive vulnerability engine (headers, TLS, forms, CVEs, CWE/OWASP)
 │   │   ├── sites.mjs         # username check engine + GitHub enrichment
 │   │   ├── graph.mjs         # Case graph, node merge, evidence ledger, pivots
 │   │   └── util.mjs          # args, hashing, colours, tables, validators
@@ -317,8 +347,8 @@ panoptes/
 │       ├── server.mjs        # localhost workbench HTTP server + API
 │       └── workbench.mjs     # single-page workbench UI
 ├── tests/
-│   ├── test.mjs              # 167 hermetic checks
-│   ├── live.mjs              # 39 live checks
+│   ├── test.mjs              # 212 hermetic checks
+│   ├── live.mjs              # 42 live checks
 │   └── fixtures.mjs          # binary fixture builders + mock server
 ├── docs/screenshots/
 ├── LICENSE                   # MIT
@@ -329,7 +359,7 @@ panoptes/
 
 ## Legal & ethical use
 
-PANOPTES automates collection from **public, keyless data sources** and runs no active attacks. Port scanning only happens when you explicitly pass `--ports`. Still, OSINT touches personal data and third-party infrastructure:
+PANOPTES automates collection from **public, keyless data sources** and runs no active attacks. The vulnerability assessment is passive — it interprets collected headers, HTML, TLS, DNS and version banners, and never sends exploit payloads. Port scanning only happens when you explicitly pass `--ports`. Still, OSINT touches personal data and third-party infrastructure:
 
 - Use it only on assets **you own or are explicitly authorised to assess**, or for lawful research on publicly available information.
 - Respect applicable privacy law (GDPR/CCPA/etc.), terms of service and rate limits.

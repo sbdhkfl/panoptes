@@ -1,6 +1,7 @@
 import tls from 'node:tls';
 import { httpGet, httpGetBuffer } from './http.mjs';
 import { stripHtml, unique, sha256 } from './util.mjs';
+import { assessWebVulnerabilities, vulnBrief, vulnSummary, vulnToFindings, parseForms } from './vulns.mjs';
 
 /* ----------------------------- MurmurHash3 (32-bit) for favicon hashes ----------------------------- */
 
@@ -331,6 +332,7 @@ export async function probeWeb(rawUrl, { timeout = 15000, wayback: useWayback = 
   const entities = extractEntities(html, finalUrl);
   const origin = finalObj.origin;
   const host = finalObj.hostname;
+  const forms = parseForms(html);
 
   // favicon
   let iconHref = (/<link[^>]+rel=["'][^"']*(?:shortcut icon|icon)[^"']*["'][^>]+href=["']([^"']+)["']/i.exec(html) || /<link[^>]+href=["']([^"']+)["'][^>]+rel=["'][^"']*(?:shortcut icon|icon)[^"']*["']/i.exec(html) || [])[1];
@@ -366,11 +368,15 @@ export async function probeWeb(rawUrl, { timeout = 15000, wayback: useWayback = 
   if (wbRes.ok) { try { const j = JSON.parse(wbRes.body); const snap = j?.archived_snapshots?.closest; wayback = snap ? { available: true, url: snap.url, timestamp: snap.timestamp, status: snap.status } : { available: false }; } catch { /* ignore */ } }
   const serverIp = pageRes.headers?.['x-server-ip'] || null;
 
+  // passive vulnerability assessment (no extra requests — interprets what was already collected)
+  const vulns = assessWebVulnerabilities({ url, finalUrl, headers, html, tech, tls: tlsRes, robots, sitemap, security, forms, server: headers.server || null });
+
   return {
     ok: true, url, finalUrl, host, origin, status: pageRes.status, statusText: pageRes.statusText, bytes: pageRes.bytes, ms: pageRes.ms,
     sha256: pageRes.sha256, title, description: metaDesc ? stripHtml(metaDesc).slice(0, 400) : null, generator, lang, canonical, ogImage,
     server: headers.server || null, poweredBy: headers['x-powered-by'] || null, contentType: headers['content-type'] || null,
-    headers: headers, tech, security, favicon, entities, robots, sitemap, wayback, tls: tlsRes, serverIp,
+    headers: headers, tech, security, favicon, entities, robots, sitemap, wayback, tls: tlsRes, serverIp, forms,
+    vulns, vulnSummary: vulnSummary(vulns), vulnBrief: vulnBrief(vulns),
     cookies: (headers['set-cookie'] || '').split(/,(?=\s*[A-Za-z0-9_\-]+=)/).map((c) => c.split('=')[0].trim()).filter(Boolean),
     hsts: headers['strict-transport-security'] || null,
   };

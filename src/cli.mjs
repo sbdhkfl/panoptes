@@ -20,6 +20,7 @@ function helpText() {
 
 ${C.bold('USAGE')}
   panoptes <module> <selector> [options]
+  panoptes vulns <url>                  passive vulnerability assessment of a website (alias: web --vulns)
   panoptes auto <selector>              detect the selector type and run the right module
   panoptes ui [--port 7777] [--open]    launch the local web workbench
   panoptes report <case> [--out f.html] re-render a case dossier
@@ -34,9 +35,9 @@ ${C.bold('USAGE')}
 ${C.bold('MODULES')}
   ${C.cyan('user')} <handle>     username scan across ${loadSites().length} platforms + GitHub API (profile, orgs, repos, socials)
   ${C.cyan('email')} <addr>      syntax, MX, SPF/DMARC/DKIM/DNSSEC, Gravatar profile & linked accounts
-  ${C.cyan('domain')} <domain>   DNS, RDAP registration, certificate transparency, website headers/tech/TLS
-  ${C.cyan('ip')} <ip>           RDAP network/ASN, reverse DNS, city geolocation, optional TCP connect scan
-  ${C.cyan('web')} <url>         full page teardown: tech, security grade, favicon hash, robots/sitemap, entities
+  ${C.cyan('domain')} <domain>   DNS, RDAP registration, certificate transparency, website headers/tech/TLS, vulnerabilities
+  ${C.cyan('ip')} <ip>           RDAP network/ASN, reverse DNS, city geolocation, optional TCP connect scan, vulnerabilities
+  ${C.cyan('web')} <url>         full page teardown: tech, security grade, favicon hash, robots/sitemap, entities, vulnerabilities
   ${C.cyan('geo')} <lat,lon>     reverse geocode, nearby OSM POIs, UTM/DMS, sun position & shadow estimate
   ${C.cyan('meta')} <files...>   JPEG EXIF/GPS, PNG chunks, PDF, DOCX/XLSX/PPTX, ODF, HTML metadata, privacy score
   ${C.cyan('asn')} <ASN>         ASN registration + prefixes + associated domains
@@ -86,6 +87,24 @@ function optsFor(module, flags, positional) {
 
 const LEVEL_COLOR = { high: C.redBold, medium: C.yellowBold, low: C.cyan, info: C.dim };
 const LEVEL_ICON = { high: '■', medium: '▲', low: '●', info: '·' };
+const VULN_COLOR = { critical: C.redBold, high: C.redBold, medium: C.yellowBold, low: C.cyan, info: C.dim };
+const VULN_ICON = { critical: '✖', high: '✖', medium: '▲', low: '●', info: '·' };
+const VULN_ORDER = { critical: 0, high: 1, medium: 2, low: 3, info: 4 };
+
+function printVulns(vulns) {
+  if (!vulns || !vulns.length) return;
+  const sorted = [...vulns].sort((a, b) => (VULN_ORDER[a.severity] ?? 9) - (VULN_ORDER[b.severity] ?? 9) || (b.score || 0) - (a.score || 0));
+  console.log(`\n  ${C.bold('VULNERABILITIES')} ${C.dim('(passive analysis — nothing was attacked)')}`);
+  for (const v of sorted) {
+    const col = VULN_COLOR[v.severity] || C.dim;
+    const tags = [v.cve, v.cwe, v.owasp].filter(Boolean).join(' · ');
+    console.log(`  ${col((VULN_ICON[v.severity] || '·') + ' ' + String(v.severity).toUpperCase().padEnd(8))} ${C.bold(v.title)}${tags ? C.dim('  (' + tags + ')') : ''}${v.score ? C.dim('  cvss≈' + v.score) : ''}${v.confidence != null && v.confidence < 0.7 ? C.dim('  confidence ' + Math.round(v.confidence * 100) + '%') : ''}`);
+    if (v.evidence) console.log(`      ${C.dim('evidence')}  ${truncate(v.evidence, 200)}`);
+    if (v.impact) console.log(`      ${C.dim('impact  ')}  ${truncate(v.impact, 200)}`);
+    if (v.remediation) console.log(`      ${C.dim('fix     ')}  ${truncate(v.remediation, 200)}`);
+    if (v.verify) console.log(`      ${C.dim('verify  ')}  ${truncate(v.verify, 200)}`);
+  }
+}
 
 function printHuman(out) {
   const { result, case: c } = out;
@@ -146,6 +165,7 @@ function printHuman(out) {
     if (p.geo?.reverse) rows.push(['Geo reverse', p.geo.reverse]);
     if (result.data?.ports) rows.push(['Ports', result.data.ports.filter((x) => x.open).map((x) => x.port).join(', ') || 'none open']);
     console.log(table(rows.map(([k, v]) => [C.bold(k), v])));
+    if (result.data?.vulnSummary) printVulns(result.findings.filter((f) => f.vuln).map((f) => f.vuln));
   }
   if (out.module === 'asn') {
     const d = result.data;
@@ -175,8 +195,10 @@ function printHuman(out) {
       ['Socials', (d.entities?.socials || []).slice(0, 6).map((s) => `${s.platform}:${s.handle}`).join(', ') || '—'],
       ['Trackers', (d.entities?.trackers || []).map((t) => `${t.kind} ${t.id}`).join(', ') || '—'],
       ['Crypto', (d.entities?.cryptos || []).slice(0, 3).map((x) => `${x.chain} ${x.address}`).join(', ') || '—'],
+      ['Vulnerabilities', d.vulnSummary ? `${d.vulnSummary.total} finding(s) — grade ${d.vulnSummary.grade} · ${Object.entries(d.vulnSummary.by).filter(([, n]) => n > 0).map(([k, n]) => `${n} ${k}`).join(' / ') || 'none'} · risk ${d.vulnSummary.riskScore}/100` : '—'],
     ];
     console.log(table(rows.map(([k, v]) => [C.bold(k), String(v)])));
+    printVulns(d.vulns);
   }
   if (out.module === 'meta') {
     for (const f of result.data.files) {
@@ -191,7 +213,8 @@ function printHuman(out) {
   }
 
   // findings
-  const findings = result.findings || [];
+  if (out.module === 'domain') printVulns(result.data?.website?.vulns || result.data?.vulns);
+  const findings = (result.findings || []).filter((f) => !(f.vuln && ['web', 'domain', 'ip'].includes(out.module)));
   if (findings.length) {
     console.log(`\n  ${C.bold('FINDINGS')}`);
     const order = { high: 0, medium: 1, low: 2, info: 3 };
@@ -295,6 +318,10 @@ export async function main(argv) {
     console.log(`  ${C.dim('cases: ' + casesDir() + '  ·  Ctrl+C to stop')}\n`);
     await new Promise((resolve) => { const stop = () => { server.close(() => resolve()); setTimeout(() => process.exit(0), 500).unref(); }; process.on('SIGINT', stop); process.on('SIGTERM', stop); });
     return 0;
+  }
+  if (cmd === 'vulns') {
+    if (!rest[0]) throw new Error('vulns needs a URL or domain');
+    return await cmdRun('web', rest, flags);
   }
   if (cmd === 'auto' || cmd === 'scan') {
     return await cmdRun('auto', rest, flags);

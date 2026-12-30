@@ -3,6 +3,7 @@ import { rdapIp, rdapAsn } from '../core/rdap.mjs';
 import { reverseDns } from '../core/dns.mjs';
 import { httpGet } from '../core/http.mjs';
 import { isIPv4, isIPv6 } from '../core/util.mjs';
+import { assessWebVulnerabilities, vulnToFindings, vulnSummary, vulnBrief } from '../core/vulns.mjs';
 
 const COMMON_PORTS = [21, 22, 23, 25, 53, 80, 110, 143, 443, 445, 465, 587, 993, 995, 1433, 1521, 2049, 2375, 3306, 3389, 5432, 5900, 6379, 8080, 8443, 9200, 27017];
 const RISKY_PORTS = new Set([21, 23, 445, 1433, 2375, 3306, 3389, 5432, 5900, 6379, 9200, 27017]);
@@ -101,7 +102,7 @@ export async function runIp(ip, opts = {}) {
   }
 
   // optional active port check (explicitly requested only)
-  let ports = null;
+  let ports = null, portVulnSummary = null, portVulnBrief = '';
   if (opts.ports && opts.ports.length) {
     const list = Array.isArray(opts.ports) ? opts.ports : String(opts.ports).split(',').map((p) => Number(p.trim())).filter((p) => Number.isInteger(p) && p > 0 && p < 65536);
     const targets = list.length ? list : COMMON_PORTS;
@@ -115,6 +116,15 @@ export async function runIp(ip, opts = {}) {
     findings.push({ level: open.length ? 'info' : 'low', title: `Port scan: ${open.length}/${targets.length} open`, detail: open.length ? open.map((p) => p.port).join(', ') : 'No checked ports answered.' });
     if (risky.length) findings.push({ level: 'medium', title: `${risky.length} sensitive port(s) reachable`, detail: risky.map((p) => p.port).join(', ') + ' — database/remote-access services should not be exposed to the internet.' });
     evidence.push({ tool: 'ip', url: `tcp:${ip}`, body: JSON.stringify(ports.map((p) => ({ port: p.port, open: p.open }))), note: `TCP connect scan of ${targets.length} ports` });
+    // vulnerability assessment from the (explicitly requested) port scan
+    const portVulns = assessWebVulnerabilities({ url: 'tcp://' + ip, finalUrl: 'tcp://' + ip, headers: {}, html: '', tech: [], ports });
+    findings.unshift(...vulnToFindings(portVulns, 'ip'));
+    for (const v of portVulns) {
+      nodes.push({ type: 'vuln', value: v.id, label: `[${String(v.severity).toUpperCase()}] ${v.title}`, props: { severity: v.severity, score: v.score, cwe: v.cwe, owasp: v.owasp, evidence: v.evidence, impact: v.impact, remediation: v.remediation, verify: v.verify, category: v.category, confidence: v.confidence }, confidence: v.confidence ?? 0.7 });
+      links.push({ from: '@query', to: { type: 'vuln', value: v.id }, label: `vulnerable: ${v.severity}`, confidence: v.confidence ?? 0.7 });
+    }
+    portVulnSummary = vulnSummary(portVulns);
+    portVulnBrief = vulnBrief(portVulns);
   }
 
   // findings
@@ -138,11 +148,11 @@ export async function runIp(ip, opts = {}) {
   for (const asn of asns.slice(0, 1)) pivots.push({ label: `Inspect ${asn}`, cmd: `panoptes asn ${asn}`, why: 'ASN registration and other declared networks' });
   if (geoInfo?.reverse) pivots.push({ label: `Domain recon on ${geoInfo.reverse}`, cmd: `panoptes domain ${geoInfo.reverse}`, why: 'Reverse DNS hostname' });
 
-  const summary = `${ip} · ${rd?.name || rd?.handle || 'network unknown'}${rd?.country ? ' (' + rd.country + ')' : ''}${asns.length ? ' · ' + asns.join(',') : ''}${geoInfo ? ` · ${[geoInfo.city, geoInfo.country].filter(Boolean).join(', ')}` : ''}${ptr.length ? ' · PTR ' + ptr[0] : ''}${ports ? ' · ' + ports.filter((p) => p.open).length + ' open ports' : ''}`;
+  const summary = `${ip} · ${rd?.name || rd?.handle || 'network unknown'}${rd?.country ? ' (' + rd.country + ')' : ''}${asns.length ? ' · ' + asns.join(',') : ''}${geoInfo ? ` · ${[geoInfo.city, geoInfo.country].filter(Boolean).join(', ')}` : ''}${ptr.length ? ' · PTR ' + ptr[0] : ''}${ports ? ' · ' + ports.filter((p) => p.open).length + ' open ports' : ''}${portVulnBrief ? ' · vulns: ' + portVulnBrief : ''}`;
   return {
     module: 'ip', selector: ip, queryType: 'ip', title: `IP intelligence · ${ip}`, summary,
     nodes, links, evidence, findings, pivots,
-    data: { ip, rdap: rd ? { source: rdap.source, matchedCidr: rdap.matchedCidr, ...rd } : { ok: false, error: rdap.error }, ptr, geolocation: geoInfo, ports },
+    data: { ip, rdap: rd ? { source: rdap.source, matchedCidr: rdap.matchedCidr, ...rd } : { ok: false, error: rdap.error }, ptr, geolocation: geoInfo, ports, vulnSummary: portVulnSummary },
     ms: Date.now() - started,
   };
 }

@@ -109,6 +109,27 @@ details pre { margin: 0; padding: 8px; overflow: auto; max-height: 260px; font-f
 .finding .ft { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12px; margin-bottom: 3px; }
 .finding .fd { color: #a9c4d6; font-size: 11.5px; line-height: 1.5; word-break: break-word; }
 .finding .src { font-family: var(--mono); font-size: 9.5px; color: var(--muted); margin-top: 4px; }
+.vuln { border: 1px solid var(--line); border-left: 3px solid var(--cyan); border-radius: 8px; padding: 8px 10px; margin-bottom: 7px; background: rgba(62,232,255,.035); }
+.vuln.critical { border-left-color: #ff3b4e; background: rgba(255,59,78,.09); }
+.vuln.high { border-left-color: var(--red); background: rgba(255,93,108,.07); }
+.vuln.medium { border-left-color: var(--amber); background: rgba(255,181,71,.06); }
+.vuln.low { border-left-color: var(--cyan); }
+.vuln .vt { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12px; margin-bottom: 4px; flex-wrap: wrap; }
+.vuln .vmeta { display: flex; gap: 4px; flex-wrap: wrap; margin: 3px 0 5px; }
+.vuln .vtag { font-family: var(--mono); font-size: 9.5px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 7px; color: var(--text); background: rgba(62,232,255,.05); }
+.vuln .vtag.cve { color: #ffc2c8; border-color: rgba(255,93,108,.5); }
+.vuln .vtag.cwe { color: #ffe0b0; border-color: rgba(255,181,71,.45); }
+.vuln .vtag.owasp { color: #ffd0e6; border-color: rgba(255,122,182,.45); }
+.vuln .vline { font-size: 11.5px; line-height: 1.5; color: #a9c4d6; margin-top: 3px; word-break: break-word; }
+.vuln .vline b { color: var(--muted); font-weight: 700; font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; margin-right: 4px; }
+.vuln .vline.fix b { color: var(--green); }
+.vuln .vline.verify b { color: var(--cyan); }
+.sev { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line); font-weight: 700; }
+.sev.critical { color: #fff; background: #b3121f; border-color: #ff3b4e; }
+.sev.high { color: #ffc2c8; border-color: rgba(255,93,108,.55); background: rgba(255,93,108,.14); }
+.sev.medium { color: #ffe0b0; border-color: rgba(255,181,71,.55); background: rgba(255,181,71,.1); }
+.sev.low, .sev.info { color: var(--cyan); }
+.vuln-summary { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
 .lvl { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line); }
 .lvl.high { color: #ffc2c8; border-color: rgba(255,93,108,.55); background: rgba(255,93,108,.12); }
 .lvl.medium { color: #ffe0b0; border-color: rgba(255,181,71,.55); background: rgba(255,181,71,.1); }
@@ -434,8 +455,41 @@ details pre { margin: 0; padding: 8px; overflow: auto; max-height: 260px; font-f
   /* ---------------- right panel ---------------- */
   function renderTabs() {
     var box = $('rtabs'); clear(box);
-    var tabs = [['node', 'Node'], ['findings', 'Findings (' + (DATA.findings || []).length + ')'], ['evidence', 'Evidence (' + (DATA.evidence || []).length + ')'], ['pivots', 'Pivots (' + (DATA.pivots || []).length + ')'], ['runs', 'Timeline (' + (DATA.runs || []).length + ')']];
+    var vulnCount = (DATA.findings || []).filter(function (f) { return f.vuln; }).length;
+    var tabs = [['node', 'Node'], ['vulns', 'Vulns (' + vulnCount + ')'], ['findings', 'Findings (' + (DATA.findings || []).length + ')'], ['evidence', 'Evidence (' + (DATA.evidence || []).length + ')'], ['pivots', 'Pivots (' + (DATA.pivots || []).length + ')'], ['runs', 'Timeline (' + (DATA.runs || []).length + ')']];
     tabs.forEach(function (t) { var b = el('button', tab === t[0] ? 'active' : '', t[1]); b.addEventListener('click', function () { tab = t[0]; renderTabs(); renderBody(); }); box.appendChild(b); });
+  }
+  function vulnEl(f) {
+    var v = f.vuln, sev = v.severity || 'info';
+    var d = el('div', 'vuln ' + sev);
+    var t = el('div', 'vt'); t.appendChild(el('span', 'sev ' + sev, sev)); t.appendChild(el('span', '', v.title)); d.appendChild(t);
+    var meta = el('div', 'vmeta');
+    if (v.cve) meta.appendChild(el('span', 'vtag cve', v.cve));
+    if (v.cwe) meta.appendChild(el('span', 'vtag cwe', v.cwe));
+    if (v.owasp) meta.appendChild(el('span', 'vtag owasp', v.owasp));
+    if (v.score) meta.appendChild(el('span', 'vtag', 'CVSS≈' + v.score));
+    if (v.confidence != null) meta.appendChild(el('span', 'vtag', 'confidence ' + Math.round(v.confidence * 100) + '%'));
+    if (v.category) meta.appendChild(el('span', 'vtag', v.category));
+    if (meta.childNodes.length) d.appendChild(meta);
+    if (v.evidence) { var e = el('div', 'vline'); e.appendChild(el('b', '', 'Evidence')); e.appendChild(document.createTextNode(v.evidence)); d.appendChild(e); }
+    if (v.impact) { var im = el('div', 'vline'); im.appendChild(el('b', '', 'Impact')); im.appendChild(document.createTextNode(v.impact)); d.appendChild(im); }
+    if (v.remediation) { var r = el('div', 'vline fix'); r.appendChild(el('b', '', 'Fix')); r.appendChild(document.createTextNode(v.remediation)); d.appendChild(r); }
+    if (v.verify) { var ve = el('div', 'vline verify'); ve.appendChild(el('b', '', 'Verify')); ve.appendChild(document.createTextNode(v.verify)); d.appendChild(ve); }
+    if (v.source) d.appendChild(el('div', 'src', 'source: ' + v.source));
+    return d;
+  }
+  function renderVulns() {
+    var body = $('rbody'); clear(body);
+    var vs = (DATA.findings || []).filter(function (f) { return f.vuln; }).map(function (f) { return f.vuln; });
+    if (!vs.length) { body.appendChild(el('div', 'empty', 'No vulnerability findings in this case yet. Run the web or domain module on a website to populate this tab.')); return; }
+    var by = { critical: 0, high: 0, medium: 0, low: 0, info: 0 };
+    vs.forEach(function (v) { var s = (v.severity || 'info').toLowerCase(); if (by[s] !== undefined) by[s]++; });
+    var chips = el('div', 'vuln-summary');
+    ['critical', 'high', 'medium', 'low', 'info'].forEach(function (s) { if (by[s]) chips.appendChild(el('span', 'sev ' + s, by[s] + ' ' + s)); });
+    body.appendChild(chips);
+    body.appendChild(el('div', 'fd', 'Passive assessment derived from headers, HTML, TLS, DNS and detected component versions — no exploit traffic was sent. ' + vs.length + ' finding(s).'));
+    var order = { critical: 0, high: 1, medium: 2, low: 3, info: 4 };
+    vs.slice().sort(function (a, b) { return (order[a.severity] ?? 9) - (order[b.severity] ?? 9) || (b.score || 0) - (a.score || 0); }).forEach(function (v) { body.appendChild(vulnEl({ vuln: v })); });
   }
   function propValue(v) {
     if (v === null || v === undefined || v === '') return null;
@@ -488,6 +542,7 @@ details pre { margin: 0; padding: 8px; overflow: auto; max-height: 260px; font-f
     if ((n.sources || []).length) { body.appendChild(el('div', 'sec-label', 'Sources')); n.sources.forEach(function (s) { body.appendChild(el('div', 'chips')); body.lastChild.appendChild(el('span', 'chip', s)); }); }
   }
   function findingEl(f) {
+    if (f.vuln) { var d = vulnEl(f); return d; }
     var d = el('div', 'finding ' + (f.level || 'info')); var t = el('div', 'ft'); t.appendChild(el('span', 'lvl ' + (f.level || 'info'), f.level || 'info')); t.appendChild(el('span', '', f.title)); d.appendChild(t);
     if (f.detail) d.appendChild(el('div', 'fd', f.detail));
     if (f.source) d.appendChild(el('div', 'src', 'source: ' + f.source + (f.evidence ? ' · ' + f.evidence : '')));
@@ -535,7 +590,7 @@ details pre { margin: 0; padding: 8px; overflow: auto; max-height: 260px; font-f
     });
   }
   function renderBody() {
-    if (tab === 'node') renderNode(); else if (tab === 'findings') renderFindings(); else if (tab === 'evidence') renderEvidence(); else if (tab === 'pivots') renderPivots(); else renderRuns();
+    if (tab === 'node') renderNode(); else if (tab === 'vulns') renderVulns(); else if (tab === 'findings') renderFindings(); else if (tab === 'evidence') renderEvidence(); else if (tab === 'pivots') renderPivots(); else renderRuns();
   }
   function select(id, fromTree) {
     sel = id || null;
@@ -549,7 +604,7 @@ details pre { margin: 0; padding: 8px; overflow: auto; max-height: 260px; font-f
   renderFilters(); renderTree(); renderLegend(); renderTabs(); renderBody(); resize();
   requestAnimationFrame(frame);
   // expose a tiny API for automated checks
-  window.__panoptes = { data: DATA, select: function (id) { select(id, true); }, fit: function () { fit(); draw(); }, sim: function () { heat = 1; steps = 0; }, isRunning: function () { return running; }, setTab: function (t) { tab = t; renderTabs(); renderBody(); } };
+  window.__panoptes = { data: DATA, select: function (id) { select(id, true); }, fit: function () { fit(); draw(); }, sim: function () { heat = 1; steps = 0; }, isRunning: function () { return running; }, setTab: function (t) { tab = t; renderTabs(); renderBody(); }, vulns: function () { return (DATA.findings || []).filter(function (f) { return f.vuln; }).map(function (f) { return f.vuln; }); } };
 })();
 </script>
 </body>

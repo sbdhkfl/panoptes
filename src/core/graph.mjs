@@ -29,10 +29,11 @@ export const NODE_TYPES = {
   tech: { icon: '⚙', color: '#9fb3c8', label: 'Technology' },
   service: { icon: '☁', color: '#3ee8ff', label: 'Web service' },
   port: { icon: '🚪', color: '#ffb547', label: 'Open port' },
+  vuln: { icon: '⚠', color: '#ff5d6c', label: 'Vulnerability' },
   note: { icon: '📝', color: '#9fb3c8', label: 'Note' },
 };
 
-const LOWERCASE_TYPES = new Set(['handle', 'account', 'person', 'email', 'domain', 'subdomain', 'ip', 'asn', 'org', 'cert', 'crypto', 'tracker', 'tech', 'service', 'port', 'location', 'poi']);
+const LOWERCASE_TYPES = new Set(['handle', 'account', 'person', 'email', 'domain', 'subdomain', 'ip', 'asn', 'org', 'cert', 'crypto', 'tracker', 'tech', 'service', 'port', 'vuln', 'location', 'poi']);
 
 export function normValue(type, value) {
   let v = String(value ?? '').trim();
@@ -130,8 +131,13 @@ export class Case {
 
   addFinding(level, title, detail, opts = {}) {
     const f = { level: ['info', 'low', 'medium', 'high'].includes(level) ? level : 'info', title, detail, source: opts.source || null, evidence: opts.evidence || null };
-    const dup = this.findings.find((x) => x.title === title && x.detail === detail);
-    if (dup) return dup;
+    if (opts.vuln) f.vuln = opts.vuln;
+    // vulnerability findings dedupe by vuln id so a domain+web run on the same target does not double-report
+    const dup = this.findings.find((x) => (opts.vuln && x.vuln && x.vuln.id === opts.vuln.id) || (x.title === title && x.detail === detail));
+    if (dup) {
+      if (opts.vuln && dup.vuln && (opts.vuln.confidence || 0) > (dup.vuln.confidence || 0)) { dup.vuln = opts.vuln; dup.detail = detail; dup.level = f.level; }
+      return dup;
+    }
     this.findings.push(f);
     return f;
   }
@@ -172,7 +178,7 @@ export class Case {
       if (to === '@query') to = this.queryId;
       this.addLink(this.ref(from), this.ref(to), l.label || 'related to', { source: module, confidence: l.confidence, evidence: l.evidence });
     }
-    for (const f of result.findings || []) this.addFinding(f.level, f.title, f.detail, { source: module, evidence: f.evidence });
+    for (const f of result.findings || []) this.addFinding(f.level, f.title, f.detail, { source: module, evidence: f.evidence, vuln: f.vuln });
     for (const p of result.pivots || []) {
       if (!this.pivots.some((x) => x.cmd === p.cmd)) this.pivots.push({ ...p, source: module });
     }
@@ -187,7 +193,9 @@ export class Case {
     for (const n of this.nodes.values()) byType[n.type] = (byType[n.type] || 0) + 1;
     const byLevel = {};
     for (const f of this.findings) byLevel[f.level] = (byLevel[f.level] || 0) + 1;
-    return { nodes: this.nodes.size, links: this.links.length, evidence: this.evidence.length, findings: this.findings.length, runs: this.runs.length, byType, byLevel };
+    const bySeverity = {};
+    for (const f of this.findings) if (f.vuln) bySeverity[f.vuln.severity] = (bySeverity[f.vuln.severity] || 0) + 1;
+    return { nodes: this.nodes.size, links: this.links.length, evidence: this.evidence.length, findings: this.findings.length, runs: this.runs.length, byType, byLevel, bySeverity, vulns: Object.values(bySeverity).reduce((a, b) => a + b, 0) };
   }
 
   /** Automatically suggest next investigative steps (pivots) from the graph. */
