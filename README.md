@@ -1,7 +1,10 @@
 # ◉ PANOPTES — OSINT Entity-Graph Workbench
 
 > **See everything. Prove everything. Connect everything.**
-> A zero-dependency OSINT toolkit that turns scattered lookups into one **evidence-hashed entity graph** — with an interactive dossier you can open offline and a local web workbench.
+> A zero-dependency OSINT toolkit that turns scattered lookups into one **evidence-hashed entity graph** — with passive vulnerability assessment, an interactive dossier you can open offline, a local web workbench and a **live browser demo**.
+>
+> ### ▶ [Try the live demo → sbdhkfl.github.io/panoptes/demo.html](https://sbdhkfl.github.io/panoptes/demo.html)
+> Real lookups from your browser, zero install: website teardown + passive vulns, domain, IP, username, email → accounts & breaches, geolocation & solar/shadow, photo EXIF — plus ten pre-rendered real dossiers. Project page: [sbdhkfl.github.io/panoptes](https://sbdhkfl.github.io/panoptes/)
 
 <p align="center">
   <img src="docs/screenshots/workbench-case.png" alt="PANOPTES workbench with an open case" width="100%">
@@ -10,7 +13,7 @@
 <p align="center">
   <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A518.17-3ee8ff?style=flat-square">
   <img alt="dependencies" src="https://img.shields.io/badge/dependencies-0-57f2a4?style=flat-square">
-  <img alt="tests" src="https://img.shields.io/badge/tests-212%20hermetic%20%2B%2042%20live-57f2a4?style=flat-square">
+  <img alt="tests" src="https://img.shields.io/badge/tests-228%20hermetic%20%2B%2046%20live-57f2a4?style=flat-square">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-ffb547?style=flat-square">
 </p>
 
@@ -22,14 +25,14 @@ Most OSINT tools are single-purpose scripts that print a wall of text and forget
 
 | | |
 |---|---|
-| 🕸 **Entity graph, not output dumps** | Every module returns typed nodes (`handle`, `account`, `person`, `email`, `domain`, `subdomain`, `ip`, `asn`, `org`, `cert`, `location`, `poi`, `file`, `image`, `crypto`, `tracker`, `tech`, `service`, `port`, `note`) and typed links. The same email found by two modules is **one node** with merged properties and multiple sources. |
+| 🕸 **Entity graph, not output dumps** | Every module returns typed nodes (`handle`, `account`, `person`, `email`, `domain`, `subdomain`, `ip`, `asn`, `org`, `cert`, `location`, `poi`, `file`, `image`, `crypto`, `tracker`, `tech`, `service`, `port`, `vuln`, `breach`, `note`) and typed links. The same email found by two modules is **one node** with merged properties and multiple sources. |
 | 🔗 **Automatic pivot chaining** | Each run suggests the next moves from the graph (`panoptes domain …`, `panoptes user …`, `panoptes geo …`). Add `--keep --case <id>` and the next module fuses into the same case. |
 | 🧾 **Chain-of-custody by default** | Every HTTP response and local file is hashed with **SHA-256 at collection time** and stored in an evidence ledger with its source URL, byte count and timestamp. Re-running a module dedupes evidence instead of duplicating it. |
 | 🗂 **Self-contained interactive dossier** | Each case writes `cases/<id>.html` — a single offline file with a **canvas force-directed graph**, entity filter/search, node inspector, findings, evidence ledger, pivots and timeline. No CDN, no telemetry, no network. |
 | 🖥 **Local workbench UI** | `panoptes ui` starts a localhost web app with a run form, live case list and embedded dossier viewer. |
 | 📤 **Standards-ready exports** | Markdown dossier, CSV (`entities` / `links` / `evidence` / `findings`), raw JSON and a **STIX 2.1 bundle** (report + SCOs + relationships + notes + artifact hashes) for MISP/OpenCTI-style pipelines. |
 | 📦 **Zero dependencies** | Pure Node.js ESM (`>=18.17`). No `npm install`, no build step, no native modules. |
-| 🧪 **Tested for real** | 212 hermetic tests (local mock HTTP servers + generated EXIF JPEG / PNG / PDF / DOCX / ODT / HTML fixtures) and 42 live end-to-end checks against real public data sources. |
+| 🧪 **Tested for real** | 228 hermetic tests (local mock HTTP servers + generated EXIF JPEG / PNG / PDF / DOCX / ODT / HTML fixtures) and 46 live end-to-end checks against real public data sources. |
 
 <p align="center">
   <img src="docs/screenshots/dossier.png" alt="PANOPTES interactive dossier" width="100%">
@@ -60,9 +63,10 @@ panoptes ip 8.8.8.8                    # RDAP network, ASN, reverse DNS, geoloca
 panoptes web https://example.com       # tech stack, security grade, favicon hash, robots, entities
 panoptes geo 48.8584,2.2945            # reverse geocode, OSM POIs, UTM, sun angle + shadow
 panoptes meta ./photo.jpg              # EXIF/GPS, PNG/PDF/OOXML/ODF/HTML metadata, privacy score
-panoptes email you@example.com         # MX, SPF/DMARC/DKIM/DNSSEC, Gravatar profile + accounts
+panoptes email you@example.com         # MX server IPs, SPF/DMARC/DKIM, Gravatar, accounts, breaches, infostealer logs
 panoptes asn AS15169                   # RDAP autnum + RIPEstat announced prefixes
 panoptes auto github.com               # auto-detect selector type and run the right module
+panoptes web https://example.com       # passive vulnerability assessment included (or: panoptes vulns <url>)
 ```
 
 Open the workbench:
@@ -81,7 +85,7 @@ Everything is saved to `./cases/` (or `$PANOPTES_HOME/cases`):
 | Module | Input | What it collects | Primary sources |
 |---|---|---|---|
 | **`user`** | handle | 27 platforms (GitHub, GitLab, Bitbucket, Keybase, Docker Hub, Hugging Face, npm, PyPI, crates.io, Dev.to, Substack, WordPress.com, Replit, Dribbble, SoundCloud, YouTube, Telegram, Mastodon, Bluesky, Hacker News, Lichess, Codeforces, Duolingo, Roblox, VK, Patreon, Steam). GitHub API enrichment: profile, social accounts, organisations, top repos, languages, account age. | site probes + `api.github.com` |
-| **`email`** | address | Syntax + provider/disposable classification, MX, SPF/DMARC/DKIM/DNSSEC posture score, Gravatar profile & linked accounts, domain pivot. | DNS-over-HTTPS (Google/Cloudflare), Gravatar |
+| **`email`** | address | Syntax + provider/disposable classification, MX records **and the MX hosts' real IPs** (never the domain's website A record), SPF/DMARC/DKIM/DNSSEC posture score, Gravatar profile & linked accounts, **account-existence checks** (Spotify, Mozilla Firefox Accounts, GitHub commit authorship, Gravatar), **breach exposure** (XposedOrNot, LeakCheck, Have I Been Pwned with `HIBP_API_KEY`), **infostealer exposure** (Hudson Rock — sites the email logged into on infected machines), domain pivot. | DoH, Gravatar, Spotify signup validator, Firefox Accounts API, GitHub search, XposedOrNot, LeakCheck, HIBP (optional key), Hudson Rock |
 | **`domain`** | domain | A/AAAA, MX, NS, TXT, CAA, SOA, DNSSEC; RDAP registration (registrar, dates, statuses, registrant); certificate transparency subdomains; website headers, tech, TLS, favicon hash, robots/sitemap, Wayback; emails, socials, trackers, crypto addresses; **passive vulnerability assessment incl. mail spoofing posture**. | DoH, IANA RDAP bootstrap, crt.sh, site |
 | **`ip`** | IPv4 / IPv6 | RDAP network ownership (longest-prefix match), ASN, org, reverse DNS, city-level geolocation with proxy/hosting flags, **optional opt-in TCP connect scan** of explicit ports, plus vulnerability findings for risky open ports. | DoH PTR, RDAP, ip-api / ipwho.is |
 | **`asn`** | `AS15169` | RDAP autnum holder + range + country, announced prefixes and AS overview, sample-IP pivot. | RDAP, RIPEstat |
@@ -114,6 +118,24 @@ Each vulnerability is a structured record — `{ id, severity, cvss, cwe, owasp,
 Findings are deduplicated by vulnerability id across `domain` + `web` runs in the same case. Confidence is shown for heuristic matches (for example a product-level CVE detected from a login page gets 40–45 %, a version-matched CVE 85 %). Severity → finding level: `critical`/`high` → `high`, `medium` → `medium`, `low` → `low`, `info` → `info`.
 
 **Limits:** this is not an exploit scanner. It does not send payloads, brute-force, fuzz endpoints or verify exploitability; a `CVE` match is a version-or-product heuristic to confirm before acting. Always test on assets you own or are authorised to assess.
+
+---
+
+## Email exposure: accounts, breaches & infostealer logs
+
+`panoptes email <address>` answers two questions beyond DNS/mail posture: **where is this email registered?** and **where has it leaked or been logged into?**
+
+- **Mail-server IPs (fixed):** the module resolves the **MX hosts** of the address's domain and attaches their A/AAAA addresses, labelled `MX host` in the graph and `Mail server IPs` in the terminal. Previously it displayed the domain's apex A record — the *website* IP — which was misleading and identical for every address on large providers.
+- **Account-existence checks** (public registration endpoints only — no password attempts, no reset emails):
+  - **Spotify** — signup validator reports the address as already registered
+  - **Mozilla Firefox Accounts** — account status API
+  - **GitHub** — `author-email:` commit search; verified commit authors are linked as `GitHub:<user>` account nodes, with a ready-made `panoptes user <handle>` pivot
+  - **Gravatar / WordPress.com** — avatar hash plus linked accounts
+  Each service carries an explicit status (`registered`, `not-registered`, `unknown`, `error`) with a confidence and the raw detail, so rate limits or changed endpoints degrade honestly.
+- **Breach exposure:** merged, de-duplicated breach sources from **XposedOrNot**, **LeakCheck** (public API) and **Have I Been Pwned** (official API when `HIBP_API_KEY` / `PANOPTES_HIBP_KEY` is set). Names are normalised (`LinkedInScrape-2021` / `LinkedIn.com` / `LinkedIn` → one entry) and mapped to domains where known. Every breach source becomes a `breach` node plus a `domain` node (the breached service) and a pivot link.
+- **Infostealer exposure:** **Hudson Rock** free infostealer search by email. A hit is reported as a `high` finding, an `Infostealer logs (Hudson Rock)` node, and `INFOSTEALER EXPOSURE` table — this is the closest public signal to **"sites this email actually logged into"** (sites whose saved credentials were found on malware-infected computers, plus the number of user/corporate services at risk and the latest compromise date).
+
+Use `--no-accounts` to skip all of the above. **Honesty note:** no external tool can see login *sessions*; these are existence checks, breach indexes and stealer-log intelligence, and they can be incomplete or stale. Only run email checks on addresses you are authorised to investigate.
 
 ---
 
@@ -194,6 +216,25 @@ Each case gets a single-file HTML report (`cases/<id>.html`, ~50–75 KB) that w
 
 ---
 
+## Live browser demo (GitHub Pages)
+
+The repo ships a static site in [`docs/`](docs/) deployed automatically by [`.github/workflows/pages.yml`](.github/workflows/pages.yml):
+
+- **Live console** (`docs/demo.html` + `docs/assets/live-engine.js`) — runs PANOPTES core lookups entirely client-side against CORS-enabled public APIs:
+  - **Website** — HTML fetched through the CORS-enabled `r.jina.ai` reader (fallback AllOrigins) → title/meta, technology fingerprints, emails, socials, trackers, outbound domains, forms, mixed content, SRI, comments, source maps, version CVEs, **passive vulnerability cards**, plus host mail posture
+  - **Domain** — DNS-over-HTTPS, IANA-bootstrapped RDAP, SPF/DMARC/DKIM/DNSSEC, **MX host IPs**, mail/DNS vulnerabilities
+  - **IP** — RDAP network owner, ASN/ISP, ipwho.is geolocation, reverse DNS
+  - **Username** — GitHub API (profile, orgs, repos), npm maintainer packages, Hacker News, DEV Community
+  - **Email** — MX host IPs, mail posture, Gravatar, Spotify/GitHub/Gravatar registration checks, breach exposure (XposedOrNot + LeakCheck), **Hudson Rock infostealer logs**, all via the reader
+  - **Geo** — Photon forward geocode, BigDataCloud reverse geocode, UTM/DMS, sun position, sunrise/sunset, shadow length & compass at any UTC time
+  - **Photo** — JPEG EXIF/GPS parsed locally in the browser (file never uploaded), privacy risk score
+- **Curated real dossiers** — ten cases collected with the CLI and rendered by the real `renderReport` generator, opened in an in-page viewer or downloaded as case JSON.
+- **Honest capability matrix** on the page shows exactly what the browser can and cannot do compared with the Node CLI (TLS, response headers, ports, 27-platform scans, ASN, crt.sh, POIs and SHA-256 evidence stay in the CLI).
+
+The browser demo depends on third-party public APIs and a public CORS reader whose availability and rate limits are outside the project's control; error paths degrade gracefully and point to the local CLI.
+
+---
+
 ## Local workbench UI
 
 ```bash
@@ -270,6 +311,7 @@ panoptes asn AS15169
 | `--limit <n>` | `user`: first N sites / `geo`: POI limit |
 | `--no-github` | `user`: skip GitHub API enrichment |
 | `--no-gravatar` | `email`: skip Gravatar |
+| `--no-accounts` | `email`: skip account-existence, breach-index and infostealer checks (`HIBP_API_KEY` env enables HIBP) |
 | `--no-ct` | `domain`: skip crt.sh |
 | `--no-pois`, `--no-reverse` | `geo`: skip Overpass POIs / reverse geocoding |
 | `--near <m>` | `geo`: POI search radius (default 150 m) |
@@ -295,8 +337,8 @@ panoptes asn AS15169
 ## Testing
 
 ```bash
-npm test           # 212 hermetic checks — no internet required
-npm run test:live  # 42 live checks against real public data sources
+npm test           # 228 hermetic checks — no internet required
+npm run test:live  # 46 live checks against real public data sources
 ```
 
 The hermetic suite spins up **local mock HTTP servers** and generates binary fixtures at runtime (an EXIF/GPS JPEG built from scratch with a TIFF IFD writer, a PNG with tEXt/tIME chunks, a PDF with Info dict, a DOCX with core/app/custom XML, an ODT, and an HTML page full of entities/trackers). It covers:
@@ -308,6 +350,7 @@ The hermetic suite spins up **local mock HTTP servers** and generates binary fix
 - RDAP summaries, favicon mmh3 hash, tech detection, header grading, entity extraction, robots/sitemap parsing
 - web probe & web module end-to-end against a mock site (favicon, robots, sitemap, entities, evidence hash, vulnerability nodes/findings/summary)
 - passive vulnerability engine: header/CSP/CORS/cookie/TLS/form/mixed-content/SRI/robots/mail/port checks, version comparison, CVE rules (version-bound vs product-level), outdated libraries, CDN package refs, severity→finding mapping, dedupe + grade/risk score
+- email account / breach / infostealer checks: Spotify, Firefox Accounts, GitHub commit-authorship and XposedOrNot/LeakCheck/HIBP/Hudson Rock parsers, cross-index breach de-duplication, `checkAccounts` end-to-end against a mock server (including HIBP key wiring and multi-index merge)
 - dossier inline script (with Vulns tab) parses cleanly; workbench API exposes vuln summary/counts
 - username classification rules including npm maintainer matching and login-wall handling
 - case graph merge, persistence, pivot generation
@@ -336,6 +379,7 @@ panoptes/
 │   │   ├── geo.mjs           # coordinates, UTM, solar/shadow, geocoding, Overpass
 │   │   ├── fingerprint.mjs   # tech detection, headers grade, favicon hash, entities
 │   │   ├── vulns.mjs         # passive vulnerability engine (headers, TLS, forms, CVEs, CWE/OWASP)
+│   │   ├── accounts.mjs      # email account-existence, breach indexes, Hudson Rock infostealer checks
 │   │   ├── sites.mjs         # username check engine + GitHub enrichment
 │   │   ├── graph.mjs         # Case graph, node merge, evidence ledger, pivots
 │   │   └── util.mjs          # args, hashing, colours, tables, validators
@@ -347,12 +391,19 @@ panoptes/
 │       ├── server.mjs        # localhost workbench HTTP server + API
 │       └── workbench.mjs     # single-page workbench UI
 ├── tests/
-│   ├── test.mjs              # 212 hermetic checks
-│   ├── live.mjs              # 42 live checks
+│   ├── test.mjs              # 228 hermetic checks
+│   ├── live.mjs              # 46 live checks
 │   └── fixtures.mjs          # binary fixture builders + mock server
-├── docs/screenshots/
+├── docs/                     # GitHub Pages site
+│   ├── index.html            # project landing page
+│   ├── demo.html             # live browser demo (runs the engine client-side)
+│   ├── assets/live-engine.js # zero-dependency browser engine (DoH, RDAP, vulns, accounts, EXIF…)
+│   ├── demo/                 # curated real cases + pre-rendered dossiers + sample photo
+│   └── screenshots/
 ├── LICENSE                   # MIT
-└── .github/workflows/ci.yml
+└── .github/workflows/
+    ├── ci.yml                # tests on Node 18.20 / 20 / 22 + live smoke
+    └── pages.yml             # deploy docs/ to GitHub Pages
 ```
 
 ---

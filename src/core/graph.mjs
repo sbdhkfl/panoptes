@@ -30,6 +30,7 @@ export const NODE_TYPES = {
   service: { icon: '☁', color: '#3ee8ff', label: 'Web service' },
   port: { icon: '🚪', color: '#ffb547', label: 'Open port' },
   vuln: { icon: '⚠', color: '#ff5d6c', label: 'Vulnerability' },
+  breach: { icon: '🔓', color: '#ff8a5c', label: 'Breach source' },
   note: { icon: '📝', color: '#9fb3c8', label: 'Note' },
 };
 

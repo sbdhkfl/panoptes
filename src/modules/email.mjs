@@ -1,6 +1,26 @@
-import { dnsRecords, emailSecurity } from '../core/dns.mjs';
+import { dnsRecords, doh, emailSecurity } from '../core/dns.mjs';
 import { httpGet, httpJson } from '../core/http.mjs';
-import { isEmail, md5, unique } from '../core/util.mjs';
+import { isEmail, isIPv4, isIPv6, md5, unique } from '../core/util.mjs';
+import { checkAccounts, accountsBrief } from '../core/accounts.mjs';
+
+/** Resolve the A/AAAA addresses of the top mail exchangers (never the apex web A record). */
+async function mxAddresses(mx) {
+  const top = mx.slice(0, 3);
+  return Promise.all(top.map(async (m) => {
+    const [a, aaaa] = await Promise.all([doh(m.host, 'A'), doh(m.host, 'AAAA')]);
+    return {
+      host: m.host, priority: m.priority,
+      a: a.ok ? unique(a.answers.filter((x) => x.type === 'A').map((x) => x.data).filter(isIPv4)).slice(0, 3) : [],
+      aaaa: aaaa.ok ? unique(aaaa.answers.filter((x) => x.type === 'AAAA').map((x) => x.data).filter(isIPv6)).slice(0, 2) : [],
+    };
+  }));
+}
+
+const ACCOUNT_SHORT = { spotify: 'Spotify', firefox: 'Firefox', github: 'GitHub', gravatar: 'Gravatar' };
+function accountNodeValue(a, addr) {
+  if (a.key === 'github' && a.profiles?.length) return `GitHub:${a.profiles[0]}`;
+  return `${ACCOUNT_SHORT[a.key] || a.service}:${addr}`;
+}
 
 /** Well-known consumer mailbox providers (for quick context). */
 export const PROVIDERS = {
@@ -52,6 +72,13 @@ export async function runEmail(email, opts = {}) {
     emailSecurity(domain),
     opts.gravatar === false ? Promise.resolve(null) : gravatarCheck(addr),
   ]);
+  const [mxAddr, accounts] = await Promise.all([
+    mxAddresses(dns.mx),
+    opts.accounts === false ? Promise.resolve(null) : checkAccounts(addr, {
+      gravatar: grav ? { exists: grav.exists, hash: grav.hash, profile: grav.profile } : null,
+      endpoints: opts.accountEndpoints,
+    }),
+  ]);
 
   const nodes = [], links = [], evidence = [], findings = [], pivots = [];
   const mxHosts = dns.mx.map((m) => m.host);
@@ -80,7 +107,52 @@ export async function runEmail(email, opts = {}) {
     nodes.push({ type: 'domain', value: mx.host, label: mx.host, props: { role: 'MX', priority: mx.priority }, confidence: 0.9 });
     links.push({ from: { type: 'domain', value: domain }, to: { type: 'domain', value: mx.host }, label: `MX priority ${mx.priority}`, confidence: 0.9 });
   }
-  for (const ip of dns.a) nodes.push({ type: 'ip', value: ip, props: { resolvedFrom: domain }, confidence: 0.8 }), links.push({ from: { type: 'domain', value: domain }, to: { type: 'ip', value: ip }, label: 'A record', confidence: 0.8 });
+  // Mail-server addresses: resolve the MX hosts themselves (the domain's apex A record is the
+  // website, NOT the mailbox — showing it as the email's IP was misleading and identical for
+  // every address on large providers).
+  for (const m of mxAddr) {
+    const mxNode = { type: 'domain', value: m.host };
+    for (const [list, record] of [[m.a, 'A'], [m.aaaa, 'AAAA']]) {
+      for (const ip of list) {
+        const label = `${ip} · ${m.host}`;
+        nodes.push({ type: 'ip', value: ip, label, props: { role: 'mx', mxHost: m.host, mxPriority: m.priority, record }, confidence: 0.95 });
+        links.push({ from: mxNode, to: { type: 'ip', value: ip }, label: `MX host ${record} address`, confidence: 0.95 });
+      }
+    }
+  }
+
+  // Account-existence checks + breach exposure
+  if (accounts) {
+    for (const a of accounts.accounts) {
+      if (a.key === 'gravatar' || a.status !== 'registered') continue;
+      const value = accountNodeValue(a, addr);
+      nodes.push({
+        type: 'account', value, label: value,
+        props: { service: a.service, domain: a.domain, url: a.url, status: a.status, detail: a.detail, profiles: a.profiles || [], repos: a.repos || [], from: 'email-enumeration' },
+        confidence: a.confidence || 0.85,
+      });
+      links.push({ from: '@query', to: { type: 'account', value }, label: 'registered on', confidence: a.confidence || 0.85 });
+      if (a.domain) {
+        nodes.push({ type: 'domain', value: a.domain, props: { role: 'account-service' }, confidence: 0.85 });
+        links.push({ from: { type: 'account', value }, to: { type: 'domain', value: a.domain }, label: 'service domain', confidence: 0.85 });
+      }
+      for (const p of a.profiles || []) pivots.push({ label: `Scan GitHub handle ${p}`, cmd: `panoptes user ${p}`, why: `GitHub user @${p} authored commits with this address` });
+    }
+    for (const b of accounts.breaches) {
+      nodes.push({ type: 'breach', value: b.name, label: b.name, props: { domain: b.domain, date: b.date, fields: b.fields, records: b.records, indexes: b.from }, confidence: 0.8 });
+      links.push({ from: '@query', to: { type: 'breach', value: b.name }, label: 'exposed in breach', confidence: 0.8 });
+      if (b.domain) {
+        nodes.push({ type: 'domain', value: b.domain, props: { role: 'breached-service' }, confidence: 0.8 });
+        links.push({ from: { type: 'breach', value: b.name }, to: { type: 'domain', value: b.domain }, label: 'breached service', confidence: 0.8 });
+      }
+    }
+    const hr = accounts.infostealer;
+    if (hr && hr.records) {
+      const val = 'Infostealer logs (Hudson Rock)';
+      nodes.push({ type: 'breach', value: val, label: val, props: { records: hr.records, totalUserServices: hr.totalUserServices, totalCorporateServices: hr.totalCorporateServices, latest: hr.latest, from: 'hudsonrock' }, confidence: 0.85 });
+      links.push({ from: '@query', to: { type: 'breach', value: val }, label: `saved logins on ${hr.records} infected computer(s)`, confidence: 0.85 });
+    }
+  }
 
   // gravatar
   if (grav) {
@@ -112,20 +184,72 @@ export async function runEmail(email, opts = {}) {
   if (dns.exists === false) findings.push({ level: 'high', title: 'Domain does not resolve (NXDOMAIN)', detail: `${domain} has no DNS records — the email domain no longer exists.` });
   findings.push({ level: sec.dmarc?.policy === 'reject' ? 'info' : 'low', title: `Email security: SPF ${sec.spf.valid ? '✓' : '✗'} · DMARC ${sec.dmarc?.policy || 'none'} · DKIM ${sec.dkim.found.length ? sec.dkim.found.map((d) => d.selector).join(',') : 'not found'} · DNSSEC ${sec.dnssec ? '✓' : '✗'}`, detail: `Domain mail posture score ${sec.score}/100. SPF: ${sec.spf.raw || 'missing'}${sec.dmarc?.raw ? ' · DMARC: ' + sec.dmarc.raw : ''}` });
   findings.push({ level: 'info', title: `Gravatar: ${grav?.exists ? 'found' : 'not found'}`, detail: grav?.exists ? 'Avatar image exists for the MD5 hash of this address.' : 'No avatar registered for this address hash.' });
-  if (dns.mx.length) findings.push({ level: 'info', title: `MX: ${mxHosts.join(', ')}`, detail: 'Mail exchangers accepting mail for this domain.' });
+  if (dns.mx.length) {
+    const mxIps = mxAddr.map((m) => `${m.host} → ${[...m.a, ...m.aaaa].join(', ') || 'no A/AAAA'}`);
+    findings.push({ level: 'info', title: `MX: ${mxHosts.join(', ')}`, detail: 'Mail exchangers accepting mail for this domain. Mail-server IPs: ' + mxIps.join(' · ') });
+  }
 
-  evidence.push({ tool: 'email', url: `dns:${domain}`, body: JSON.stringify({ dns, sec }), note: 'DNS + SPF/DMARC/DKIM/DNSSEC snapshot' });
+  // accounts + breaches
+  if (accounts) {
+    const registered = accounts.accounts.filter((a) => a.status === 'registered' && a.key !== 'gravatar');
+    const absent = accounts.accounts.filter((a) => a.status === 'not-registered' && a.key !== 'gravatar');
+    const unknown = accounts.accounts.filter((a) => (a.status === 'unknown' || a.status === 'error') && a.key !== 'gravatar');
+    if (registered.length) findings.push({
+      level: 'low', title: `Email is registered on ${registered.length} service(s): ${registered.map((a) => a.service.split(' (')[0]).join(', ')}`,
+      detail: registered.map((a) => `${a.service}: ${a.detail}`).join(' · ') + ' · Existence checks only — no login was attempted.',
+    });
+    if (absent.length) findings.push({ level: 'info', title: `No account found on: ${absent.map((a) => a.service.split(' (')[0]).join(', ')}`, detail: absent.map((a) => `${a.service}: ${a.detail}`).join(' · ') });
+    if (unknown.length) findings.push({ level: 'info', title: `Account check inconclusive (${unknown.length})`, detail: unknown.map((a) => `${a.service}: ${a.detail}`).join(' · ') });
+    if (accounts.breaches.length) {
+      const names = accounts.breaches.map((b) => `${b.name}${b.date ? ' (' + b.date + ')' : ''}`);
+      findings.push({
+        level: accounts.breaches.length >= 3 ? 'high' : 'medium',
+        title: `Email appears in ${accounts.breaches.length} breach source(s): ${accounts.breaches.slice(0, 6).map((b) => b.name).join(', ')}${accounts.breaches.length > 6 ? ' …' : ''}`,
+        detail: `Sites where this address was exposed in a data breach: ${names.slice(0, 16).join(' · ')}${names.length > 16 ? ` … (+${names.length - 16})` : ''}. Indexes: XposedOrNot${accounts.breachIndexes.leakcheck.ok ? ', LeakCheck' : ''}${accounts.breachIndexes.hibp.configured ? ', HIBP' : ''}. Change reused passwords and enable 2FA on these services.`,
+      });
+    } else {
+      findings.push({ level: 'info', title: 'No breach exposure found in public indexes', detail: `Checked XposedOrNot${accounts.breachIndexes.leakcheck.ok ? ', LeakCheck' : ''}${accounts.breachIndexes.hibp.configured ? ', Have I Been Pwned' : ''}${accounts.breachIndexes.hibp.configured ? '' : ' (set HIBP_API_KEY for the official HIBP API)'}${accounts.infostealer?.ok ? ' and Hudson Rock infostealer logs' : ''}.` });
+    }
+    if (accounts.infostealer?.records) {
+      const hr = accounts.infostealer;
+      findings.push({
+        level: 'high',
+        title: `Email found in infostealer logs (${hr.records} record${hr.records === 1 ? '' : 's'}) — saved logins at risk`,
+        detail: `Hudson Rock reports ${hr.totalUserServices} user services and ${hr.totalCorporateServices} corporate services saved on computers infected by info-stealer malware${hr.latest[0]?.date ? ` (latest compromise ${hr.latest[0].date})` : ''}. Sites this email logged into on those machines must be treated as compromised: change every saved password (start with email and banking) and enable 2FA.`,
+      });
+    } else if (accounts.infostealer?.ok) {
+      findings.push({ level: 'info', title: 'Not found in Hudson Rock infostealer index', detail: accounts.infostealer.message || 'No infected computer with saved credentials for this email is known to Hudson Rock.' });
+    } else if (accounts.infostealer?.error && accounts.infostealer.error !== 'skipped') {
+      findings.push({ level: 'info', title: 'Hudson Rock stealer-log check unavailable', detail: accounts.infostealer.error });
+    }
+    const failed = Object.entries(accounts.breachIndexes).filter(([, v]) => !v.ok && !(v.configured === false && v.ok)).map(([k, v]) => `${k}: ${v.error || 'failed'}`);
+    if (failed.length) findings.push({ level: 'info', title: 'Some breach indexes were unreachable', detail: failed.join(' · ') });
+    evidence.push({ tool: 'email', url: `accounts:${addr}`, body: JSON.stringify({ accounts: accounts.accounts, breaches: accounts.breaches, infostealer: accounts.infostealer }), note: 'Account-existence checks, breach-index and infostealer results (raw JSON)' });
+  }
+
+  evidence.push({ tool: 'email', url: `dns:${domain}`, body: JSON.stringify({ dns, sec, mxAddresses: mxAddr }), note: 'DNS + SPF/DMARC/DKIM/DNSSEC snapshot + MX host addresses' });
 
   pivots.push({ label: `Scan username "${local}" across platforms`, cmd: `panoptes user ${local}`, why: 'Email local-parts are frequently reused as public usernames' });
   pivots.push({ label: `Enumerate domain ${domain}`, cmd: `panoptes domain ${domain}`, why: 'Domain infrastructure, certificates and subdomains' });
-  pivots.push({ label: `Breach check on Have I Been Pwned`, cmd: `https://haveibeenpwned.com/account/${addr}`, why: 'Open in browser — HIBP API requires a key, the website does not' });
+  pivots.push({ label: `Breach check on Have I Been Pwned`, cmd: `https://haveibeenpwned.com/account/${addr}`, why: 'Open in browser — or set HIBP_API_KEY to query the official API from the CLI' });
+  for (const b of accounts?.breaches || []) {
+    if (b.domain) pivots.push({ label: `Inspect ${b.domain} for account ${local}`, cmd: `https://${b.domain}`, why: `Email exposed in the ${b.name} breach — review/close the account and change the password` });
+    if (pivots.length > 12) break;
+  }
   if (grav?.profile?.preferredUsername) pivots.push({ label: `Scan username "${grav.profile.preferredUsername}"`, cmd: `panoptes user ${grav.profile.preferredUsername}`, why: 'Gravatar preferred username' });
 
-  const summary = `${addr} · ${provider || domain}${disposable ? ' (disposable)' : ''} · MX ${mxHosts.length ? mxHosts.join(', ') : 'none'} · Gravatar ${grav?.exists ? 'yes' : 'no'} · DMARC ${sec.dmarc?.policy || 'none'}`;
+  const shownMx = mxHosts.slice(0, 2).join(', ') + (mxHosts.length > 2 ? ` (+${mxHosts.length - 2})` : '');
+  const firstMxIp = mxAddr.find((m) => m.a.length || m.aaaa.length);
+  const summary = `${addr} · ${provider || domain}${disposable ? ' (disposable)' : ''} · MX ${mxHosts.length ? shownMx : 'none'}${firstMxIp ? ` · mail IP ${(firstMxIp.a[0] || firstMxIp.aaaa[0])}` : ''} · ${accounts ? accountsBrief(accounts) || 'accounts n/a' : 'accounts skipped'} · Gravatar ${grav?.exists ? 'yes' : 'no'} · DMARC ${sec.dmarc?.policy || 'none'}`;
   return {
     module: 'email', selector: addr, queryType: 'email', title: `Email recon · ${addr}`, summary,
     nodes, links, evidence, findings, pivots,
-    data: { email: addr, local, domain, provider, disposable, dns, security: sec, gravatar: grav ? { exists: grav.exists, hash: grav.hash, avatarUrl: grav.avatarUrl, profile: grav.profile } : null },
+    data: {
+      email: addr, local, domain, provider, disposable, dns, security: sec,
+      mxHosts: mxAddr,
+      accounts: accounts ? { email: accounts.email, checkedAt: accounts.checkedAt, accounts: accounts.accounts, breaches: accounts.breaches, breachIndexes: accounts.breachIndexes, infostealer: accounts.infostealer, stats: accounts.stats, summary: accounts.summary } : null,
+      gravatar: grav ? { exists: grav.exists, hash: grav.hash, avatarUrl: grav.avatarUrl, profile: grav.profile } : null,
+    },
     ms: Date.now() - started,
   };
 }

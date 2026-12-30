@@ -52,6 +52,10 @@ await step('email recon — torvalds@linux-foundation.org', async () => {
   check('SPF present', !!r.data.security.spf.raw);
   check('gravatar check completed', r.data.gravatar && typeof r.data.gravatar.exists === 'boolean');
   check('email node + domain node + pivots', r.nodes.some((n) => n.type === 'email') && r.nodes.some((n) => n.type === 'domain' && n.value === 'linux-foundation.org') && r.pivots.some((p) => /user /.test(p.cmd)));
+  check('mail-server IPs come from MX hosts, not the apex web A record', Array.isArray(r.data.mxHosts) && r.data.mxHosts.length >= 1 && r.data.mxHosts.some((m) => m.a.length > 0) && r.nodes.some((n) => n.type === 'ip' && n.props.role === 'mx' && n.props.mxHost) && !r.nodes.some((n) => n.type === 'ip' && n.props.resolvedFrom === 'linux-foundation.org'), JSON.stringify(r.data.mxHosts || []).slice(0, 200));
+  check('account checks ran (Spotify + GitHub commit authorship + Gravatar)', r.data.accounts && r.data.accounts.accounts.find((a) => a.key === 'spotify')?.status === 'registered' && r.data.accounts.accounts.find((a) => a.key === 'github')?.status === 'registered' && r.data.accounts.accounts.find((a) => a.key === 'gravatar')?.status === 'registered', JSON.stringify((r.data.accounts?.accounts || []).map((a) => [a.key, a.status])));
+  check('breach exposure listed with nodes + findings', r.data.accounts.breaches.length > 0 && r.nodes.some((n) => n.type === 'breach') && r.nodes.some((n) => n.type === 'account' && n.props.from === 'email-enumeration') && r.findings.some((f) => /breach source/i.test(f.title)), `${r.data.accounts.breaches.length} breach sources`);
+  check('infostealer index checked (Hudson Rock)', typeof r.data.accounts.infostealer?.ok === 'boolean' && typeof r.data.accounts.infostealer.records === 'number' && r.findings.some((f) => /infostealer/i.test(f.title)), JSON.stringify({ ok: r.data.accounts.infostealer?.ok, records: r.data.accounts.infostealer?.records }));
 });
 
 await step('email recon — disposable / NXDOMAIN handling', async () => {

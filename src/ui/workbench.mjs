@@ -70,7 +70,7 @@ main { position: relative; min-width: 0; }
       <select id="module">
         <option value="auto">Auto-detect</option>
         <option value="user">Username scan (26 platforms + GitHub API)</option>
-        <option value="email">Email recon (MX, SPF/DMARC, Gravatar)</option>
+        <option value="email">Email recon (MX IPs, SPF/DMARC, accounts, breaches)</option>
         <option value="domain">Domain recon (DNS, RDAP, CT, headers, vulns)</option>
         <option value="ip">IP intelligence (RDAP, ASN, geo, ports)</option>
         <option value="asn">ASN intelligence</option>

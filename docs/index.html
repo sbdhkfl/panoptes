@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PANOPTES — OSINT Entity-Graph Workbench</title>
+<meta name="description" content="PANOPTES: a zero-dependency OSINT toolkit that turns domains, IPs, emails, usernames, geolocation and file metadata into an evidence-hashed entity graph with passive vulnerability assessment and interactive dossiers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a12'/%3E%3Cpath d='M6 32c8-13 17-19 26-19s18 6 26 19c-8 13-17 19-26 19S14 45 6 32z' fill='none' stroke='%233ee8ff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%233ee8ff' fill-opacity='.3'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#060a12;--panel:#0b1422;--panel2:#0e1a2c;--line:#17324a;--line2:#23486a;--text:#dceaf6;--dim:#7e99b3;--faint:#4d6a85;--cyan:#3ee8ff;--green:#57f2a4;--amber:#ffb547;--red:#ff5d6c;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,rgba(62,232,255,.12),transparent 60%),radial-gradient(900px 600px at -10% 30%,rgba(185,139,255,.08),transparent 55%),var(--bg);color:var(--text);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+code,pre{font-family:var(--mono)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(6,10,18,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.08em}
+.brand svg{width:30px;height:30px}
+.brand small{display:block;font-weight:500;letter-spacing:.14em;color:var(--dim);font-size:10px}
+nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+nav a{color:var(--text);opacity:.82}nav a:hover{color:var(--cyan);opacity:1;text-decoration:none}
+.hero{padding:62px 0 30px;text-align:center}
+.hero h1{font-size:clamp(34px,6vw,62px);margin:0 0 10px;letter-spacing:.02em}
+.hero h1 span{color:var(--cyan);text-shadow:0 0 34px rgba(62,232,255,.45)}
+.hero p.tag{font-size:19px;color:var(--text);margin:0 0 8px}
+.hero p.sub{color:var(--dim);max-width:760px;margin:0 auto 22px}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.badge{font:600 12px var(--mono);border:1px solid var(--line2);border-radius:999px;padding:4px 12px;color:var(--dim)}
+.badge b{color:var(--cyan)}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:11px 18px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font:600 14px var(--sans);transition:.15s}
+.btn:hover{border-color:var(--cyan);text-decoration:none;box-shadow:0 0 0 3px rgba(62,232,255,.12)}
+.btn.primary{background:linear-gradient(135deg,#19b8d8,#2b7cff);border-color:transparent;color:#031018}
+.btn.primary:hover{filter:brightness(1.08);box-shadow:0 8px 30px rgba(43,124,255,.35)}
+.shot{margin:26px auto 0;max-width:1020px;border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.shot img{display:block;width:100%;height:auto}
+section{padding:40px 0;border-top:1px solid rgba(23,50,74,.55)}
+h2{font-size:26px;margin:0 0 6px}
+p.lead{color:var(--dim);max-width:820px;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:linear-gradient(180deg,rgba(14,26,44,.9),rgba(11,20,34,.92));border:1px solid var(--line);border-radius:14px;padding:16px}
+.card b{display:block;margin-bottom:5px;font-size:15px}
+.card span{color:var(--dim);font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:linear-gradient(180deg,rgba(14,26,44,.9),rgba(11,20,34,.92));border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(23,50,74,.6);vertical-align:top}
+th{color:var(--cyan);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase}
+td:first-child{white-space:nowrap;font-weight:600}
+td{color:var(--dim)}td b{color:var(--text);font-weight:600}
+pre{margin:0 0 12px;padding:13px 15px;background:#050a12;border:1px solid var(--line);border-radius:10px;font-size:13px;overflow:auto;color:#b8d4e8}
+.new{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.new .card{border-left:3px solid var(--cyan)}
+.new .card.hot{border-left-color:var(--red)}
+.new .card.g{border-left-color:var(--green)}
+footer{border-top:1px solid var(--line);padding:26px 0 42px;color:var(--dim);font-size:13px;text-align:center}
+.small{font-size:12.5px;color:var(--faint)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#3ee8ff" stroke-width="3"><path d="M4 32c8-13 18-20 28-20s20 7 28 20c-8 13-18 20-28 20S12 45 4 32z"/><circle cx="32" cy="32" r="9" fill="#3ee8ff" fill-opacity=".25"/><circle cx="32" cy="32" r="4" fill="#fff" stroke="none"/></svg>
+      <div>PANOPTES<small>OSINT ENTITY-GRAPH WORKBENCH</small></div>
+    </div>
+    <nav>
+      <a href="demo.html">Live demo</a>
+      <a href="#features">Features</a>
+      <a href="#modules">Modules</a>
+      <a href="#start">Quick start</a>
+      <a href="https://github.com/sbdhkfl/panoptes" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <h1><span>PANOPTES</span></h1>
+  <p class="tag">See everything. Prove everything. Connect everything.</p>
+  <p class="sub">A zero-dependency OSINT toolkit that turns scattered lookups into one <b>evidence-hashed entity graph</b> — with passive vulnerability assessment, an interactive dossier you can open offline, a local web workbench and a live browser demo.</p>
+  <div class="badges">
+    <span class="badge"><b>Node</b> ≥ 18.17</span>
+    <span class="badge"><b>0</b> dependencies</span>
+    <span class="badge"><b>228</b> hermetic + <b>46</b> live tests</span>
+    <span class="badge"><b>8</b> modules · 1 graph</span>
+    <span class="badge"><b>STIX</b> 2.1 export</span>
+  </div>
+  <div class="cta">
+    <a class="btn primary" href="demo.html">▶ Launch the live browser demo</a>
+    <a class="btn" href="https://github.com/sbdhkfl/panoptes" target="_blank" rel="noopener">★ Clone on GitHub</a>
+    <a class="btn" href="https://github.com/sbdhkfl/panoptes/blob/main/README.md" target="_blank" rel="noopener">Read the docs</a>
+  </div>
+  <div class="shot"><img src="screenshots/dossier.png" alt="PANOPTES interactive case dossier" loading="lazy"></div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Why PANOPTES is different</h2>
+    <p class="lead">Most OSINT tools are single-purpose scripts that print a wall of text and forget it. PANOPTES is an investigation engine.</p>
+    <div class="grid">
+      <div class="card"><b>🕸 Entity graph, not output dumps</b><span>Typed nodes and links — the same email or domain found by two modules is one merged node with multiple sources and confidence.</span></div>
+      <div class="card"><b>🔗 Automatic pivot chaining</b><span>Every run suggests the next move; add <code>--keep --case &lt;id&gt;</code> and the next module fuses into the same case.</span></div>
+      <div class="card"><b>🧾 Chain-of-custody by default</b><span>Every HTTP response and local file is SHA-256 hashed at collection time and stored in an evidence ledger.</span></div>
+      <div class="card"><b>🗂 Self-contained interactive dossier</b><span>One offline HTML file per case: canvas force-directed graph, filter/search, inspector, findings, evidence, pivots, timeline.</span></div>
+      <div class="card"><b>🖥 Local workbench UI</b><span><code>panoptes ui</code> starts a localhost app with a run form, live case list and embedded dossier viewer.</span></div>
+      <div class="card"><b>📤 Standards-ready exports</b><span>Markdown, CSV, raw JSON and a STIX 2.1 bundle (report, SCOs, relationships, notes, artifact hashes).</span></div>
+      <div class="card"><b>📦 Zero dependencies</b><span>Pure Node.js ESM. No <code>npm install</code>, no build step, no native modules.</span></div>
+      <div class="card"><b>🧪 Tested for real</b><span>228 hermetic tests (mock servers + generated fixtures) and 46 live end-to-end checks against real public sources.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="new">
+  <div class="wrap">
+    <h2>Latest additions</h2>
+    <p class="lead">Everything in the browser demo works against real public APIs today; the new modules ship in both the CLI and the demo where CORS allows.</p>
+    <div class="new">
+      <div class="card hot"><b>⚠ Passive vulnerability assessment</b><span>Security headers graded A–F, missing CSP/HSTS/COOP/cookies flags, mixed content, SRI, forms, inline handlers, source maps, comment leaks, outdated JS components mapped to <b>CVE · CWE · OWASP</b> with impact, remediation and verification steps — plus TLS expiry and SPF/DMARC/DKIM/DNSSEC checks. Nothing is attacked or exploited. New <code>panoptes vulns &lt;url&gt;</code> alias and a dedicated dossier tab.</span></div>
+      <div class="card g"><b>✉ Email → registered accounts + breach exposure</b><span>Resolves the real <b>MX server IPs</b> (no more showing the domain's website IP), checks account existence on Spotify, Mozilla Firefox Accounts, GitHub (commit authorship) and Gravatar, lists breach sources from XposedOrNot, LeakCheck and Have I Been Pwned (with your own <code>HIBP_API_KEY</code>), and checks <b>Hudson Rock infostealer logs</b> for sites this email logged into on infected machines. New graph node types <code>breach</code> and account links.</span></div>
+      <div class="card"><b>🌐 Live browser demo</b><span><a href="demo.html">This site's demo page</a> runs the core engine client-side — website teardown, domain, IP, username, email, geolocation, photo EXIF — and ships ten pre-rendered real dossiers from the CLI.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="modules">
+  <div class="wrap">
+    <h2>Modules</h2>
+    <p class="lead">Each module returns typed nodes, links, findings and hashed evidence; <code>panoptes auto &lt;selector&gt;</code> picks the right one.</p>
+    <div style="overflow:auto">
+    <table>
+      <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>user &lt;handle&gt;</td><td>Username scan across <b>27 platforms</b> plus GitHub API profile, orgs, repos, socials and SSDEEP-style hints.</td></tr>
+        <tr><td>email &lt;addr&gt;</td><td>MX host <b>IPs</b>, SPF/DMARC/DKIM/DNSSEC, Gravatar profile &amp; linked accounts, <b>account-existence checks</b> and <b>breach exposure</b>.</td></tr>
+        <tr><td>domain &lt;domain&gt;</td><td>DNS, RDAP registration, certificate-transparency subdomains, website headers/tech/TLS, favicon hash and <b>vulnerabilities</b>.</td></tr>
+        <tr><td>ip &lt;ip&gt;</td><td>RDAP network/ASN, reverse DNS, city geolocation, optional explicit TCP connect scan and port vulnerability checks.</td></tr>
+        <tr><td>web &lt;url&gt; / vulns &lt;url&gt;</td><td>Full page teardown: tech, header grade, TLS, robots/sitemap, entities and <b>passive vulnerabilities</b> with remediation.</td></tr>
+        <tr><td>geo &lt;lat,lon&gt;</td><td>Reverse geocode, nearby OSM POIs, UTM/DMS, sun position and shadow estimate (or take coordinates from an EXIF photo).</td></tr>
+        <tr><td>meta &lt;files…&gt;</td><td>JPEG EXIF/GPS, PNG chunks, PDF, DOCX/XLSX/PPTX, ODF, HTML metadata — privacy score and SHA-256 evidence.</td></tr>
+        <tr><td>asn &lt;ASN&gt;</td><td>RDAP autnum registration, RIPEstat announced prefixes and associated domains.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="shot" style="margin-top:22px"><img src="screenshots/workbench-case.png" alt="PANOPTES local workbench with a case open" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <h2>Quick start</h2>
+    <p class="lead">No install needed — Node 18.17+ only.</p>
+<pre>git clone https://github.com/sbdhkfl/panoptes.git
+cd panoptes
+node bin/panoptes.mjs help
+
+# local workbench → http://127.0.0.1:7777
+node bin/panoptes.mjs ui --open
+
+# CLI
+node bin/panoptes.mjs email you@example.com
+node bin/panoptes.mjs web https://example.com
+node bin/panoptes.mjs vulns https://example.com
+node bin/panoptes.mjs domain github.com
+node bin/panoptes.mjs user torvalds
+node bin/panoptes.mjs ip 8.8.8.8 --ports 80,443
+node bin/panoptes.mjs geo 48.8584,2.2945
+node bin/panoptes.mjs auto github.com</pre>
+    <p class="small">⚖ Use only on assets you own or are explicitly authorised to assess. Vulnerability checks are passive; port scanning only runs when you list ports explicitly; account checks test public registration endpoints without attempting logins.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    PANOPTES · zero-dependency OSINT workbench · <a href="https://github.com/sbdhkfl/panoptes" target="_blank" rel="noopener">github.com/sbdhkfl/panoptes</a><br>
+    <span class="small">Live demo: <a href="demo.html">demo.html</a> · Provided as-is for lawful research.</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -34,7 +34,7 @@ ${C.bold('USAGE')}
 
 ${C.bold('MODULES')}
   ${C.cyan('user')} <handle>     username scan across ${loadSites().length} platforms + GitHub API (profile, orgs, repos, socials)
-  ${C.cyan('email')} <addr>      syntax, MX, SPF/DMARC/DKIM/DNSSEC, Gravatar profile & linked accounts
+  ${C.cyan('email')} <addr>      MX server IPs, SPF/DMARC/DKIM/DNSSEC, Gravatar, registered accounts, breach exposure
   ${C.cyan('domain')} <domain>   DNS, RDAP registration, certificate transparency, website headers/tech/TLS, vulnerabilities
   ${C.cyan('ip')} <ip>           RDAP network/ASN, reverse DNS, city geolocation, optional TCP connect scan, vulnerabilities
   ${C.cyan('web')} <url>         full page teardown: tech, security grade, favicon hash, robots/sitemap, entities, vulnerabilities
@@ -49,6 +49,7 @@ ${C.bold('OPTIONS')}
   --timeout <ms>     per-request timeout (default 15000)      --offline        no network (meta works offline)
   --sites a,b        user: restrict to these site names       --limit <n>      user: first N sites / geo: POI limit
   --no-github        user: skip GitHub API enrichment         --no-gravatar    email: skip Gravatar
+  --no-accounts      email: skip account-existence & breach checks (HIBP_API_KEY env enables HIBP)
   --no-ct            domain: skip crt.sh                      --no-pois        geo: skip Overpass POIs
   --near <m>         geo: POI radius (default 150)            --time <iso>     geo: UTC timestamp for solar analysis
   --height <m>       geo: object height for shadow (1.75)     --ports 22,80,443  ip: explicit TCP connect scan
@@ -69,7 +70,7 @@ function optsFor(module, flags, positional) {
   if (flags.concurrency) opts.concurrency = Number(flags.concurrency);
   if (flags.timeout) opts.timeout = Number(flags.timeout);
   if (module === 'user') opts.github = !flags['no-github'];
-  if (module === 'email') opts.gravatar = !flags['no-gravatar'];
+  if (module === 'email') { opts.gravatar = !flags['no-gravatar']; if (flags['no-accounts']) opts.accounts = false; }
   if (module === 'domain') opts.ct = !flags['no-ct'];
   if (module === 'ip' && flags.ports) opts.ports = String(flags.ports).split(',').map((x) => Number(x.trim())).filter((n) => Number.isInteger(n) && n > 0 && n < 65536);
   if (module === 'geo') {
@@ -152,7 +153,31 @@ function printHuman(out) {
       ['Gravatar', d.gravatar?.exists ? 'found' : 'not found'],
       ['Gravatar name', d.gravatar?.profile?.displayName || '—'], ['Gravatar accounts', (d.gravatar?.profile?.accounts || []).map((a) => a.shortname || a.domain).join(', ') || '—'],
     ];
+    rows.push(['Mail server IPs', (d.mxHosts || []).map((m) => `${m.host} → ${[...(m.a || []), ...(m.aaaa || [])].join(', ') || 'no A/AAAA'}`).join(' · ') || 'none']);
     console.log(table(rows.map(([k, v]) => [C.bold(k), v])));
+    if (d.accounts) {
+      const arows = d.accounts.accounts.map((a) => {
+        const st = a.status === 'registered' ? C.green('✓ REGISTERED') : a.status === 'not-registered' ? C.dim('- not found') : a.status === 'skipped' ? C.dim('skipped') : C.yellow('? ' + a.status);
+        return [a.service, st, truncate(a.detail || '', 90)];
+      });
+      console.log(`\n  ${C.bold('ACCOUNTS')} ${C.dim('(existence checks - no login attempted)')}`);
+      console.log(table(arows, [C.bold('Service'), C.bold('Status'), C.bold('Detail')]));
+    }
+    if (d.accounts && d.accounts.breaches.length) {
+      console.log(`\n  ${C.bold('BREACH EXPOSURE')} ${C.dim('(sites where this email appeared in a data leak)')}`);
+      console.log(table(d.accounts.breaches.map((b) => [b.name, b.domain || '—', b.date || '—', (b.from || []).join(', '), String(b.records || '—')]), [C.bold('Breach'), C.bold('Domain'), C.bold('Date'), C.bold('Index'), C.bold('Records')]));
+      console.log(`  ${C.dim('→ change reused passwords and enable 2FA on these sites')}`);
+    } else if (d.accounts) {
+      console.log(`\n  ${C.dim('No breach exposure found in the public indexes checked.')}`);
+    }
+    if (d.accounts && d.accounts.infostealer && d.accounts.infostealer.records) {
+      const hr = d.accounts.infostealer;
+      console.log(`\n  ${C.bold('INFOSTEALER EXPOSURE')} ${C.dim('(credentials saved on infected computers — Hudson Rock)')}`);
+      console.log(table([[C.redBold(String(hr.records) + ' record(s)'), hr.totalUserServices + ' user services', hr.totalCorporateServices + ' corporate services', (hr.latest[0] && hr.latest[0].date) || '—']], [C.bold('Records'), C.bold('User services'), C.bold('Corporate services'), C.bold('Latest')]));
+      console.log(`  ${C.dim('→ sites this email logged into on those machines are at risk: change saved passwords and enable 2FA')}`);
+    } else if (d.accounts && d.accounts.infostealer && d.accounts.infostealer.ok) {
+      console.log(`\n  ${C.dim('Hudson Rock infostealer logs: not found.')}`);
+    }
   }
   if (out.module === 'ip') {
     const p = c.nodes.get(`ip:${result.selector}`)?.props || {};

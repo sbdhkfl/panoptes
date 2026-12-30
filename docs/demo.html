@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PANOPTES — Live OSINT demo (runs in your browser)</title>
+<meta name="description" content="Live browser demo of PANOPTES: domain, website, IP, username, email, geolocation and EXIF OSINT with passive vulnerability checks. Zero install; the full Node CLI adds TLS, headers, ports, 27-platform scans and interactive dossiers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a12'/%3E%3Cpath d='M6 32c8-13 17-19 26-19s18 6 26 19c-8 13-17 19-26 19S14 45 6 32z' fill='none' stroke='%233ee8ff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%233ee8ff' fill-opacity='.3'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#060a12; --bg2:#080f1a; --panel:#0b1422; --panel2:#0e1a2c; --line:#17324a; --line2:#23486a;
+  --text:#dceaf6; --dim:#7e99b3; --faint:#4d6a85; --cyan:#3ee8ff; --cyan2:#19b8d8; --green:#57f2a4; --amber:#ffb547; --red:#ff5d6c; --purple:#b98bff; --orange:#ff8a5c;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,rgba(62,232,255,.12),transparent 60%),radial-gradient(900px 600px at -10% 30%,rgba(185,139,255,.08),transparent 55%),var(--bg);color:var(--text);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+code,pre{font-family:var(--mono)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:40;background:rgba(6,10,18,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.08em}
+.brand svg{width:30px;height:30px}
+.brand small{display:block;font-weight:500;letter-spacing:.14em;color:var(--dim);font-size:10px}
+nav.links{margin-left:auto;display:flex;gap:18px;font-size:14px;flex-wrap:wrap}
+nav.links a{color:var(--text);opacity:.82}
+nav.links a:hover{color:var(--cyan);opacity:1;text-decoration:none}
+.hero{padding:56px 0 26px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:0 0 14px;letter-spacing:-.01em}
+.hero h1 span{color:var(--cyan);text-shadow:0 0 30px rgba(62,232,255,.45)}
+.hero p.lead{font-size:17px;color:var(--dim);max-width:820px;margin:0 0 20px}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.pill{border:1px solid var(--line2);border-radius:999px;padding:5px 13px;font-size:12.5px;color:var(--text);background:rgba(14,26,44,.7)}
+.pill b{color:var(--cyan);font-weight:600}
+.pill.g b{color:var(--green)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:10px 16px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font:600 14px var(--sans);cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--cyan);color:#fff;text-decoration:none;box-shadow:0 0 0 3px rgba(62,232,255,.12)}
+.btn.primary{background:linear-gradient(135deg,#19b8d8,#2b7cff);border-color:transparent;color:#031018}
+.btn.primary:hover{filter:brightness(1.08);box-shadow:0 6px 26px rgba(43,124,255,.35)}
+.btn[disabled]{opacity:.55;cursor:progress}
+section{padding:34px 0}
+h2.sec{font-size:24px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+h2.sec .n{font:600 12px var(--mono);color:var(--cyan);border:1px solid var(--line2);border-radius:6px;padding:2px 7px}
+p.sub{color:var(--dim);margin:0 0 18px;max-width:860px}
+.panel{background:linear-gradient(180deg,rgba(14,26,44,.9),rgba(11,20,34,.92));border:1px solid var(--line);border-radius:16px}
+.console{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.console{grid-template-columns:1fr}}
+.console .form{padding:16px}
+.mods{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.mods button{border:1px solid var(--line);background:rgba(6,10,18,.5);color:var(--dim);border-radius:9px;padding:8px 4px;font:600 12px var(--sans);cursor:pointer;transition:.15s}
+.mods button:hover{color:var(--text);border-color:var(--line2)}
+.mods button.on{background:rgba(62,232,255,.12);border-color:var(--cyan);color:var(--cyan)}
+label.lbl{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:12px 0 5px}
+input[type=text],input[type=time],input[type=file]{width:100%;background:#050a12;border:1px solid var(--line2);border-radius:10px;color:var(--text);padding:10px 12px;font:14px var(--mono);outline:none}
+input[type=text]:focus,input[type=time]:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(62,232,255,.15)}
+input[type=file]{font-family:var(--sans);padding:8px}
+.hint{font-size:12.5px;color:var(--faint);margin-top:6px}
+.examples{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.examples button{border:1px solid var(--line);background:rgba(6,10,18,.45);color:var(--dim);border-radius:999px;padding:4px 10px;font:12px var(--mono);cursor:pointer}
+.examples button:hover{color:var(--cyan);border-color:var(--cyan2)}
+.form .run-row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+#status{margin-top:12px;font:12.5px var(--mono);color:var(--dim);white-space:pre-wrap;word-break:break-word;min-height:18px}
+#status.ok{color:var(--green)} #status.warn{color:var(--amber)} #status.err{color:var(--red)}
+.result{padding:0;overflow:hidden;min-height:300px}
+.result .empty{padding:34px 22px;color:var(--dim);font-size:14px}
+.result .head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.result .head h3{margin:0;font-size:18px}
+.result .head .sum{color:var(--dim);font-size:13px;margin-top:4px;word-break:break-word;width:100%}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.badge{font:600 11.5px var(--mono);border-radius:999px;padding:3px 10px;border:1px solid var(--line2);color:var(--text);background:rgba(6,10,18,.5)}
+.badge.ok{color:var(--green);border-color:rgba(87,242,164,.45);background:rgba(87,242,164,.08)}
+.badge.warn{color:var(--amber);border-color:rgba(255,181,71,.45);background:rgba(255,181,71,.08)}
+.rbody{padding:4px 18px 18px}
+.tbl{margin-top:14px}
+.tbl h4{margin:0 0 6px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--cyan)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:6px 8px;border-bottom:1px solid rgba(23,50,74,.65);vertical-align:top;text-align:left;word-break:break-word}
+th{color:var(--dim);font-weight:600;font-size:12px}
+td:first-child{color:var(--dim);width:26%;white-space:normal}
+table.kv td:first-child{width:170px}
+.findings{margin-top:16px}
+.findings h4{margin:0 0 8px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--cyan)}
+.find{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid rgba(23,50,74,.55)}
+.find .lv{flex:0 0 auto;font:700 10.5px var(--mono);border-radius:5px;padding:2px 6px;height:fit-content;margin-top:1px;text-transform:uppercase}
+.lv.high,.lv.critical{background:rgba(255,93,108,.16);color:var(--red)}
+.lv.medium{background:rgba(255,181,71,.15);color:var(--amber)}
+.lv.low{background:rgba(62,232,255,.12);color:var(--cyan)}
+.lv.info{background:rgba(126,153,179,.14);color:var(--dim)}
+.find b{display:block;font-size:13.5px}
+.find span{display:block;color:var(--dim);font-size:12.5px;word-break:break-word}
+.vulns{margin-top:16px;display:grid;gap:8px}
+.vuln{border:1px solid var(--line);border-left:3px solid var(--line2);border-radius:10px;padding:10px 12px;background:rgba(6,10,18,.45)}
+.vuln.critical,.vuln.high{border-left-color:var(--red)} .vuln.medium{border-left-color:var(--amber)} .vuln.low{border-left-color:var(--cyan)} .vuln.info{border-left-color:var(--faint)}
+.vuln .vt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.vuln .vt b{font-size:13.5px}
+.vuln .meta{font:11.5px var(--mono);color:var(--dim)}
+.vuln p{margin:5px 0 0;color:var(--dim);font-size:12.5px;word-break:break-word}
+.vuln p b{color:var(--text);font-weight:600}
+.ents{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.ent{font:11.5px var(--mono);border:1px solid var(--line);border-radius:8px;padding:3px 8px;background:rgba(6,10,18,.5);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ent b{color:var(--cyan);font-weight:600;margin-right:5px}
+.ent i{color:var(--faint);font-style:normal;margin-left:5px}
+.notebox{margin-top:14px;border:1px dashed var(--line2);border-radius:10px;padding:9px 12px;color:var(--dim);font-size:12.5px}
+.notebox b{color:var(--amber)}
+.raw{margin-top:14px}
+.raw summary{cursor:pointer;color:var(--dim);font-size:12.5px}
+.raw pre{margin:8px 0 0;padding:12px;background:#050a12;border:1px solid var(--line);border-radius:10px;font-size:11.5px;overflow:auto;max-height:340px;color:#a9c4da}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{padding:16px;display:flex;flex-direction:column;gap:8px}
+.card .top{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.tag{font:700 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);border:1px solid var(--line2);border-radius:6px;padding:2px 7px}
+.card h3{margin:0;font-size:15.5px}
+.card .blurb{color:var(--dim);font-size:13px;margin:0}
+.card .sumbox{background:rgba(6,10,18,.55);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:12px var(--mono);color:#a9c4da;word-break:break-word;max-height:84px;overflow:auto}
+.card .stats{display:flex;gap:10px;flex-wrap:wrap;font:11.5px var(--mono);color:var(--dim)}
+.card .stats b{color:var(--text)}
+.card .acts{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.card .acts .btn{padding:7px 12px;font-size:13px}
+.sevcounts{display:flex;gap:5px;flex-wrap:wrap}
+.sevc{font:700 10.5px var(--mono);border-radius:5px;padding:1px 6px}
+.sevc.critical,.sevc.high{background:rgba(255,93,108,.16);color:var(--red)}
+.sevc.medium{background:rgba(255,181,71,.15);color:var(--amber)}
+.sevc.low{background:rgba(62,232,255,.12);color:var(--cyan)}
+.sevc.info{background:rgba(126,153,179,.14);color:var(--dim)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.feat{padding:14px 16px}
+.feat b{display:block;margin-bottom:4px}
+.feat span{color:var(--dim);font-size:13px}
+pre.cmd{margin:0;padding:12px 14px;background:#050a12;border:1px solid var(--line);border-radius:10px;font-size:12.5px;overflow:auto;color:#b8d4e8;position:relative}
+.cmdw{position:relative;margin-bottom:10px}
+.copy{position:absolute;top:7px;right:7px;border:1px solid var(--line2);background:var(--panel2);color:var(--dim);border-radius:6px;font:11px var(--mono);padding:2px 8px;cursor:pointer}
+.copy:hover{color:var(--cyan);border-color:var(--cyan2)}
+.cap{width:100%;border-collapse:collapse;font-size:13px}
+.cap th,.cap td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cap th{color:var(--cyan);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.cap td:first-child{font-weight:600;color:var(--text)}
+.cap td{color:var(--dim)}
+.cap td b{color:var(--text);font-weight:600}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(2,5,10,.78);display:none;padding:20px}
+.modal.on{display:flex}
+.modal .box{flex:1;max-width:1400px;margin:0 auto;background:var(--panel);border:1px solid var(--line2);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.modal .mh{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.modal .mh b{font-size:14px}
+.modal .mh .sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.modal iframe{flex:1;width:100%;border:0;background:#060a12;min-height:0}
+.modal .mh .btn{padding:6px 12px;font-size:12.5px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0 40px;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
+.legal{max-width:760px}
+.small{font-size:12.5px;color:var(--faint)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#3ee8ff" stroke-width="3"><path d="M4 32c8-13 18-20 28-20s20 7 28 20c-8 13-18 20-28 20S12 45 4 32z"/><circle cx="32" cy="32" r="9" fill="#3ee8ff" fill-opacity=".25"/><circle cx="32" cy="32" r="4" fill="#fff" stroke="none"/></svg>
+      <div>PANOPTES<small>OSINT WORKBENCH · LIVE DEMO</small></div>
+    </div>
+    <nav class="links">
+      <a href="#console">Live console</a>
+      <a href="#gallery">Curated dossiers</a>
+      <a href="#local">Run locally</a>
+      <a href="#caps">Browser vs CLI</a>
+      <a href="https://github.com/sbdhkfl/panoptes" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero">
+  <h1>Recon that runs <span>in your browser</span>.<br>No install. No API keys.</h1>
+  <p class="lead">This is a live, working slice of <b>PANOPTES</b> — the zero-dependency OSINT workbench. Run real lookups against real public data sources right now: DNS-over-HTTPS, RDAP, ipwho.is, GitHub, npm, Hacker News, Gravatar, Spotify registration checks, breach indexes, Photon, BigDataCloud and passive vulnerability analysis. Everything happens client-side on this page.</p>
+  <div class="pills">
+    <span class="pill g"><b>✓</b> Website teardown + passive vulns</span>
+    <span class="pill g"><b>✓</b> Domain · DNS · RDAP · MX server IPs</span>
+    <span class="pill g"><b>✓</b> Email → accounts · breaches · stealer logs</span>
+    <span class="pill"><b>＋</b> IP · Username · Geo · EXIF</span>
+    <span class="pill"><b>⚙</b> Full CLI adds TLS, headers, ports, 27-platform scan &amp; dossiers</span>
+  </div>
+  <div class="cta">
+    <a class="btn primary" href="#console">▶ Try the live console</a>
+    <a class="btn" href="#gallery">Browse pre-rendered dossiers</a>
+    <a class="btn" href="https://github.com/sbdhkfl/panoptes" target="_blank" rel="noopener">★ Source on GitHub</a>
+  </div>
+</div>
+
+<section id="console">
+  <div class="wrap">
+    <h2 class="sec"><span class="n">01</span> Live console</h2>
+    <p class="sub">Pick a module, type a selector, press Run. Requests go straight from your browser to the public APIs listed below — nothing passes through a PANOPTES server (there isn't one). Website and email checks that need non-CORS APIs or page HTML go through the CORS-enabled <code>r.jina.ai</code> reader (with AllOrigins as fallback), which allows ~20 requests/min per IP — if it fails or rate-limits, retry shortly or use the CLI, which calls every API directly.</p>
+    <div class="console">
+      <div class="panel form">
+        <div class="mods" id="mods">
+          <button data-mod="website" class="on">Website</button>
+          <button data-mod="domain">Domain</button>
+          <button data-mod="ip">IP</button>
+          <button data-mod="username">Username</button>
+          <button data-mod="email">Email</button>
+          <button data-mod="geo">Geo</button>
+          <button data-mod="photo">Photo</button>
+          <button data-mod="website" data-href="#caps" title="ASN lookups run in the local CLI">ASN ↗</button>
+        </div>
+        <label class="lbl" for="selector" id="selLabel">URL or domain</label>
+        <input type="text" id="selector" placeholder="https://example.com" autocomplete="off" spellcheck="false">
+        <div id="geoRow" style="display:none">
+          <label class="lbl" for="geoTime">UTC time (optional, for sun/shadow)</label>
+          <input type="text" id="geoTime" placeholder="2025-06-21T14:00:00Z" autocomplete="off" spellcheck="false">
+        </div>
+        <div id="photoRow" style="display:none">
+          <label class="lbl" for="photoFile">JPEG photo (parsed locally — never uploaded)</label>
+          <input type="file" id="photoFile" accept="image/jpeg,.jpg,.jpeg">
+          <div class="examples"><button type="button" id="samplePhoto">Use sample photo (Eiffel Tower GPS)</button></div>
+        </div>
+        <div class="examples" id="examples"></div>
+        <div class="run-row">
+          <button class="btn primary" id="runBtn" type="button">▶ Run lookup</button>
+          <button class="btn" id="clearBtn" type="button" title="Clear result">Clear</button>
+        </div>
+        <div id="status" role="status" aria-live="polite">Ready. Passive lookups only — nothing is attacked or brute-forced.</div>
+        <div class="hint" id="hint"></div>
+      </div>
+      <div class="panel result" id="result">
+        <div class="empty">
+          <b>Live results appear here.</b><br><br>
+          Try <code>https://lenteor.netlify.app</code> or <code>github.com</code> for a website/domain teardown with passive vulnerabilities, <code>torvalds@linux-foundation.org</code> for email accounts &amp; breach exposure, <code>torvalds</code> for a username scan, <code>8.8.8.8</code> for IP intel, <code>48.8584,2.2945</code> for geolocation &amp; sun/shadow, or upload a photo for EXIF/GPS forensics.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <h2 class="sec"><span class="n">02</span> Curated real dossiers</h2>
+    <p class="sub">These cases were collected with the full Node CLI (real public data, at collection time) and rendered by the real dossier generator — entity graph, evidence hashes, findings, vulnerabilities, pivots and all. Click a card to open the interactive dossier in a viewer, or download the raw case JSON.</p>
+    <div class="gallery" id="galleryGrid"></div>
+  </div>
+</section>
+
+<section id="local">
+  <div class="wrap">
+    <h2 class="sec"><span class="n">03</span> Run the full workbench locally</h2>
+    <p class="sub">Node ≥ 18.17, zero dependencies. The CLI adds TLS certificate inspection, security-header grading, robots/sitemap, favicon hashing, 27-platform username enumeration, crt.sh subdomains, explicit TCP connect scans, SHA-256 evidence, case graphs, STIX/CSV/Markdown export and the full interactive dossier UI.</p>
+    <div class="two">
+      <div>
+        <div class="cmdw"><button class="copy">copy</button><pre class="cmd">git clone https://github.com/sbdhkfl/panoptes.git
+cd panoptes
+npm test</pre></div>
+        <div class="cmdw"><button class="copy">copy</button><pre class="cmd"># local web workbench → http://127.0.0.1:7777
+node bin/panoptes.mjs ui --open</pre></div>
+        <div class="cmdw"><button class="copy">copy</button><pre class="cmd"># CLI examples
+node bin/panoptes.mjs web https://lenteor.netlify.app
+node bin/panoptes.mjs domain github.com
+node bin/panoptes.mjs email torvalds@linux-foundation.org
+node bin/panoptes.mjs user torvalds
+node bin/panoptes.mjs ip 8.8.8.8 --ports 80,443
+node bin/panoptes.mjs geo 48.8584,2.2945
+node bin/panoptes.mjs vulns https://example.com</pre></div>
+      </div>
+      <div class="cols">
+        <div class="panel feat"><b>🛰 Passive vulnerability engine</b><span>Security headers graded A–F, missing CSP/HSTS/COOP/Referrer-Policy, weak cookie flags, mixed content, SRI, forms, inline handlers, source maps, comment leaks, outdated components with CVE/CWE/OWASP mapping, TLS expiry, SPF/DMARC/DKIM/DNSSEC. Nothing is exploited or brute-forced.</span></div>
+        <div class="panel feat"><b>🕸 Entity graph + evidence</b><span>Every run fuses entities, links, findings and SHA-256-hashed evidence into a case you can reopen, merge, export (JSON, Markdown, CSV, STIX 2.1) or inspect in an interactive graph dossier.</span></div>
+        <div class="panel feat"><b>✉ Email → accounts + breaches</b><span>MX host IPs (not the website IP), SPF/DMARC/DKIM, Gravatar, Spotify/Firefox/GitHub registration checks, and breach exposure from XposedOrNot, LeakCheck and Have I Been Pwned (with your API key).</span></div>
+        <div class="panel feat"><b>🔒 Ethical by design</b><span>Only reads public data. Port scanning requires an explicit port list. No credential stuffing, no login attempts, no exploit payloads.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="caps">
+  <div class="wrap">
+    <h2 class="sec"><span class="n">04</span> What works in the browser vs the CLI</h2>
+    <p class="sub">The demo is honest about browser limits (CORS, no raw sockets, no response headers). Everything in the right column runs in the Node CLI / workbench.</p>
+    <div class="panel" style="padding:6px 16px 12px;overflow:auto">
+      <table class="cap">
+        <thead><tr><th>Module</th><th>Works right here in the browser</th><th>Added by the local CLI / workbench</th></tr></thead>
+        <tbody>
+          <tr><td>Website</td><td>HTML via CORS relay: title/meta, tech fingerprints, emails, socials, trackers, outbound domains, forms, images/alt, mixed content, SRI, comments, source maps, version CVEs, plus <b>passive vulnerability cards</b> and host mail posture.</td><td>Direct fetch, <b>TLS certificate</b>, response headers (CSP, HSTS, COOP, cookies…), header grade, robots.txt / sitemap, favicon hash, Wayback, SHA-256 evidence, dossier.</td></tr>
+          <tr><td>Domain</td><td>DoH records (A/AAAA/MX/NS/TXT/CAA/SOA), RDAP registration, SPF/DMARC/DKIM/DNSSEC, <b>MX host IPs</b>, mail + domain vulnerabilities, entities.</td><td>crt.sh certificate-transparency subdomains, full website probe + headers grade, combined case graph &amp; dossier.</td></tr>
+          <tr><td>IP</td><td>RDAP network owner, ASN/ISP, city geolocation (ipwho.is), reverse DNS, proxy/VPN/hosting flags.</td><td>Explicit TCP connect port scan (<code>--ports</code>), geo/ASN pivots, port vulnerability checks.</td></tr>
+          <tr><td>Username</td><td>GitHub API (profile, orgs, repos), npm maintainer packages, Hacker News, DEV Community.</td><td><b>27 platforms</b> with per-site rules, OSINT pivots, evidence manifest, dossier graph.</td></tr>
+          <tr><td>Email</td><td>MX host IPs, SPF/DMARC/DKIM/DNSSEC, Gravatar profile + linked accounts, <b>registration checks</b> (Spotify, GitHub commit authorship, Gravatar), <b>breach sites</b> (XposedOrNot + LeakCheck), <b>infostealer logs</b> (Hudson Rock — sites the email logged into on infected machines), mail vulns.</td><td>Firefox Accounts check, Have I Been Pwned (<code>HIBP_API_KEY</code>), direct API calls without a reader, hashed evidence, full dossier.</td></tr>
+          <tr><td>Geo</td><td>Coordinates or place name (Photon), reverse geocode (BigDataCloud), UTM, DMS, sun position, sunrise/sunset, shadow length &amp; compass at any UTC time.</td><td>OpenStreetMap POIs within a radius, EXIF-photo intake, geo pivots.</td></tr>
+          <tr><td>Metadata</td><td>JPEG EXIF (camera, lens, exposure, timestamps, artist, <b>GPS</b>) parsed locally in your browser, privacy risk score.</td><td>PNG, PDF, DOCX/XLSX/PPTX, ODT, HTML metadata; SHA-256 file evidence; batch mode.</td></tr>
+          <tr><td>ASN</td><td>— (not available client-side)</td><td>RDAP autnum + announced prefixes + associated domains (<code>panoptes asn AS15169</code>).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:12px">Public data sources used by this page: dns.google &amp; cloudflare-dns.com (DoH) · data.iana.org/rdap + registry RDAP (Verisign, ARIN, RIPE, PIR, …) · ipwho.is · photon.komoot.io · bigdatacloud.net · api.github.com · registry.npmjs.org · hn.algolia.com · dev.to · gravatar.com · spclient.wg.spotify.com, api.xposedornot.com, leakcheck.io &amp; cavalier.hudsonrock.com (through the r.jina.ai CORS reader / AllOrigins) · r.jina.ai (page HTML + JSON reader).</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="legal">
+      <b>PANOPTES</b> — zero-dependency OSINT workbench · <a href="https://github.com/sbdhkfl/panoptes" target="_blank" rel="noopener">github.com/sbdhkfl/panoptes</a> · MIT-style personal project, provided as-is.<br>
+      <span class="small">⚖ Use only for lawful research on yourself, your own assets, or data you are authorised to assess. Account checks test public registration endpoints only (no login attempted, no password reset triggered). Breach data comes from public indexes and may be incomplete or stale. The browser demo relies on third-party public APIs and CORS relays whose availability and rate limits are outside our control. Geolocation from IPs is approximate.</span>
+    </div>
+    <div class="small">Built with the PANOPTES browser engine · <a href="./index.html">project page</a></div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Dossier viewer">
+  <div class="box">
+    <div class="mh">
+      <b id="mTitle">Dossier</b>
+      <div class="sp">
+        <a class="btn" id="mOpen" target="_blank" rel="noopener">Open in new tab ↗</a>
+        <a class="btn" id="mJson" download>Download JSON</a>
+        <button class="btn" id="mClose" type="button">✕ Close</button>
+      </div>
+    </div>
+    <iframe id="mFrame" title="Case dossier"></iframe>
+  </div>
+</div>
+
+<script src="./assets/live-engine.js"></script>
+<script src="./demo/manifest.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+
+  var MODS = {
+    website: {
+      label: 'URL or domain', placeholder: 'https://example.com', hint: 'Fetches the page HTML through a public CORS relay, fingerprints tech/entities and runs passive vulnerability checks plus the host mail posture.',
+      examples: ['https://lenteor.netlify.app', 'https://example.com', 'https://github.com', 'https://info.cern.ch']
+    },
+    domain: {
+      label: 'Domain', placeholder: 'github.com', hint: 'DNS-over-HTTPS (A/AAAA/MX/NS/TXT/CAA), RDAP registration, SPF/DMARC/DKIM/DNSSEC, MX host IPs and mail/DNS vulnerabilities.',
+      examples: ['github.com', 'example.com', 'lenteor.netlify.app', 'linux-foundation.org']
+    },
+    ip: {
+      label: 'IPv4 or IPv6 address', placeholder: '8.8.8.8', hint: 'RDAP network owner, ASN/ISP, city geolocation, proxy/VPN flags and reverse DNS.',
+      examples: ['8.8.8.8', '1.1.1.1', '193.0.6.139', '2606:4700:4700::1111']
+    },
+    username: {
+      label: 'Username / handle', placeholder: 'torvalds', hint: 'GitHub API (profile, orgs, recent repos), npm maintainer packages, Hacker News activity and DEV Community.',
+      examples: ['torvalds', 'sbdhkfl', 'gaearon', 'sindresorhus']
+    },
+    email: {
+      label: 'Email address', placeholder: 'name@example.com', hint: 'MX host IPs, mail posture, Gravatar, Spotify/GitHub/Gravatar registration checks, breach exposure (XposedOrNot + LeakCheck) and infostealer logs (Hudson Rock). Existence checks only — no login attempted.',
+      examples: ['torvalds@linux-foundation.org', 'support@github.com', 'richard@stallman.org']
+    },
+    geo: {
+      label: 'Latitude, longitude — or a place name', placeholder: '48.8584,2.2945', hint: 'Reverse geocode, UTM/DMS and sun position / shadow estimate. Place names are forward-geocoded with Photon.',
+      examples: ['48.8584,2.2945', '40.6892,-74.0445', '27.9878,86.9250', 'Eiffel Tower, Paris']
+    },
+    photo: {
+      label: 'JPEG photo metadata', placeholder: '', hint: 'EXIF and GPS are parsed locally with JavaScript — the image never leaves your device.',
+      examples: []
+    }
+  };
+  var state = { mod: 'website', last: null, photoBuf: null, photoName: '' };
+
+  /* ---------- live console ---------- */
+  function setStatus(text, cls) { var s = $('#status'); s.textContent = text; s.className = cls || ''; }
+  function setMod(mod) {
+    if (!MODS[mod]) return;
+    state.mod = mod;
+    $$('#mods button').forEach(function (b) { b.classList.toggle('on', b.dataset.mod === mod && !b.dataset.href); });
+    var m = MODS[mod];
+    $('#selLabel').textContent = m.label;
+    var sel = $('#selector'); sel.placeholder = m.placeholder; sel.style.display = mod === 'photo' ? 'none' : '';
+    $('#geoRow').style.display = mod === 'geo' ? '' : 'none';
+    $('#photoRow').style.display = mod === 'photo' ? '' : 'none';
+    $('#hint').textContent = m.hint;
+    var ex = $('#examples'); ex.innerHTML = '';
+    m.examples.forEach(function (v) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = v;
+      b.addEventListener('click', function () { $('#selector').value = v; sel.focus(); });
+      ex.appendChild(b);
+    });
+    if (mod === 'photo') { ex.innerHTML = ''; }
+    if (mod !== 'photo') sel.focus();
+  }
+
+  function fieldRows(rows) {
+    if (!rows || !rows.length) return '<div class="hint">—</div>';
+    return rows.map(function (r) {
+      return '<tr>' + r.map(function (c, i) { return i === 0 ? '<td>' + esc(c) + '</td>' : '<td>' + esc(c) + '</td>'; }).join('') + '</tr>';
+    }).join('');
+  }
+  function renderResult(res) {
+    state.last = res;
+    var box = $('#result');
+    var h = '<div class="head"><h3>' + esc(res.title || res.module) + '</h3>';
+    h += '<div class="sum">' + esc(res.summary || '') + '</div>';
+    if (res.badges && res.badges.length) h += '<div class="badges">' + res.badges.map(function (b) { return '<span class="badge ' + esc(b.cls || '') + '">' + esc(b.label) + '</span>'; }).join('') + '</div>';
+    h += '</div><div class="rbody">';
+    (res.tables || []).forEach(function (t) {
+      if (!t.rows || !t.rows.length) return;
+      h += '<div class="tbl"><h4>' + esc(t.title) + '</h4><table class="kv"><tbody>' + fieldRows(t.rows) + '</tbody></table></div>';
+    });
+    if (res.vulns && res.vulns.length) {
+      h += '<div class="vulns"><h4 style="margin:2px 0 0;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--cyan)">Passive vulnerabilities (' + res.vulns.length + ')</h4>';
+      res.vulns.forEach(function (v) {
+        var tags = [v.cve, v.cwe, v.owasp].filter(Boolean).join(' · ');
+        h += '<div class="vuln ' + esc(v.severity) + '"><div class="vt"><span class="lv ' + esc(v.severity) + '">' + esc(v.severity) + '</span><b>' + esc(v.title) + '</b>' + (tags ? '<span class="meta">' + esc(tags) + '</span>' : '') + (v.score ? '<span class="meta">cvss≈' + esc(v.score) + '</span>' : '') + '</div>';
+        if (v.evidence) h += '<p><b>Evidence:</b> ' + esc(v.evidence) + '</p>';
+        if (v.impact) h += '<p><b>Impact:</b> ' + esc(v.impact) + '</p>';
+        if (v.remediation) h += '<p><b>Fix:</b> ' + esc(v.remediation) + '</p>';
+        if (v.verify) h += '<p><b>Verify:</b> ' + esc(v.verify) + '</p>';
+        h += '</div>';
+      });
+      h += '</div>';
+    }
+    if (res.findings && res.findings.length) {
+      h += '<div class="findings"><h4>Findings (' + res.findings.length + ')</h4>';
+      res.findings.forEach(function (f) {
+        h += '<div class="find"><span class="lv ' + esc(f.level || 'info') + '">' + esc(f.level || 'info') + '</span><div><b>' + esc(f.title || '') + '</b>' + (f.detail ? '<span>' + esc(f.detail) + '</span>' : '') + '</div></div>';
+      });
+      h += '</div>';
+    }
+    if (res.entities && res.entities.length) {
+      var ents = res.entities.slice(0, 90);
+      h += '<div class="tbl"><h4>Entities (' + res.entities.length + ')</h4><div class="ents">';
+      ents.forEach(function (e) { h += '<span class="ent" title="' + esc(e.detail || '') + '"><b>' + esc(e.type) + '</b>' + esc(e.value) + (e.detail ? '<i>' + esc(e.detail) + '</i>' : '') + '</span>'; });
+      if (res.entities.length > ents.length) h += '<span class="ent">+' + (res.entities.length - ents.length) + ' more…</span>';
+      h += '</div></div>';
+    }
+    if (res.note) h += '<div class="notebox"><b>Scope:</b> ' + esc(res.note) + '</div>';
+    h += '<div class="raw"><details><summary>Raw JSON</summary><pre>' + esc(JSON.stringify(res.raw != null ? res.raw : res, null, 2)) + '</pre></details></div>';
+    h += '</div>';
+    box.innerHTML = h;
+  }
+
+  async function runLive() {
+    var mod = state.mod, sel = $('#selector').value.trim();
+    var btn = $('#runBtn');
+    try {
+      if (!window.PanoptesLive) throw new Error('Engine failed to load. Serve this page over http(s) or check your connection.');
+      if (mod === 'photo') {
+        if (!state.photoBuf) throw new Error('Choose a JPEG photo first, or click "Use sample photo".');
+      } else if (!sel) {
+        throw new Error('Enter a ' + MODS[mod].label.toLowerCase() + ' first.');
+      }
+      btn.disabled = true;
+      var started = Date.now();
+      var dots = state.mod === 'photo' ? 'parsing photo metadata locally' : 'querying public sources (can take 5–20 s)';
+      setStatus('⏳ ' + dots + ' …', '');
+      var res;
+      if (mod === 'website') res = await PanoptesLive.website(sel);
+      else if (mod === 'domain') res = await PanoptesLive.domain(sel);
+      else if (mod === 'ip') res = await PanoptesLive.ip(sel);
+      else if (mod === 'username') res = await PanoptesLive.username(sel);
+      else if (mod === 'email') res = await PanoptesLive.email(sel);
+      else if (mod === 'geo') res = await PanoptesLive.geo(sel, $('#geoTime').value.trim() || undefined);
+      else if (mod === 'photo') res = PanoptesLive.photo(state.photoBuf, state.photoName);
+      var ms = Date.now() - started;
+      renderResult(res);
+      var warn = (res.vulns && res.vulns.length) || (res.findings && res.findings.some(function (f) { return f.level === 'high'; }));
+      setStatus('✓ ' + (res.module || mod) + ' completed in ' + ms + ' ms' + (res.vulns && res.vulns.length ? ' · ' + res.vulns.length + ' passive vulnerability finding(s)' : ''), warn ? 'warn' : 'ok');
+    } catch (e) {
+      setStatus('✖ ' + (e && e.message ? e.message : String(e)), 'err');
+    }
+    btn.disabled = false;
+  }
+
+  $$('#mods button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.dataset.href) { location.hash = b.dataset.href; return; }
+      setMod(b.dataset.mod);
+    });
+  });
+  $('#runBtn').addEventListener('click', runLive);
+  $('#selector').addEventListener('keydown', function (e) { if (e.key === 'Enter') runLive(); });
+  $('#geoTime').addEventListener('keydown', function (e) { if (e.key === 'Enter') runLive(); });
+  $('#clearBtn').addEventListener('click', function () {
+    state.last = null;
+    $('#result').innerHTML = '<div class="empty"><b>Cleared.</b> Pick a module and run another lookup.</div>';
+    setStatus('Ready.', '');
+  });
+  $('#photoFile').addEventListener('change', async function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    try { state.photoBuf = await f.arrayBuffer(); state.photoName = f.name; setStatus('✓ Loaded ' + f.name + ' (' + f.size + ' bytes) — press Run lookup.', 'ok'); }
+    catch (err) { setStatus('✖ Could not read file: ' + err.message, 'err'); }
+  });
+  $('#samplePhoto').addEventListener('click', async function () {
+    try {
+      setStatus('⏳ loading sample photo …', '');
+      var r = await fetch('./demo/fixtures/photo.jpg');
+      if (!r.ok) throw new Error('HTTP ' + r.status + ' (works on the hosted site; on file:// use the file picker)');
+      state.photoBuf = await r.arrayBuffer(); state.photoName = 'photo.jpg';
+      setStatus('✓ Loaded sample photo.jpg (' + state.photoBuf.byteLength + ' bytes) — press Run lookup.', 'ok');
+    } catch (err) { setStatus('✖ ' + err.message, 'err'); }
+  });
+
+  /* ---------- gallery ---------- */
+  var CASES = window.PANOPTES_DEMO_CASES || [];
+  function renderGallery() {
+    var grid = $('#galleryGrid'); grid.innerHTML = '';
+    if (!CASES.length) { grid.innerHTML = '<div class="panel feat">Gallery manifest failed to load.</div>'; return; }
+    CASES.forEach(function (c, idx) {
+      var card = document.createElement('div'); card.className = 'panel card';
+      var sev = c.vulnBy || {};
+      var sevHtml = '';
+      ['critical', 'high', 'medium', 'low', 'info'].forEach(function (k) { if (sev[k]) sevHtml += '<span class="sevc ' + k + '">' + sev[k] + ' ' + k + '</span>'; });
+      card.innerHTML =
+        '<div class="top"><span class="tag">' + esc(c.tag) + '</span>' + (c.vulns ? '<span class="sevcounts">' + sevHtml + '</span>' : '') + '</div>' +
+        '<h3>' + esc(c.title || c.id) + '</h3>' +
+        '<p class="blurb">' + esc(c.blurb || '') + '</p>' +
+        '<div class="sumbox">' + esc(c.summary || '') + '</div>' +
+        '<div class="stats"><span><b>' + c.nodes + '</b> entities</span><span><b>' + c.links + '</b> links</span><span><b>' + c.evidence + '</b> evidence</span><span><b>' + c.findings + '</b> findings</span>' + (c.vulns ? '<span><b>' + c.vulns + '</b> vulns</span>' : '') + '</div>' +
+        '<div class="acts"><button class="btn primary" type="button" data-open="' + idx + '">Open dossier →</button><a class="btn" href="' + esc(c.json) + '" download>JSON</a><a class="btn" href="' + esc(c.html) + '" target="_blank" rel="noopener">New tab ↗</a></div>';
+      grid.appendChild(card);
+    });
+    $$('#galleryGrid [data-open]').forEach(function (b) {
+      b.addEventListener('click', function () { openDossier(CASES[Number(b.dataset.open)]); });
+    });
+  }
+  function openDossier(c) {
+    if (!c) return;
+    $('#mTitle').textContent = c.title || c.id;
+    $('#mOpen').href = c.html;
+    $('#mJson').href = c.json;
+    $('#mJson').setAttribute('download', c.id + '.json');
+    $('#mFrame').src = c.html;
+    $('#modal').classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDossier() {
+    $('#modal').classList.remove('on');
+    $('#mFrame').src = 'about:blank';
+    document.body.style.overflow = '';
+  }
+  $('#mClose').addEventListener('click', closeDossier);
+  $('#modal').addEventListener('click', function (e) { if (e.target === $('#modal')) closeDossier(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('#modal').classList.contains('on')) closeDossier(); });
+
+  /* ---------- copy buttons ---------- */
+  $$('.copy').forEach(function (b) {
+    b.addEventListener('click', async function () {
+      var pre = b.parentElement.querySelector('pre'); if (!pre) return;
+      try { await navigator.clipboard.writeText(pre.textContent); b.textContent = 'copied'; }
+      catch (e) { b.textContent = 'select+copy'; }
+      setTimeout(function () { b.textContent = 'copy'; }, 1400);
+    });
+  });
+
+  setMod('website');
+  renderGallery();
+})();
+</script>
+</body>
+</html>

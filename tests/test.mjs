@@ -25,6 +25,7 @@ import { toMarkdown, toCsv, toStix, exportCase } from '../src/report/export.mjs'
 import { runWeb } from '../src/modules/web.mjs';
 import { runMeta } from '../src/modules/meta.mjs';
 import { runGeo } from '../src/modules/geo.mjs';
+import { checkAccounts, parseSpotify, parseFirefox, parseGithubCommits, parseXposed, parseLeakCheck, parseHibp, parseHudsonRock, mergeBreaches, accountsBrief, breachDomain, breachKey } from '../src/core/accounts.mjs';
 import { investigate, autoModule } from '../src/modules/run.mjs';
 import { createWorkbenchServer } from '../src/ui/server.mjs';
 import { writeFixtures, startMockServer, buildHtml, buildExifJpeg, buildPng, buildPdf, buildDocx, buildOdt, makeZip, buildTiff } from './fixtures.mjs';
@@ -510,6 +511,62 @@ check('GET missing report → 404', missing.status === 404);
 const del = await fetch(uiBase + '/api/case/photo', { method: 'DELETE' });
 check('DELETE /api/case/<id> removes files', del.status === 200 && !fs.existsSync(path.join(uiDir, 'photo.json')) && !fs.existsSync(path.join(uiDir, 'photo.html')));
 await new Promise((resolve) => server.close(resolve));
+
+/* =========================================================================
+ * 13b. Email → accounts + breach exposure
+ * ========================================================================= */
+section('email account / breach checks');
+check('parseSpotify registered / available / broken', parseSpotify({ ok: true, json: { status: 20, errors: { email: 'That email is already registered to an account.' } } }).status === 'registered' && parseSpotify({ ok: true, json: { status: 1 } }).status === 'not-registered' && parseSpotify({ ok: false, status: 503 }).status === 'error');
+check('parseFirefox exists true / false', parseFirefox({ ok: true, json: { exists: true } }).status === 'registered' && parseFirefox({ ok: true, json: { exists: false } }).status === 'not-registered');
+const ghRes = { ok: true, json: { total_count: 3, items: [{ author: { login: 'ada' }, commit: { author: { email: 'Ada@Example.test' } }, repository: { full_name: 'ada/engine' } }, { author: { login: 'other' }, commit: { author: { email: 'someone@else.test' } }, repository: { full_name: 'x/y' } }] } };
+const ghParsed = parseGithubCommits(ghRes, 'ada@example.test');
+check('parseGithubCommits verifies the author email and extracts profile', ghParsed.status === 'registered' && ghParsed.profiles[0] === 'ada' && ghParsed.repos[0] === 'ada/engine');
+check('parseGithubCommits handles empty, mismatched and rate-limited responses', parseGithubCommits({ ok: true, json: { total_count: 0, items: [] } }, 'a@b.test').status === 'not-registered' && parseGithubCommits({ ok: true, json: { total_count: 9, items: [] } }, 'a@b.test').status === 'unknown' && parseGithubCommits({ ok: false, status: 403, headers: { 'x-ratelimit-remaining': '0' } }, 'a@b.test').status === 'unknown');
+check('parseXposed handles hits and "not found"', parseXposed({ ok: true, json: { breaches: [['LinkedIn', 'Chess-2026']] } }).breaches.length === 2 && parseXposed({ ok: true, json: { Error: 'Not found' } }).breaches.length === 0);
+check('parseLeakCheck handles sources and not found', parseLeakCheck({ ok: true, json: { success: true, fields: ['password'], sources: [{ name: 'Chess.com', date: '2026-08' }] } }).sources[0].name === 'Chess.com' && parseLeakCheck({ ok: true, json: { success: false, error: 'Not found' } }).breaches.length === 0);
+check('parseHibp handles 404, 401 and breach list', parseHibp({ status: 404 }).breaches.length === 0 && parseHibp({ status: 401 }).ok === false && parseHibp({ ok: true, json: [{ Name: 'Adobe', Domain: 'adobe.com', BreachDate: '2013-10-04', PwnCount: 152445165, DataClasses: ['Email addresses'] }] }).breaches[0].domain === 'adobe.com');
+const hrParsed = parseHudsonRock({ ok: true, json: { message: 'infected', total_user_services: 120, total_corporate_services: 3, stealers: [{ date_compromised: '2026-12-30T00:00:00.000Z', computer_name: 'DESKTOP-1', operating_system: 'Windows 11', malware_path: 'C:/Users/x/stealer.exe', ip: '1.2.*.**', antiviruses: ['None'], total_user_services: 120, total_corporate_services: 3 }] } });
+check('parseHudsonRock parses infected + clean responses', hrParsed.ok && hrParsed.stealers.length === 1 && hrParsed.totalUserServices === 120 && parseHudsonRock({ ok: true, json: { message: 'clean', stealers: [], total_user_services: 0, total_corporate_services: 0 } }).stealers.length === 0 && parseHudsonRock({ ok: false, status: 500 }).ok === false);
+check('breachKey / breachDomain normalise variants', breachKey('Chess.com') === breachKey('Chess-2026') && breachKey('LinkedInScrape-2021') === breachKey('LinkedIn') && breachDomain('LinkedIn.com') === 'linkedin.com' && breachDomain('Peopledatalabs.com') === 'peopledatalabs.com');
+const breachMerged = mergeBreaches({
+  xposedornot: { breaches: ['LinkedIn', 'Chess-2026', '1.4BillionRecords', 'UniqueX'] },
+  leakcheck: { sources: [{ name: 'Chess.com', date: '2026-08' }, { name: 'LinkedIn.com', date: '2012-05' }], fields: ['password'] },
+  hibp: { breaches: [{ name: 'Adobe', domain: 'adobe.com', date: '2013-10-04', pwnCount: 152445165, dataClasses: ['Email addresses'] }] },
+});
+check('mergeBreaches dedupes across indexes and keeps dates/fields', breachMerged.length === 5 && breachMerged.find((b) => b.domain === 'chess.com').date === '2026-08' && breachMerged.find((b) => b.domain === 'linkedin.com').from.length === 2 && breachMerged.find((b) => b.domain === 'linkedin.com').fields.includes('password') && breachMerged.find((b) => b.domain === 'adobe.com').records === 152445165 && breachMerged.find((b) => b.name === 'UniqueX'), JSON.stringify(breachMerged.map((b) => b.name)));
+check('accountsBrief summarises accounts + breaches', /on Spotify, GitHub/.test(accountsBrief({ accounts: [{ key: 'spotify', service: 'Spotify', status: 'registered' }, { key: 'github', service: 'GitHub (commit authorship)', status: 'registered' }, { key: 'firefox', service: 'Mozilla Firefox Accounts', status: 'not-registered' }], breaches: [{ name: 'Adobe' }] })) && /not on Mozilla Firefox Accounts/.test(accountsBrief({ accounts: [{ key: 'firefox', service: 'Mozilla Firefox Accounts', status: 'not-registered' }], breaches: [] })));
+
+const accMock = await startMockServer((req, res) => {
+  const u = new URL(req.url, 'http://x');
+  const pathEmail = u.pathname.startsWith('/xon/') || u.pathname.startsWith('/hibp/') ? decodeURIComponent(u.pathname.split('/').pop() || '') : '';
+  const email = u.searchParams.get('email') || u.searchParams.get('check') || pathEmail;
+  const json = (code, obj) => { res.writeHead(code, { 'content-type': 'application/json' }); res.end(JSON.stringify(obj)); };
+  if (u.pathname === '/spotify') return json(200, email.startsWith('taken') ? { status: 20, errors: { email: 'That email is already registered to an account.' } } : { status: 1 });
+  if (u.pathname === '/firefox') { let body = ''; req.on('data', (c) => { body += c; }); req.on('end', () => { let e = ''; try { e = JSON.parse(body).email || ''; } catch { /* ignore */ } json(200, { exists: e.startsWith('taken') }); }); return; }
+  if (u.pathname === '/github') return json(200, /taken/.test(u.searchParams.get('q') || '') ? { total_count: 2, items: [{ author: { login: 'ada' }, commit: { author: { email: 'taken@example.test' } }, repository: { full_name: 'ada/engine' } }] } : { total_count: 0, items: [] });
+  if (u.pathname.startsWith('/xon/')) return json(200, email.startsWith('taken') ? { breaches: [['LinkedIn', 'Chess-2026', 'AcmeLeak']] } : { Error: 'Not found' });
+  if (u.pathname === '/leak') return json(200, email.startsWith('taken') ? { success: true, fields: ['password', 'username'], sources: [{ name: 'Chess.com', date: '2026-08' }, { name: 'LinkedIn.com', date: '2012-05' }] } : { success: false, error: 'Not found' });
+  if (u.pathname === '/hr') return json(200, email.startsWith('taken') ? { message: 'infected', total_user_services: 150, total_corporate_services: 2, stealers: [{ date_compromised: '2026-12-30T00:00:00.000Z', computer_name: 'DESKTOP-1', operating_system: 'Windows 11', malware_path: 'C:/x/stealer.exe', antiviruses: ['None'], ip: '1.2.*.**', total_user_services: 150, total_corporate_services: 2 }] } : { message: 'clean', total_user_services: 0, total_corporate_services: 0, stealers: [] });
+  if (u.pathname.startsWith('/hibp/')) return json(404, { status: 404 });
+  json(404, { error: 'nope' });
+});
+const accEndpoints = {
+  spotify: (e) => `${accMock.url}/spotify?email=${encodeURIComponent(e)}`,
+  firefox: `${accMock.url}/firefox`,
+  githubCommits: (e) => `${accMock.url}/github?q=${encodeURIComponent('author-email:"' + e + '"')}`,
+  xposedornot: (e) => `${accMock.url}/xon/${encodeURIComponent(e)}`,
+  leakcheck: (e) => `${accMock.url}/leak?check=${encodeURIComponent(e)}`,
+  hibp: (e) => `${accMock.url}/hibp/${encodeURIComponent(e)}`,
+  hudsonrock: (e) => `${accMock.url}/hr?email=${encodeURIComponent(e)}`,
+};
+const accTaken = await checkAccounts('taken@example.test', { endpoints: accEndpoints, hibpKey: 'test-key', gravatar: { exists: true, hash: 'h', avatarUrl: 'https://x/a', profile: { displayName: 'Ada', accounts: [{ shortname: 'GitHub', domain: 'github.com', username: 'ada', url: 'https://github.com/ada', verified: true }] } } });
+check('checkAccounts finds Spotify, Firefox, GitHub, Gravatar', accTaken.accounts.find((a) => a.key === 'spotify').status === 'registered' && accTaken.accounts.find((a) => a.key === 'firefox').status === 'registered' && accTaken.accounts.find((a) => a.key === 'github').status === 'registered' && accTaken.accounts.find((a) => a.key === 'github').profiles[0] === 'ada' && accTaken.accounts.find((a) => a.key === 'gravatar').status === 'registered', JSON.stringify(accTaken.accounts.map((a) => [a.key, a.status])));
+check('checkAccounts merges breaches and reports index status + stats', accTaken.breaches.length === 3 && accTaken.breaches.find((b) => b.domain === 'chess.com').date === '2026-08' && accTaken.breaches.find((b) => b.domain === 'linkedin.com').from.includes('xposedornot') && accTaken.breachIndexes.hibp.configured === true && accTaken.breachIndexes.hibp.ok === true && accTaken.stats.registered === 4 && accTaken.stats.breachSources === 3, JSON.stringify({ n: accTaken.breaches.length, stats: accTaken.stats, idx: accTaken.breachIndexes }));
+check('checkAccounts reports infostealer exposure', accTaken.infostealer.ok && accTaken.infostealer.records === 1 && accTaken.infostealer.totalUserServices === 150 && accTaken.infostealer.totalCorporateServices === 2 && accTaken.infostealer.latest[0].computer === 'DESKTOP-1' && accTaken.stats.stealerRecords === 1 && /infostealer logs 1/.test(accountsBrief(accTaken)), JSON.stringify(accTaken.infostealer));
+const accNone = await checkAccounts('clean@example.test', { endpoints: accEndpoints, gravatar: { exists: false, hash: 'h2', avatarUrl: null, profile: null } });
+check('checkAccounts reports not-registered cleanly', accNone.accounts.find((a) => a.key === 'spotify').status === 'not-registered' && accNone.accounts.find((a) => a.key === 'firefox').status === 'not-registered' && accNone.accounts.find((a) => a.key === 'github').status === 'not-registered' && accNone.breaches.length === 0 && accNone.infostealer.ok && accNone.infostealer.records === 0 && accNone.breachIndexes.hibp.configured === false && /no breach hits/.test(accNone.summary), JSON.stringify(accNone.accounts.map((a) => [a.key, a.status])));
+check('NODE_TYPES includes breach', !!NODE_TYPES.breach && !!NODE_TYPES.breach.icon && !!NODE_TYPES.breach.color);
+await accMock.close();
 
 /* =========================================================================
  * 14. CLI smoke tests (subprocess)
