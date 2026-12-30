@@ -13,7 +13,7 @@
 <p align="center">
   <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A518.17-3ee8ff?style=flat-square">
   <img alt="dependencies" src="https://img.shields.io/badge/dependencies-0-57f2a4?style=flat-square">
-  <img alt="tests" src="https://img.shields.io/badge/tests-228%20hermetic%20%2B%2046%20live-57f2a4?style=flat-square">
+  <img alt="tests" src="https://img.shields.io/badge/tests-234%20hermetic%20%2B%2048%20live-57f2a4?style=flat-square">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-ffb547?style=flat-square">
 </p>
 
@@ -32,7 +32,7 @@ Most OSINT tools are single-purpose scripts that print a wall of text and forget
 | 🖥 **Local workbench UI** | `panoptes ui` starts a localhost web app with a run form, live case list and embedded dossier viewer. |
 | 📤 **Standards-ready exports** | Markdown dossier, CSV (`entities` / `links` / `evidence` / `findings`), raw JSON and a **STIX 2.1 bundle** (report + SCOs + relationships + notes + artifact hashes) for MISP/OpenCTI-style pipelines. |
 | 📦 **Zero dependencies** | Pure Node.js ESM (`>=18.17`). No `npm install`, no build step, no native modules. |
-| 🧪 **Tested for real** | 228 hermetic tests (local mock HTTP servers + generated EXIF JPEG / PNG / PDF / DOCX / ODT / HTML fixtures) and 46 live end-to-end checks against real public data sources. |
+| 🧪 **Tested for real** | 234 hermetic tests (local mock HTTP servers + generated EXIF JPEG / PNG / PDF / DOCX / ODT / HTML fixtures) and 48 live end-to-end checks against real public data sources. |
 
 <p align="center">
   <img src="docs/screenshots/dossier.png" alt="PANOPTES interactive dossier" width="100%">
@@ -63,7 +63,7 @@ panoptes ip 8.8.8.8                    # RDAP network, ASN, reverse DNS, geoloca
 panoptes web https://example.com       # tech stack, security grade, favicon hash, robots, entities
 panoptes geo 48.8584,2.2945            # reverse geocode, OSM POIs, UTM, sun angle + shadow
 panoptes meta ./photo.jpg              # EXIF/GPS, PNG/PDF/OOXML/ODF/HTML metadata, privacy score
-panoptes email you@example.com         # MX server IPs, SPF/DMARC/DKIM, Gravatar, accounts, breaches, infostealer logs
+panoptes email you@example.com         # MX server IPs, SPF/DMARC/DKIM, Gravatar, 105-site account catalog, breaches, infostealer logs
 panoptes asn AS15169                   # RDAP autnum + RIPEstat announced prefixes
 panoptes auto github.com               # auto-detect selector type and run the right module
 panoptes web https://example.com       # passive vulnerability assessment included (or: panoptes vulns <url>)
@@ -85,7 +85,7 @@ Everything is saved to `./cases/` (or `$PANOPTES_HOME/cases`):
 | Module | Input | What it collects | Primary sources |
 |---|---|---|---|
 | **`user`** | handle | 27 platforms (GitHub, GitLab, Bitbucket, Keybase, Docker Hub, Hugging Face, npm, PyPI, crates.io, Dev.to, Substack, WordPress.com, Replit, Dribbble, SoundCloud, YouTube, Telegram, Mastodon, Bluesky, Hacker News, Lichess, Codeforces, Duolingo, Roblox, VK, Patreon, Steam). GitHub API enrichment: profile, social accounts, organisations, top repos, languages, account age. | site probes + `api.github.com` |
-| **`email`** | address | Syntax + provider/disposable classification, MX records **and the MX hosts' real IPs** (never the domain's website A record), SPF/DMARC/DKIM/DNSSEC posture score, Gravatar profile & linked accounts, **account-existence checks** (Spotify, Mozilla Firefox Accounts, GitHub commit authorship, Gravatar), **breach exposure** (XposedOrNot, LeakCheck, Have I Been Pwned with `HIBP_API_KEY`), **infostealer exposure** (Hudson Rock — sites the email logged into on infected machines), domain pivot. | DoH, Gravatar, Spotify signup validator, Firefox Accounts API, GitHub search, XposedOrNot, LeakCheck, HIBP (optional key), Hudson Rock |
+| **`email`** | address | Syntax + provider/disposable classification, MX records **and the MX hosts' real IPs** (never the domain's website A record), SPF/DMARC/DKIM/DNSSEC posture score, Gravatar profile & linked accounts, **account-existence checks across 109 services** (105-site catalog: Social media · Adult · Dating · Software & cloud · Developer & tech · Gaming · Learning · Music · Media · News · Sport · Shopping · Travel · Productivity · Finance · Other, plus Spotify, Firefox Accounts, GitHub commit authorship and Gravatar), **breach exposure** (XposedOrNot, LeakCheck, Have I Been Pwned with `HIBP_API_KEY`), **infostealer exposure** (Hudson Rock — sites the email logged into on infected machines), domain pivot. | DoH, Gravatar, 100+ public signup/registration validators (see catalog below), GitHub search, XposedOrNot, LeakCheck, HIBP (optional key), Hudson Rock |
 | **`domain`** | domain | A/AAAA, MX, NS, TXT, CAA, SOA, DNSSEC; RDAP registration (registrar, dates, statuses, registrant); certificate transparency subdomains; website headers, tech, TLS, favicon hash, robots/sitemap, Wayback; emails, socials, trackers, crypto addresses; **passive vulnerability assessment incl. mail spoofing posture**. | DoH, IANA RDAP bootstrap, crt.sh, site |
 | **`ip`** | IPv4 / IPv6 | RDAP network ownership (longest-prefix match), ASN, org, reverse DNS, city-level geolocation with proxy/hosting flags, **optional opt-in TCP connect scan** of explicit ports, plus vulnerability findings for risky open ports. | DoH PTR, RDAP, ip-api / ipwho.is |
 | **`asn`** | `AS15169` | RDAP autnum holder + range + country, announced prefixes and AS overview, sample-IP pivot. | RDAP, RIPEstat |
@@ -126,16 +126,36 @@ Findings are deduplicated by vulnerability id across `domain` + `web` runs in th
 `panoptes email <address>` answers two questions beyond DNS/mail posture: **where is this email registered?** and **where has it leaked or been logged into?**
 
 - **Mail-server IPs (fixed):** the module resolves the **MX hosts** of the address's domain and attaches their A/AAAA addresses, labelled `MX host` in the graph and `Mail server IPs` in the terminal. Previously it displayed the domain's apex A record — the *website* IP — which was misleading and identical for every address on large providers.
-- **Account-existence checks** (public registration endpoints only — no password attempts, no reset emails):
-  - **Spotify** — signup validator reports the address as already registered
-  - **Mozilla Firefox Accounts** — account status API
-  - **GitHub** — `author-email:` commit search; verified commit authors are linked as `GitHub:<user>` account nodes, with a ready-made `panoptes user <handle>` pivot
-  - **Gravatar / WordPress.com** — avatar hash plus linked accounts
-  Each service carries an explicit status (`registered`, `not-registered`, `unknown`, `error`) with a confidence and the raw detail, so rate limits or changed endpoints degrade honestly.
+- **Account-existence checks** — **109 services** (a 105-site catalog plus four core checks), all using public registration / signup / recovery validators: **no passwords are guessed, no reset mail is sent and no login is attempted.** Results are grouped by category with an explicit status (`registered`, `not-registered`, `unknown`, `error`), confidence and the raw verdict detail, so rate limits or changed endpoints degrade honestly.
+  - **Mandatory socials** — **Facebook** (browser-assisted: drives Facebook's own logged-out “Find your account” recovery form in a throw-away headless Chrome/Edge profile — the only path past Facebook's proof-of-work challenge), **Instagram** (`web_create_ajax/attempt` signup validator), **Snapchat** (Bitmoji account lookup — Snapchat's legacy email check is retired), **TikTok** (`check_email_registered` signup API; TikTok now requires its signed browser SDK and often answers `error_code 7`, reported as inconclusive), **Twitter/X**, Pinterest, Tumblr, Patreon, Flickr, Disqus, Myspace, MeWe, Plurk, Locket, LoveNudge, Strava, Imgur, SoundCloud, Discord, Last.fm.
+  - **Adult** — Pornhub, XVideos, XNXX, RedTube, FapFolder, FapRoulette, SuperPorn, TheGay.
+  - **Core** — **Spotify** signup validator, **Mozilla Firefox Accounts** status API, **GitHub** `author-email:` commit search (verified authors become `GitHub:<user>` account nodes + a ready-made `panoptes user <handle>` pivot), **Gravatar / WordPress.com** avatar hash and linked accounts.
+  - **Everything else** — Microsoft, Adobe, Dropbox, Canva, Figma, LastPass, Neocities, Gumroad, Atlassian, WordPress.com, Zoho, Wix, Wondershare, Moz, Insightly, Docker Hub · Hugging Face, Replit, HackerRank, HackerOne, Hack The Box, HackerEarth, Codecademy, DevRant, Qiita, RubyGems, Team Treehouse, XDA, How-To Geek · Chess.com, CrazyGames, Medal.tv · Duolingo, Coursera, ClassDojo, Cake, ASL Bloom, Diigo, Annaabi · Deezer, JioSaavn, Mixcloud, Smule · MyAnimeList, JustWatch, Komoot, Sun NXT, GirlsLife · NYTimes, Fox News, Times of India, Al Jazeera, Flipboard · ESPN, NBA, MyFitnessPal, FitnessBlender, BeSoccer · Eventbrite, Freelancer, Rappi, Tata CLiQ, Tindie, Troc-Vélo · Vrbo, Skyscanner, Polarsteps · start.me, Any.do, Notion · Screener.in · OkCupid, e-kontakti.fi · AutoBizLine, BIOS-Mods, ClashFarmer, Online Sequencer forums.
+  - **Browser-assisted Facebook check:** enabled automatically when Chrome / Edge / Chromium is available (override the path with `PANOPTES_CHROME`, or disable with `PANOPTES_NO_BROWSER=1`). Without a browser the Facebook entry is reported as `unknown` with an explicit reason. Each check launches its own temporary profile and cleans it up.
+  - Terminals/CLI show registered accounts first, then a per-category “not found on” list and an “inconclusive” table explaining each blocked/rate-limited site. Use `--only-sites facebook,instagram,snapchat,tiktok` to run a subset or `--no-sites` to skip the catalog.
+
+**Full 105-site catalog**
+
+**Social media** (20) — Twitter / X, Instagram, Facebook, TikTok, Snapchat (Bitmoji lookup), Pinterest, Tumblr, Patreon, Flickr, Disqus, Myspace, MeWe, Plurk, Locket, LoveNudge, Strava, Imgur, SoundCloud, Discord, Last.fm
+**Dating** (2) — OkCupid, e-kontakti.fi
+**Adult** (8) — Pornhub, XVideos, XNXX, RedTube, FapFolder, FapRoulette, SuperPorn, TheGay
+**Software & cloud** (16) — Microsoft account, Adobe, Dropbox, Canva, Figma, LastPass, Neocities, Gumroad, Atlassian, WordPress.com, Zoho, Wix, Wondershare, Moz, Insightly, Docker Hub
+**Developer & tech** (13) — Hugging Face, Replit, HackerRank, HackerOne, Hack The Box, HackerEarth, Codecademy, DevRant, Qiita, RubyGems, Team Treehouse, XDA Developers, How-To Geek
+**Gaming** (3) — Chess.com, CrazyGames, Medal.tv
+**Learning** (7) — Duolingo, Coursera, ClassDojo, Cake, ASL Bloom, Diigo, Annaabi
+**Music** (4) — Deezer, JioSaavn, Mixcloud, Smule
+**Media & streaming** (5) — MyAnimeList, JustWatch, Komoot, Sun NXT, GirlsLife
+**News** (5) — The New York Times, Fox News, Times of India, Al Jazeera, Flipboard
+**Sport & fitness** (5) — ESPN, NBA, MyFitnessPal, FitnessBlender, BeSoccer
+**Shopping & marketplaces** (6) — Eventbrite, Freelancer, Rappi, Tata CLiQ, Tindie, Troc-Vélo
+**Travel** (3) — Vrbo, Skyscanner, Polarsteps
+**Productivity** (3) — start.me, Any.do, Notion
+**Finance** (1) — Screener.in
+**Other** (4) — AutoBizLine, BIOS-Mods forum, ClashFarmer forum, Online Sequencer forum
 - **Breach exposure:** merged, de-duplicated breach sources from **XposedOrNot**, **LeakCheck** (public API) and **Have I Been Pwned** (official API when `HIBP_API_KEY` / `PANOPTES_HIBP_KEY` is set). Names are normalised (`LinkedInScrape-2021` / `LinkedIn.com` / `LinkedIn` → one entry) and mapped to domains where known. Every breach source becomes a `breach` node plus a `domain` node (the breached service) and a pivot link.
 - **Infostealer exposure:** **Hudson Rock** free infostealer search by email. A hit is reported as a `high` finding, an `Infostealer logs (Hudson Rock)` node, and `INFOSTEALER EXPOSURE` table — this is the closest public signal to **"sites this email actually logged into"** (sites whose saved credentials were found on malware-infected computers, plus the number of user/corporate services at risk and the latest compromise date).
 
-Use `--no-accounts` to skip all of the above. **Honesty note:** no external tool can see login *sessions*; these are existence checks, breach indexes and stealer-log intelligence, and they can be incomplete or stale. Only run email checks on addresses you are authorised to investigate.
+Use `--no-accounts` to skip all of the above. **Honesty note:** no external tool can see login *sessions*; these are existence checks, breach indexes and stealer-log intelligence, and they can be incomplete or stale. Several large platforms (Instagram, TikTok, Imgur, Last.fm, SoundCloud, Patreon, Strava, Canva, Docker Hub, Notion, OkCupid, …) actively rate-limit or bot-wall datacenter/VPN connections, in which case the check is reported as `unknown` with the reason and a suggestion to retry from a residential IP — it is never faked as a positive or negative. Only run email checks on addresses you are authorised to investigate.
 
 ---
 
@@ -225,7 +245,7 @@ The repo ships a static site in [`docs/`](docs/) deployed automatically by [`.gi
   - **Domain** — DNS-over-HTTPS, IANA-bootstrapped RDAP, SPF/DMARC/DKIM/DNSSEC, **MX host IPs**, mail/DNS vulnerabilities
   - **IP** — RDAP network owner, ASN/ISP, ipwho.is geolocation, reverse DNS
   - **Username** — GitHub API (profile, orgs, repos), npm maintainer packages, Hacker News, DEV Community
-  - **Email** — MX host IPs, mail posture, Gravatar, Spotify/GitHub/Gravatar registration checks, breach exposure (XposedOrNot + LeakCheck), **Hudson Rock infostealer logs**, all via the reader
+  - **Email** — MX host IPs, mail posture, Gravatar, account-existence checks across 12 services reachable from a browser (Gravatar, Spotify, GitHub commit authorship, WordPress.com, Twitter/X, Duolingo, Chess.com, XDA, How-To Geek, ClassDojo, MyFitnessPal — direct CORS or the CORS reader), breach exposure (XposedOrNot + LeakCheck), **Hudson Rock infostealer logs**. The CLI/workbench runs the full 105-site catalog including Facebook, Instagram, Snapchat, TikTok and the adult sites.
   - **Geo** — Photon forward geocode, BigDataCloud reverse geocode, UTM/DMS, sun position, sunrise/sunset, shadow length & compass at any UTC time
   - **Photo** — JPEG EXIF/GPS parsed locally in the browser (file never uploaded), privacy risk score
 - **Curated real dossiers** — ten cases collected with the CLI and rendered by the real `renderReport` generator, opened in an in-page viewer or downloaded as case JSON.
@@ -312,6 +332,9 @@ panoptes asn AS15169
 | `--no-github` | `user`: skip GitHub API enrichment |
 | `--no-gravatar` | `email`: skip Gravatar |
 | `--no-accounts` | `email`: skip account-existence, breach-index and infostealer checks (`HIBP_API_KEY` env enables HIBP) |
+| `--no-sites` | `email`: skip the 105-site catalog, keep the core accounts + breaches |
+| `--only-sites a,b` | `email`: run only these site keys (e.g. `facebook,instagram,snapchat,tiktok,pornhub`) |
+| `--site-timeout <ms>` | `email`: per-site timeout for the catalog (default 12000) |
 | `--no-ct` | `domain`: skip crt.sh |
 | `--no-pois`, `--no-reverse` | `geo`: skip Overpass POIs / reverse geocoding |
 | `--near <m>` | `geo`: POI search radius (default 150 m) |
@@ -337,8 +360,8 @@ panoptes asn AS15169
 ## Testing
 
 ```bash
-npm test           # 228 hermetic checks — no internet required
-npm run test:live  # 46 live checks against real public data sources
+npm test           # 234 hermetic checks — no internet required
+npm run test:live  # 48 live checks against real public data sources
 ```
 
 The hermetic suite spins up **local mock HTTP servers** and generates binary fixtures at runtime (an EXIF/GPS JPEG built from scratch with a TIFF IFD writer, a PNG with tEXt/tIME chunks, a PDF with Info dict, a DOCX with core/app/custom XML, an ODT, and an HTML page full of entities/trackers). It covers:
@@ -350,7 +373,7 @@ The hermetic suite spins up **local mock HTTP servers** and generates binary fix
 - RDAP summaries, favicon mmh3 hash, tech detection, header grading, entity extraction, robots/sitemap parsing
 - web probe & web module end-to-end against a mock site (favicon, robots, sitemap, entities, evidence hash, vulnerability nodes/findings/summary)
 - passive vulnerability engine: header/CSP/CORS/cookie/TLS/form/mixed-content/SRI/robots/mail/port checks, version comparison, CVE rules (version-bound vs product-level), outdated libraries, CDN package refs, severity→finding mapping, dedupe + grade/risk score
-- email account / breach / infostealer checks: Spotify, Firefox Accounts, GitHub commit-authorship and XposedOrNot/LeakCheck/HIBP/Hudson Rock parsers, cross-index breach de-duplication, `checkAccounts` end-to-end against a mock server (including HIBP key wiring and multi-index merge)
+- email account / breach / infostealer checks: Spotify, Firefox Accounts, GitHub commit-authorship and XposedOrNot/LeakCheck/HIBP/Hudson Rock parsers, cross-index breach de-duplication, `checkAccounts` end-to-end against a mock server (including HIBP key wiring and multi-index merge), 105-site catalog integrity (unique keys, categories, mandatory socials + adult coverage) and the multi-site engine (`only`/`skip` filters, category metadata, network-error → `unknown` mapping, merged stats/summary)
 - dossier inline script (with Vulns tab) parses cleanly; workbench API exposes vuln summary/counts
 - username classification rules including npm maintainer matching and login-wall handling
 - case graph merge, persistence, pivot generation
@@ -391,8 +414,8 @@ panoptes/
 │       ├── server.mjs        # localhost workbench HTTP server + API
 │       └── workbench.mjs     # single-page workbench UI
 ├── tests/
-│   ├── test.mjs              # 228 hermetic checks
-│   ├── live.mjs              # 46 live checks
+│   ├── test.mjs              # 234 hermetic checks
+│   ├── live.mjs              # 48 live checks
 │   └── fixtures.mjs          # binary fixture builders + mock server
 ├── docs/                     # GitHub Pages site
 │   ├── index.html            # project landing page

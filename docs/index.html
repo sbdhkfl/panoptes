@@ -80,7 +80,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;color:var(--dim);fon
   <div class="badges">
     <span class="badge"><b>Node</b> ≥ 18.17</span>
     <span class="badge"><b>0</b> dependencies</span>
-    <span class="badge"><b>228</b> hermetic + <b>46</b> live tests</span>
+    <span class="badge"><b>234</b> hermetic + <b>48</b> live tests</span>
     <span class="badge"><b>8</b> modules · 1 graph</span>
     <span class="badge"><b>STIX</b> 2.1 export</span>
   </div>
@@ -104,7 +104,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;color:var(--dim);fon
       <div class="card"><b>🖥 Local workbench UI</b><span><code>panoptes ui</code> starts a localhost app with a run form, live case list and embedded dossier viewer.</span></div>
       <div class="card"><b>📤 Standards-ready exports</b><span>Markdown, CSV, raw JSON and a STIX 2.1 bundle (report, SCOs, relationships, notes, artifact hashes).</span></div>
       <div class="card"><b>📦 Zero dependencies</b><span>Pure Node.js ESM. No <code>npm install</code>, no build step, no native modules.</span></div>
-      <div class="card"><b>🧪 Tested for real</b><span>228 hermetic tests (mock servers + generated fixtures) and 46 live end-to-end checks against real public sources.</span></div>
+      <div class="card"><b>🧪 Tested for real</b><span>234 hermetic tests (mock servers + generated fixtures) and 48 live end-to-end checks against real public sources.</span></div>
     </div>
   </div>
 </section>
@@ -115,7 +115,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;color:var(--dim);fon
     <p class="lead">Everything in the browser demo works against real public APIs today; the new modules ship in both the CLI and the demo where CORS allows.</p>
     <div class="new">
       <div class="card hot"><b>⚠ Passive vulnerability assessment</b><span>Security headers graded A–F, missing CSP/HSTS/COOP/cookies flags, mixed content, SRI, forms, inline handlers, source maps, comment leaks, outdated JS components mapped to <b>CVE · CWE · OWASP</b> with impact, remediation and verification steps — plus TLS expiry and SPF/DMARC/DKIM/DNSSEC checks. Nothing is attacked or exploited. New <code>panoptes vulns &lt;url&gt;</code> alias and a dedicated dossier tab.</span></div>
-      <div class="card g"><b>✉ Email → registered accounts + breach exposure</b><span>Resolves the real <b>MX server IPs</b> (no more showing the domain's website IP), checks account existence on Spotify, Mozilla Firefox Accounts, GitHub (commit authorship) and Gravatar, lists breach sources from XposedOrNot, LeakCheck and Have I Been Pwned (with your own <code>HIBP_API_KEY</code>), and checks <b>Hudson Rock infostealer logs</b> for sites this email logged into on infected machines. New graph node types <code>breach</code> and account links.</span></div>
+      <div class="card g"><b>✉ Email → registered accounts across 109 services + breach exposure</b><span>Resolves the real <b>MX server IPs</b> (no more showing the domain's website IP), checks account existence on a <b>105-site catalog</b> plus Spotify, Mozilla Firefox Accounts, GitHub (commit authorship) and Gravatar — including <b>Instagram, Facebook (browser-assisted recovery lookup), Snapchat, TikTok</b>, 16 more social sites, <b>8 adult sites</b> (Pornhub, XVideos, XNXX, RedTube, FapFolder, FapRoulette, SuperPorn, TheGay) and 70+ others across 16 categories. Lists breach sources from XposedOrNot, LeakCheck and Have I Been Pwned (with your own <code>HIBP_API_KEY</code>), and checks <b>Hudson Rock infostealer logs</b> for sites this email logged into on infected machines.</span></div>
       <div class="card"><b>🌐 Live browser demo</b><span><a href="demo.html">This site's demo page</a> runs the core engine client-side — website teardown, domain, IP, username, email, geolocation, photo EXIF — and ships ten pre-rendered real dossiers from the CLI.</span></div>
     </div>
   </div>
@@ -130,7 +130,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;color:var(--dim);fon
       <thead><tr><th>Command</th><th>What it does</th></tr></thead>
       <tbody>
         <tr><td>user &lt;handle&gt;</td><td>Username scan across <b>27 platforms</b> plus GitHub API profile, orgs, repos, socials and SSDEEP-style hints.</td></tr>
-        <tr><td>email &lt;addr&gt;</td><td>MX host <b>IPs</b>, SPF/DMARC/DKIM/DNSSEC, Gravatar profile &amp; linked accounts, <b>account-existence checks</b> and <b>breach exposure</b>.</td></tr>
+        <tr><td>email &lt;addr&gt;</td><td>MX host <b>IPs</b>, SPF/DMARC/DKIM/DNSSEC, Gravatar, <b>account-existence checks on 109 services</b> (social media incl. Instagram/Facebook/Snapchat/TikTok, adult, dev, shopping…), <b>breach exposure</b> and <b>infostealer logs</b>.</td></tr>
         <tr><td>domain &lt;domain&gt;</td><td>DNS, RDAP registration, certificate-transparency subdomains, website headers/tech/TLS, favicon hash and <b>vulnerabilities</b>.</td></tr>
         <tr><td>ip &lt;ip&gt;</td><td>RDAP network/ASN, reverse DNS, city geolocation, optional explicit TCP connect scan and port vulnerability checks.</td></tr>
         <tr><td>web &lt;url&gt; / vulns &lt;url&gt;</td><td>Full page teardown: tech, header grade, TLS, robots/sitemap, entities and <b>passive vulnerabilities</b> with remediation.</td></tr>

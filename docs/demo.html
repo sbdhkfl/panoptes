@@ -176,7 +176,7 @@ footer .wrap{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
 <main>
 <div class="wrap hero">
   <h1>Recon that runs <span>in your browser</span>.<br>No install. No API keys.</h1>
-  <p class="lead">This is a live, working slice of <b>PANOPTES</b> — the zero-dependency OSINT workbench. Run real lookups against real public data sources right now: DNS-over-HTTPS, RDAP, ipwho.is, GitHub, npm, Hacker News, Gravatar, Spotify registration checks, breach indexes, Photon, BigDataCloud and passive vulnerability analysis. Everything happens client-side on this page.</p>
+  <p class="lead">This is a live, working slice of <b>PANOPTES</b> — the zero-dependency OSINT workbench. Run real lookups against real public data sources right now: DNS-over-HTTPS, RDAP, ipwho.is, GitHub, npm, Hacker News, Gravatar, 12 account-registration validators (Spotify, GitHub, WordPress.com, Twitter/X, Duolingo, Chess.com, XDA, How-To Geek, ClassDojo, MyFitnessPal), breach indexes, Photon, BigDataCloud and passive vulnerability analysis. Everything happens client-side on this page.</p>
   <div class="pills">
     <span class="pill g"><b>✓</b> Website teardown + passive vulns</span>
     <span class="pill g"><b>✓</b> Domain · DNS · RDAP · MX server IPs</span>
@@ -267,7 +267,7 @@ node bin/panoptes.mjs vulns https://example.com</pre></div>
       <div class="cols">
         <div class="panel feat"><b>🛰 Passive vulnerability engine</b><span>Security headers graded A–F, missing CSP/HSTS/COOP/Referrer-Policy, weak cookie flags, mixed content, SRI, forms, inline handlers, source maps, comment leaks, outdated components with CVE/CWE/OWASP mapping, TLS expiry, SPF/DMARC/DKIM/DNSSEC. Nothing is exploited or brute-forced.</span></div>
         <div class="panel feat"><b>🕸 Entity graph + evidence</b><span>Every run fuses entities, links, findings and SHA-256-hashed evidence into a case you can reopen, merge, export (JSON, Markdown, CSV, STIX 2.1) or inspect in an interactive graph dossier.</span></div>
-        <div class="panel feat"><b>✉ Email → accounts + breaches</b><span>MX host IPs (not the website IP), SPF/DMARC/DKIM, Gravatar, Spotify/Firefox/GitHub registration checks, and breach exposure from XposedOrNot, LeakCheck and Have I Been Pwned (with your API key).</span></div>
+        <div class="panel feat"><b>✉ Email → accounts + breaches</b><span>MX host IPs (not the website IP), SPF/DMARC/DKIM, Gravatar, registration checks on Spotify, GitHub, WordPress.com, Twitter/X, Duolingo, Chess.com, XDA, How-To Geek, ClassDojo and MyFitnessPal here — and a <b>105-site catalog</b> in the CLI/workbench including Instagram, Facebook, Snapchat, TikTok and adult sites — plus breach exposure from XposedOrNot, LeakCheck and Have I Been Pwned (with your API key).</span></div>
         <div class="panel feat"><b>🔒 Ethical by design</b><span>Only reads public data. Port scanning requires an explicit port list. No credential stuffing, no login attempts, no exploit payloads.</span></div>
       </div>
     </div>
@@ -286,14 +286,14 @@ node bin/panoptes.mjs vulns https://example.com</pre></div>
           <tr><td>Domain</td><td>DoH records (A/AAAA/MX/NS/TXT/CAA/SOA), RDAP registration, SPF/DMARC/DKIM/DNSSEC, <b>MX host IPs</b>, mail + domain vulnerabilities, entities.</td><td>crt.sh certificate-transparency subdomains, full website probe + headers grade, combined case graph &amp; dossier.</td></tr>
           <tr><td>IP</td><td>RDAP network owner, ASN/ISP, city geolocation (ipwho.is), reverse DNS, proxy/VPN/hosting flags.</td><td>Explicit TCP connect port scan (<code>--ports</code>), geo/ASN pivots, port vulnerability checks.</td></tr>
           <tr><td>Username</td><td>GitHub API (profile, orgs, repos), npm maintainer packages, Hacker News, DEV Community.</td><td><b>27 platforms</b> with per-site rules, OSINT pivots, evidence manifest, dossier graph.</td></tr>
-          <tr><td>Email</td><td>MX host IPs, SPF/DMARC/DKIM/DNSSEC, Gravatar profile + linked accounts, <b>registration checks</b> (Spotify, GitHub commit authorship, Gravatar), <b>breach sites</b> (XposedOrNot + LeakCheck), <b>infostealer logs</b> (Hudson Rock — sites the email logged into on infected machines), mail vulns.</td><td>Firefox Accounts check, Have I Been Pwned (<code>HIBP_API_KEY</code>), direct API calls without a reader, hashed evidence, full dossier.</td></tr>
+          <tr><td>Email</td><td>MX host IPs, SPF/DMARC/DKIM/DNSSEC, Gravatar profile + linked accounts, <b>registration checks</b> (Spotify, GitHub commit authorship, Gravatar, WordPress.com, Twitter/X, Duolingo, Chess.com, XDA, How-To Geek, ClassDojo, MyFitnessPal), <b>breach sites</b> (XposedOrNot + LeakCheck), <b>infostealer logs</b> (Hudson Rock — sites the email logged into on infected machines), mail vulns.</td><td><b>105-site catalog</b> (109 checks total) with categories — <b>Instagram, Facebook</b> (browser-assisted recovery lookup), <b>Snapchat</b> (Bitmoji lookup), <b>TikTok</b>, 16 more social sites, <b>8 adult sites</b> (Pornhub, XVideos, XNXX, RedTube, FapFolder, FapRoulette, SuperPorn, TheGay) and dev/software/shopping/travel/news/sport/etc. · Firefox Accounts · Have I Been Pwned (<code>HIBP_API_KEY</code>) · direct API calls without a reader · hashed evidence · full dossier.</td></tr>
           <tr><td>Geo</td><td>Coordinates or place name (Photon), reverse geocode (BigDataCloud), UTM, DMS, sun position, sunrise/sunset, shadow length &amp; compass at any UTC time.</td><td>OpenStreetMap POIs within a radius, EXIF-photo intake, geo pivots.</td></tr>
           <tr><td>Metadata</td><td>JPEG EXIF (camera, lens, exposure, timestamps, artist, <b>GPS</b>) parsed locally in your browser, privacy risk score.</td><td>PNG, PDF, DOCX/XLSX/PPTX, ODT, HTML metadata; SHA-256 file evidence; batch mode.</td></tr>
           <tr><td>ASN</td><td>— (not available client-side)</td><td>RDAP autnum + announced prefixes + associated domains (<code>panoptes asn AS15169</code>).</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small" style="margin-top:12px">Public data sources used by this page: dns.google &amp; cloudflare-dns.com (DoH) · data.iana.org/rdap + registry RDAP (Verisign, ARIN, RIPE, PIR, …) · ipwho.is · photon.komoot.io · bigdatacloud.net · api.github.com · registry.npmjs.org · hn.algolia.com · dev.to · gravatar.com · spclient.wg.spotify.com, api.xposedornot.com, leakcheck.io &amp; cavalier.hudsonrock.com (through the r.jina.ai CORS reader / AllOrigins) · r.jina.ai (page HTML + JSON reader).</p>
+    <p class="small" style="margin-top:12px">Public data sources used by this page: dns.google &amp; cloudflare-dns.com (DoH) · data.iana.org/rdap + registry RDAP (Verisign, ARIN, RIPE, PIR, …) · ipwho.is · photon.komoot.io · bigdatacloud.net · api.github.com · registry.npmjs.org · hn.algolia.com · dev.to · gravatar.com · public-api.wordpress.com (direct CORS) · spclient.wg.spotify.com, api.twitter.com, www.duolingo.com, www.chess.com, www.xda-developers.com, www.howtogeek.com, api.classdojo.com, www.myfitnesspal.com, api.xposedornot.com, leakcheck.io &amp; cavalier.hudsonrock.com (through the r.jina.ai CORS reader / AllOrigins) · r.jina.ai (page HTML + JSON reader).</p>
   </div>
 </section>
 </main>
@@ -349,7 +349,7 @@ node bin/panoptes.mjs vulns https://example.com</pre></div>
       examples: ['torvalds', 'sbdhkfl', 'gaearon', 'sindresorhus']
     },
     email: {
-      label: 'Email address', placeholder: 'name@example.com', hint: 'MX host IPs, mail posture, Gravatar, Spotify/GitHub/Gravatar registration checks, breach exposure (XposedOrNot + LeakCheck) and infostealer logs (Hudson Rock). Existence checks only — no login attempted.',
+      label: 'Email address', placeholder: 'name@example.com', hint: 'MX host IPs, mail posture, Gravatar, registration checks (Spotify, GitHub, Gravatar, WordPress.com, Twitter/X, Duolingo, Chess.com, XDA, How-To Geek, ClassDojo, MyFitnessPal here; 105+ sites incl. Instagram, Facebook, Snapchat, TikTok and adult sites in the CLI/workbench), breach exposure (XposedOrNot + LeakCheck) and infostealer logs (Hudson Rock). Existence checks only — no login attempted.',
       examples: ['torvalds@linux-foundation.org', 'support@github.com', 'richard@stallman.org']
     },
     geo: {

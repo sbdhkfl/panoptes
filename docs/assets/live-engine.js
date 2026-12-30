@@ -1061,9 +1061,20 @@
       proxyJson('https://api.xposedornot.com/v1/check-email/' + enc(addr)),
       proxyJson('https://leakcheck.io/api/public?check=' + enc(addr)),
       jget('https://api.github.com/search/commits?q=' + enc('author-email:"' + addr + '"') + '&per_page=5', { headers: { accept: 'application/vnd.github+json' } }, 12000),
-      proxyJson('https://cavalier.hudsonrock.com/api/json/v2/osint-tools/search-by-email?email=' + enc(addr))
+      proxyJson('https://cavalier.hudsonrock.com/api/json/v2/osint-tools/search-by-email?email=' + enc(addr)),
+      // WordPress.com allows CORS directly — no relay needed.
+      jget('https://public-api.wordpress.com/rest/v1.1/users/' + enc(addr) + '/auth-options?http_envelope=1', { headers: { accept: 'application/json' } }, 10000),
+      // CORS-open public signup validators reached through the reader relay (GET only).
+      proxyJson('https://api.twitter.com/i/users/email_available.json?email=' + enc(addr)),
+      proxyJson('https://www.duolingo.com/2017-06-30/users?email=' + enc(addr)),
+      proxyJson('https://www.chess.com/callback/email/available?email=' + enc(addr)),
+      proxyJson('https://www.xda-developers.com/check-user-exists/?email=' + enc(addr) + '&subscribe=true'),
+      proxyJson('https://www.howtogeek.com/check-user-exists/?email=' + enc(addr)),
+      proxyJson('https://api.classdojo.com/api/user/emailValidation/' + enc(addr) + '?skipDomainValidation=false'),
+      proxyJson('https://www.myfitnesspal.com/api/idm/user-exists?email=' + enc(addr))
     ]);
     var gjsonRes = second[0], mxAddr = second[1], spotRes = second[2], xonRes = second[3], leakRes = second[4], ghRes = second[5], hrRes = second[6];
+    var wpRes = second[7], twRes = second[8], duoRes = second[9], chessRes = second[10], xdaRes = second[11], htgRes = second[12], cdRes = second[13], mfpRes = second[14];
     var gjson = (gjsonRes.ok && gjsonRes.json && gjsonRes.json.entry && gjsonRes.json.entry[0]) ? gjsonRes.json.entry[0] : null;
 
     var provider = 'unknown';
@@ -1113,6 +1124,34 @@
       else gh.detail = 'GitHub reports ' + total + ' result(s) but none of the top hits carry this author email';
     } else gh.detail = ghRes.error || ('HTTP ' + ghRes.status);
     accounts.push(gh);
+
+    // ---- more email-existence validators (GET-only, browser-safe) ----
+    var wp = { service: 'WordPress.com', status: 'unknown', detail: '' };
+    if (wpRes.ok && wpRes.json) {
+      var wj = wpRes.json, wb = (wj.body && typeof wj.body === 'object') ? wj.body : wj, wcode = wb.code != null ? wb.code : wj.code;
+      if (wcode === 200) { wp.status = 'registered'; wp.detail = 'WordPress.com reports an account for this email'; }
+      else if (wcode === 404 || wb.error === 'unknown_user') { wp.status = 'not-registered'; wp.detail = 'WordPress.com reports no account for this email'; }
+      else wp.detail = 'WordPress.com gave no verdict (code ' + wcode + ')';
+    } else wp.detail = wpRes.error || ('HTTP ' + wpRes.status);
+    accounts.push(wp);
+
+    function flagAccount(res, service, parse, label) {
+      var a = { service: service, status: 'unknown', detail: '' };
+      if (res.ok && res.json) {
+        var v = parse(res.json);
+        if (v === 'registered') { a.status = 'registered'; a.detail = service + ' reports this email is already registered'; }
+        else if (v === 'not-registered') { a.status = 'not-registered'; a.detail = service + ' reports this email is available'; }
+        else a.detail = label || (service + ' returned an unexpected response');
+      } else a.detail = res.error || label || ('relay unavailable (' + (res.error || ('HTTP ' + res.status)) + ')');
+      accounts.push(a);
+    }
+    flagAccount(twRes, 'Twitter/X', function (j) { return j.taken === true ? 'registered' : (j.valid === true && j.taken === false ? 'not-registered' : 'unknown'); }, 'Twitter/X returned no verdict');
+    flagAccount(duoRes, 'Duolingo', function (j) { return Array.isArray(j.users) ? (j.users.length ? 'registered' : 'not-registered') : 'unknown'; }, 'Duolingo returned no verdict');
+    flagAccount(chessRes, 'Chess.com', function (j) { return j.isEmailAvailable === false ? 'registered' : (j.isEmailAvailable === true ? 'not-registered' : 'unknown'); }, 'Chess.com blocked the relay with a browser challenge — use the CLI for this site');
+    flagAccount(xdaRes, 'XDA Developers', function (j) { return j.userExists === true ? 'registered' : (j.userExists === false ? 'not-registered' : 'unknown'); }, 'XDA returned no verdict');
+    flagAccount(htgRes, 'How-To Geek', function (j) { return j.userExists === true ? 'registered' : (j.userExists === false ? 'not-registered' : 'unknown'); }, 'How-To Geek returned no verdict');
+    flagAccount(cdRes, 'ClassDojo', function (j) { return j.isAvailableForSignUp === false ? 'registered' : (j.isAvailableForSignUp === true ? 'not-registered' : 'unknown'); }, 'ClassDojo returned no verdict');
+    flagAccount(mfpRes, 'MyFitnessPal', function (j) { return j.emailExists === true ? 'registered' : (j.emailExists === false ? 'not-registered' : 'unknown'); }, 'MyFitnessPal returned no verdict');
 
     // ---- breach indexes via relay ----
     var xonList = [], xonOk = false, xonErr = null;
@@ -1175,7 +1214,7 @@
       badges: [{ label: provider.split(' /')[0], cls: '' }, { label: found.length + ' account' + (found.length === 1 ? '' : 's'), cls: found.length > 1 ? 'warn' : '' }, { label: breaches.length + ' breach', cls: breaches.length ? 'warn' : 'ok' }, { label: hr.count ? 'stealer logs ' + hr.count : 'no stealer logs', cls: hr.count ? 'warn' : hr.ok ? 'ok' : '' }, { label: disposable ? 'disposable' : 'not disposable', cls: disposable ? 'warn' : 'ok' }, { label: 'vulns ' + vs.total + ' · grade ' + vs.grade, cls: vs.grade === 'A' ? 'ok' : vs.grade === 'B' ? '' : 'warn' }],
       tables: tables, findings: findings, vulns: vulns, entities: entities,
       raw: { email: addr, provider: provider, disposable: disposable, md5: md5hex, dns: dns, security: sec, mxHosts: mxAddr, gravatar: gjson, gravatarExists: gravExists, accounts: accounts, breaches: breaches, breachIndexes: { xposedornot: { ok: xonOk, error: xonErr }, leakcheck: { ok: leakOk, error: leakErr } }, infostealer: hr, vulnSummary: vs },
-      note: 'Browser demo: DNS-over-HTTPS, MX host IPs, mail posture, Gravatar, and account/breach/infostealer checks (Spotify + GitHub + Gravatar + XposedOrNot + LeakCheck + Hudson Rock via the r.jina.ai CORS reader, which allows ~20 requests/min per IP). The CLI calls these APIs directly, adds Firefox Accounts and Have I Been Pwned (with your API key), hashes evidence and builds an interactive dossier.'
+      note: 'Browser demo: DNS-over-HTTPS, MX host IPs, mail posture, Gravatar, and account/breach/infostealer checks (Spotify, GitHub commits, Gravatar, WordPress.com, Twitter/X, Duolingo, Chess.com, XDA, How-To Geek, ClassDojo, MyFitnessPal + XposedOrNot, LeakCheck, Hudson Rock; relay-based lookups use the r.jina.ai CORS reader, ~20 requests/min per IP). The CLI and workbench call the APIs directly and run the full 105-site catalog — including Facebook (browser-assisted recovery lookup), Instagram, Snapchat (Bitmoji lookup), TikTok, and adult sites like Pornhub, XVideos, XNXX and RedTube — plus Firefox Accounts, Have I Been Pwned (with your API key), evidence hashing and an interactive dossier.'
     });
   }
 

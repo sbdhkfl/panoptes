@@ -34,7 +34,7 @@ ${C.bold('USAGE')}
 
 ${C.bold('MODULES')}
   ${C.cyan('user')} <handle>     username scan across ${loadSites().length} platforms + GitHub API (profile, orgs, repos, socials)
-  ${C.cyan('email')} <addr>      MX server IPs, SPF/DMARC/DKIM/DNSSEC, Gravatar, registered accounts, breach exposure
+  ${C.cyan('email')} <addr>      MX server IPs, SPF/DMARC/DKIM/DNSSEC, Gravatar, account existence across 105+ sites (social, adult, dev, shopping…), breach & infostealer exposure
   ${C.cyan('domain')} <domain>   DNS, RDAP registration, certificate transparency, website headers/tech/TLS, vulnerabilities
   ${C.cyan('ip')} <ip>           RDAP network/ASN, reverse DNS, city geolocation, optional TCP connect scan, vulnerabilities
   ${C.cyan('web')} <url>         full page teardown: tech, security grade, favicon hash, robots/sitemap, entities, vulnerabilities
@@ -49,7 +49,10 @@ ${C.bold('OPTIONS')}
   --timeout <ms>     per-request timeout (default 15000)      --offline        no network (meta works offline)
   --sites a,b        user: restrict to these site names       --limit <n>      user: first N sites / geo: POI limit
   --no-github        user: skip GitHub API enrichment         --no-gravatar    email: skip Gravatar
-  --no-accounts      email: skip account-existence & breach checks (HIBP_API_KEY env enables HIBP)
+  --no-accounts      email: skip all account-existence & breach checks (HIBP_API_KEY env enables HIBP)
+  --no-sites         email: skip the multi-site catalog, keep core accounts + breaches
+  --only-sites a,b   email: run only these site keys (e.g. facebook,instagram,snapchat,tiktok,pornhub)
+  --site-timeout <ms> email: per-site timeout for the catalog (default 12000)
   --no-ct            domain: skip crt.sh                      --no-pois        geo: skip Overpass POIs
   --near <m>         geo: POI radius (default 150)            --time <iso>     geo: UTC timestamp for solar analysis
   --height <m>       geo: object height for shadow (1.75)     --ports 22,80,443  ip: explicit TCP connect scan
@@ -70,7 +73,13 @@ function optsFor(module, flags, positional) {
   if (flags.concurrency) opts.concurrency = Number(flags.concurrency);
   if (flags.timeout) opts.timeout = Number(flags.timeout);
   if (module === 'user') opts.github = !flags['no-github'];
-  if (module === 'email') { opts.gravatar = !flags['no-gravatar']; if (flags['no-accounts']) opts.accounts = false; }
+  if (module === 'email') {
+    opts.gravatar = !flags['no-gravatar'];
+    if (flags['no-accounts']) opts.accounts = false;
+    if (flags['no-sites']) opts.sites = false;
+    if (flags['only-sites']) opts.onlySites = String(flags['only-sites']).split(',').map((s) => s.trim()).filter(Boolean);
+    if (flags['site-timeout']) opts.siteTimeout = Number(flags['site-timeout']);
+  }
   if (module === 'domain') opts.ct = !flags['no-ct'];
   if (module === 'ip' && flags.ports) opts.ports = String(flags.ports).split(',').map((x) => Number(x.trim())).filter((n) => Number.isInteger(n) && n > 0 && n < 65536);
   if (module === 'geo') {
@@ -156,12 +165,29 @@ function printHuman(out) {
     rows.push(['Mail server IPs', (d.mxHosts || []).map((m) => `${m.host} → ${[...(m.a || []), ...(m.aaaa || [])].join(', ') || 'no A/AAAA'}`).join(' · ') || 'none']);
     console.log(table(rows.map(([k, v]) => [C.bold(k), v])));
     if (d.accounts) {
-      const arows = d.accounts.accounts.map((a) => {
-        const st = a.status === 'registered' ? C.green('✓ REGISTERED') : a.status === 'not-registered' ? C.dim('- not found') : a.status === 'skipped' ? C.dim('skipped') : C.yellow('? ' + a.status);
-        return [a.service, st, truncate(a.detail || '', 90)];
-      });
-      console.log(`\n  ${C.bold('ACCOUNTS')} ${C.dim('(existence checks - no login attempted)')}`);
-      console.log(table(arows, [C.bold('Service'), C.bold('Status'), C.bold('Detail')]));
+      const accs = d.accounts.accounts.filter((a) => a.status !== 'skipped');
+      const reg = accs.filter((a) => a.status === 'registered');
+      const absent = accs.filter((a) => a.status === 'not-registered');
+      const unk = accs.filter((a) => a.status === 'unknown' || a.status === 'error');
+      const short = (a) => String(a.service || a.key).split(' (')[0];
+      console.log(`\n  ${C.bold('ACCOUNTS')} ${C.dim(`(existence checks - no login attempted) · ${reg.length} registered · ${absent.length} not found · ${unk.length} inconclusive · catalog ${d.accounts.catalogSize || accs.length}`)}`);
+      if (reg.length) {
+        console.log(table(reg.map((a) => [C.green('✓ ' + short(a)), a.categoryLabel || a.category || 'other', truncate(a.detail || '', 80)]), [C.bold('Registered on'), C.bold('Category'), C.bold('Detail')]));
+      } else {
+        console.log(`  ${C.dim('No registered accounts found across the sites checked.')}`);
+      }
+      if (absent.length) {
+        const groups = new Map();
+        for (const a of absent) {
+          const cat = a.categoryLabel || a.category || 'Other';
+          if (!groups.has(cat)) groups.set(cat, []);
+          groups.get(cat).push(short(a));
+        }
+        console.log(`\n  ${C.dim('Not found on: ' + [...groups].map(([cat, names]) => `${cat}: ${names.join(', ')}`).join(' · '))}`);
+      }
+      if (unk.length) {
+        console.log(table(unk.map((a) => [C.yellow('? ' + short(a)), a.categoryLabel || a.category || 'other', truncate(a.detail || '', 90)]), [C.bold('Inconclusive'), C.bold('Category'), C.bold('Why (retry from a residential IP when blocked)')]));
+      }
     }
     if (d.accounts && d.accounts.breaches.length) {
       console.log(`\n  ${C.bold('BREACH EXPOSURE')} ${C.dim('(sites where this email appeared in a data leak)')}`);

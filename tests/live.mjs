@@ -54,12 +54,17 @@ await step('email recon — torvalds@linux-foundation.org', async () => {
   check('email node + domain node + pivots', r.nodes.some((n) => n.type === 'email') && r.nodes.some((n) => n.type === 'domain' && n.value === 'linux-foundation.org') && r.pivots.some((p) => /user /.test(p.cmd)));
   check('mail-server IPs come from MX hosts, not the apex web A record', Array.isArray(r.data.mxHosts) && r.data.mxHosts.length >= 1 && r.data.mxHosts.some((m) => m.a.length > 0) && r.nodes.some((n) => n.type === 'ip' && n.props.role === 'mx' && n.props.mxHost) && !r.nodes.some((n) => n.type === 'ip' && n.props.resolvedFrom === 'linux-foundation.org'), JSON.stringify(r.data.mxHosts || []).slice(0, 200));
   check('account checks ran (Spotify + GitHub commit authorship + Gravatar)', r.data.accounts && r.data.accounts.accounts.find((a) => a.key === 'spotify')?.status === 'registered' && r.data.accounts.accounts.find((a) => a.key === 'github')?.status === 'registered' && r.data.accounts.accounts.find((a) => a.key === 'gravatar')?.status === 'registered', JSON.stringify((r.data.accounts?.accounts || []).map((a) => [a.key, a.status])));
+  const accs = r.data.accounts.accounts || [];
+  const accByKey = (k) => accs.find((a) => a.key === k);
+  check('multi-site account catalog ran (100+ validators incl. mandatory socials + adult)', r.data.accounts.catalogSize >= 105 && r.data.accounts.stats.servicesChecked >= 105 && ['instagram', 'facebook', 'snapchat', 'tiktok'].every((k) => accByKey(k) && ['registered', 'not-registered', 'unknown'].includes(accByKey(k).status)) && accs.filter((a) => a.category === 'adult').length >= 6 && accs.every((a) => a.category && a.categoryLabel), JSON.stringify({ checked: r.data.accounts.stats.servicesChecked, catalog: r.data.accounts.catalogSize, cats: r.data.accounts.stats.categoryCounts }));
+  const definitive = accs.filter((a) => a.status === 'registered' || a.status === 'not-registered').length;
+  check('multi-site checks return definitive verdicts for most sites', definitive >= 40 && accs.filter((a) => a.status === 'error').length <= 3, `definitive=${definitive} unknown=${r.data.accounts.stats.unknown} errors=${r.data.accounts.stats.errors}`);
   check('breach exposure listed with nodes + findings', r.data.accounts.breaches.length > 0 && r.nodes.some((n) => n.type === 'breach') && r.nodes.some((n) => n.type === 'account' && n.props.from === 'email-enumeration') && r.findings.some((f) => /breach source/i.test(f.title)), `${r.data.accounts.breaches.length} breach sources`);
   check('infostealer index checked (Hudson Rock)', typeof r.data.accounts.infostealer?.ok === 'boolean' && typeof r.data.accounts.infostealer.records === 'number' && r.findings.some((f) => /infostealer/i.test(f.title)), JSON.stringify({ ok: r.data.accounts.infostealer?.ok, records: r.data.accounts.infostealer?.records }));
 });
 
 await step('email recon — disposable / NXDOMAIN handling', async () => {
-  const r = await runEmail('nobody@this-domain-should-not-exist-panoptes.invalid', { gravatar: false });
+  const r = await runEmail('nobody@this-domain-should-not-exist-panoptes.invalid', { gravatar: false, sites: false });
   check('NXDOMAIN flagged, no crash', r.findings.some((f) => /NXDOMAIN|no MX|does not resolve/i.test(f.title + ' ' + f.detail)) || r.data.dns.exists === false);
 });
 

@@ -1,4 +1,5 @@
 import { httpGet, httpJson, httpPostJson } from './http.mjs';
+import { checkAccountSites, ACCOUNT_CATEGORIES, ACCOUNT_SITE_COUNT } from './account-sites.mjs';
 
 /**
  * Email → account exposure checks.
@@ -6,8 +7,10 @@ import { httpGet, httpJson, httpPostJson } from './http.mjs';
  * No external tool can see someone's actual login sessions. What CAN be established
  * passively (without sending mail, guessing passwords or touching login forms) is:
  *   1. whether an email is REGISTERED on services that expose an unambiguous
- *      account-existence endpoint (Spotify signup validator, Firefox Accounts,
- *      GitHub commit authorship, Gravatar);
+ *      account-existence endpoint — a 105-site catalog across social media
+ *      (Instagram, Facebook, Snapchat, TikTok, …), adult sites, developer/tech,
+ *      shopping, travel and more (see account-sites.mjs), plus Spotify signup
+ *      validator, Firefox Accounts, GitHub commit authorship and Gravatar;
  *   2. which BREACH indexes contain the address (XposedOrNot, LeakCheck public,
  *      and the official Have I Been Pwned API when HIBP_API_KEY is set).
  *
@@ -25,12 +28,12 @@ export const ACCOUNT_ENDPOINTS = {
   hudsonrock: (email) => `https://cavalier.hudsonrock.com/api/json/v2/osint-tools/search-by-email?email=${encodeURIComponent(email)}`,
 };
 
-/** Service metadata used for node / finding labels. */
+/** Service metadata used for node / finding labels (core services with bespoke logic). */
 export const ACCOUNT_SERVICES = [
-  { key: 'spotify', service: 'Spotify', domain: 'spotify.com', url: 'https://www.spotify.com/', kind: 'account', confidence: 0.85 },
-  { key: 'firefox', service: 'Mozilla Firefox Accounts', domain: 'accounts.firefox.com', url: 'https://accounts.firefox.com/', kind: 'account', confidence: 0.85 },
-  { key: 'github', service: 'GitHub (commit authorship)', domain: 'github.com', url: 'https://github.com/', kind: 'account', confidence: 0.9 },
-  { key: 'gravatar', service: 'Gravatar / WordPress.com', domain: 'gravatar.com', url: 'https://gravatar.com/', kind: 'account', confidence: 0.95 },
+  { key: 'spotify', service: 'Spotify', domain: 'spotify.com', url: 'https://www.spotify.com/', kind: 'account', confidence: 0.85, category: 'music', categoryLabel: ACCOUNT_CATEGORIES.music },
+  { key: 'firefox', service: 'Mozilla Firefox Accounts', domain: 'accounts.firefox.com', url: 'https://accounts.firefox.com/', kind: 'account', confidence: 0.85, category: 'software', categoryLabel: ACCOUNT_CATEGORIES.software },
+  { key: 'github', service: 'GitHub (commit authorship)', domain: 'github.com', url: 'https://github.com/', kind: 'account', confidence: 0.9, category: 'dev', categoryLabel: ACCOUNT_CATEGORIES.dev },
+  { key: 'gravatar', service: 'Gravatar / WordPress.com', domain: 'gravatar.com', url: 'https://gravatar.com/', kind: 'account', confidence: 0.95, category: 'other', categoryLabel: ACCOUNT_CATEGORIES.other },
 ];
 
 /** Known breach names → domain (lets the graph link a breach back to the service). */
@@ -221,10 +224,19 @@ export async function checkAccounts(email, opts = {}) {
       return { key: 'hudsonrock', ...parseHudsonRock(res) };
     }),
   };
-  const done = await Promise.all(Object.values(jobs));
+  // Multi-site account existence catalog (social, adult, developer, shopping, …), ~100 public validators.
+  const sitesEnabled = opts.sites !== false;
+  const siteJob = sitesEnabled
+    ? checkAccountSites(addr, {
+      skip: [...(opts.skip || []), ...(opts.skipSites || [])],
+      only: opts.onlySites, siteDefs: opts.siteDefs, fetchImpl: opts.fetchImpl,
+      timeout: opts.siteTimeout, concurrency: opts.siteConcurrency,
+    }).catch(() => [])
+    : Promise.resolve([]);
+  const [done, siteAccounts] = await Promise.all([Promise.all(Object.values(jobs)), siteJob]);
   const byKey = Object.fromEntries(done.map((r) => [r.key, r]));
 
-  const accounts = [];
+  const accounts = [...(siteAccounts || [])];
   for (const svc of ACCOUNT_SERVICES) {
     if (svc.key === 'gravatar') {
       const g = opts.gravatar;
@@ -256,18 +268,29 @@ export async function checkAccounts(email, opts = {}) {
   };
 
   const found = accounts.filter((a) => a.status === 'registered' && a.key !== 'gravatar');
+  const shortName = (a) => String(a.service || a.key).split(' (')[0];
   const breachPart = breaches.length ? `${breaches.length} breach source${breaches.length === 1 ? '' : 's'}` : 'no breach hits';
-  const acctPart = found.length ? `accounts: ${found.map((a) => a.service.split(' ')[0]).join(', ')}` : 'no extra accounts';
+  const acctPart = found.length
+    ? `${found.length} account${found.length === 1 ? '' : 's'}: ${found.slice(0, 8).map(shortName).join(', ')}${found.length > 8 ? ` … (+${found.length - 8})` : ''}`
+    : `no accounts across ${accounts.filter((a) => a.key !== 'gravatar' && a.status !== 'skipped').length} checks`;
   const grav = accounts.find((a) => a.key === 'gravatar');
   const stealerPart = infostealer.records ? ` · infostealer logs: ${infostealer.records}` : '';
+  const categoryCounts = {};
+  for (const a of accounts) {
+    if (a.key === 'gravatar' || a.status === 'skipped') continue;
+    categoryCounts[a.category || 'other'] = (categoryCounts[a.category || 'other'] || 0) + 1;
+  }
   return {
     email: addr, checkedAt: new Date().toISOString(), accounts, breaches,
     breachIndexes: indexStatus, infostealer,
+    categories: ACCOUNT_CATEGORIES, catalogSize: ACCOUNT_SITE_COUNT + ACCOUNT_SERVICES.length,
     stats: {
       servicesChecked: accounts.filter((a) => a.status !== 'skipped').length,
       registered: accounts.filter((a) => a.status === 'registered').length,
       notRegistered: accounts.filter((a) => a.status === 'not-registered').length,
       unknown: accounts.filter((a) => a.status === 'unknown' || a.status === 'error').length,
+      errors: accounts.filter((a) => a.status === 'error').length,
+      categoryCounts,
       breachSources: breaches.length,
       stealerRecords: infostealer.records,
     },
@@ -279,11 +302,14 @@ export async function checkAccounts(email, opts = {}) {
 export function accountsBrief(res) {
   if (!res) return '';
   const bits = [];
-  const found = res.accounts.filter((a) => a.status === 'registered');
-  if (found.length) bits.push(`on ${found.map((a) => (a.key === 'gravatar' ? 'Gravatar' : a.service.split(' (')[0])).join(', ')}`);
-  const checks = res.accounts.filter((a) => a.key !== 'gravatar' && a.status === 'not-registered').map((a) => a.service.split(' (')[0]);
-  if (checks.length) bits.push(`not on ${checks.join(', ')}`);
-  if (res.breaches.length) bits.push(`${res.breaches.length} breach site${res.breaches.length === 1 ? '' : 's'}`);
+  const name = (a) => String(a.service || a.key).split(' (')[0];
+  const found = res.accounts.filter((a) => a.status === 'registered' && a.key !== 'gravatar');
+  if (found.length) bits.push(`on ${found.slice(0, 8).map(name).join(', ')}${found.length > 8 ? ` (+${found.length - 8})` : ''}`);
+  const checks = res.accounts.filter((a) => a.key !== 'gravatar' && a.status === 'not-registered').map(name);
+  if (checks.length) bits.push(`not on ${checks.slice(0, 6).join(', ')}${checks.length > 6 ? ` (+${checks.length - 6})` : ''}`);
+  const unknown = res.accounts.filter((a) => a.key !== 'gravatar' && (a.status === 'unknown' || a.status === 'error'));
+  if (unknown.length) bits.push(`${unknown.length} inconclusive`);
+  if (res.breaches?.length) bits.push(`${res.breaches.length} breach site${res.breaches.length === 1 ? '' : 's'}`);
   if (res.infostealer?.records) bits.push(`infostealer logs ${res.infostealer.records}`);
   return bits.join(' · ');
 }

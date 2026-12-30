@@ -3,8 +3,8 @@
   "version": 1,
   "id": "torvalds-email",
   "title": "EMAIL · torvalds@linux-foundation.org",
-  "createdAt": "2026-12-30T16:23:41.548Z",
-  "updatedAt": "2026-12-30T16:23:41.551Z",
+  "createdAt": "2026-12-30T17:27:28.930Z",
+  "updatedAt": "2026-12-30T17:27:28.935Z",
   "queryId": "email:torvalds@linux-foundation.org",
   "nodes": [
     {
@@ -28,11 +28,11 @@
           },
           {
             "priority": 5,
-            "host": "alt2.aspmx.l.google.com"
+            "host": "alt1.aspmx.l.google.com"
           },
           {
             "priority": 5,
-            "host": "alt1.aspmx.l.google.com"
+            "host": "alt2.aspmx.l.google.com"
           },
           {
             "priority": 10,
@@ -69,7 +69,7 @@
         "email"
       ],
       "confidence": 1,
-      "firstSeen": "2026-12-30T16:23:41.548Z",
+      "firstSeen": "2026-12-30T17:27:28.931Z",
       "labelExplicit": true
     },
     {
@@ -84,7 +84,7 @@
         "email"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T16:23:41.548Z"
+      "firstSeen": "2026-12-30T17:27:28.931Z"
     },
     {
       "id": "domain:linux-foundation.org",
@@ -99,11 +99,11 @@
           },
           {
             "priority": 5,
-            "host": "alt2.aspmx.l.google.com"
+            "host": "alt1.aspmx.l.google.com"
           },
           {
             "priority": 5,
-            "host": "alt1.aspmx.l.google.com"
+            "host": "alt2.aspmx.l.google.com"
           },
           {
             "priority": 10,
@@ -115,10 +115,10 @@
           }
         ],
         "ns": [
-          "ns2.dnsimple-edge.net",
-          "ns4.dnsimple-edge.org",
           "ns3.dnsimple-edge.io",
-          "ns1.dnsimple-edge.com"
+          "ns1.dnsimple-edge.com",
+          "ns2.dnsimple-edge.net",
+          "ns4.dnsimple-edge.org"
         ],
         "a": [
           "3.131.150.69"
@@ -140,7 +140,7 @@
         "email"
       ],
       "confidence": 1,
-      "firstSeen": "2026-12-30T16:23:41.549Z",
+      "firstSeen": "2026-12-30T17:27:28.932Z",
       "labelExplicit": true
     },
     {
@@ -156,23 +156,7 @@
         "email"
       ],
       "confidence": 0.9,
-      "firstSeen": "2026-12-30T16:23:41.549Z",
-      "labelExplicit": true
-    },
-    {
-      "id": "domain:alt2.aspmx.l.google.com",
-      "type": "domain",
-      "value": "alt2.aspmx.l.google.com",
-      "label": "alt2.aspmx.l.google.com",
-      "props": {
-        "role": "MX",
-        "priority": 5
-      },
-      "sources": [
-        "email"
-      ],
-      "confidence": 0.9,
-      "firstSeen": "2026-12-30T16:23:41.549Z",
+      "firstSeen": "2026-12-30T17:27:28.932Z",
       "labelExplicit": true
     },
     {
@@ -188,7 +172,23 @@
         "email"
       ],
       "confidence": 0.9,
-      "firstSeen": "2026-12-30T16:23:41.549Z",
+      "firstSeen": "2026-12-30T17:27:28.933Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "domain:alt2.aspmx.l.google.com",
+      "type": "domain",
+      "value": "alt2.aspmx.l.google.com",
+      "label": "alt2.aspmx.l.google.com",
+      "props": {
+        "role": "MX",
+        "priority": 5
+      },
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.9,
+      "firstSeen": "2026-12-30T17:27:28.933Z",
       "labelExplicit": true
     },
     {
@@ -204,7 +204,7 @@
         "email"
       ],
       "confidence": 0.9,
-      "firstSeen": "2026-12-30T16:23:41.549Z",
+      "firstSeen": "2026-12-30T17:27:28.933Z",
       "labelExplicit": true
     },
     {
@@ -220,14 +220,14 @@
         "email"
       ],
       "confidence": 0.9,
-      "firstSeen": "2026-12-30T16:23:41.549Z",
+      "firstSeen": "2026-12-30T17:27:28.933Z",
       "labelExplicit": true
     },
     {
-      "id": "ip:172.253.62.27",
+      "id": "ip:142.251.179.26",
       "type": "ip",
-      "value": "172.253.62.27",
-      "label": "172.253.62.27 · aspmx.l.google.com",
+      "value": "142.251.179.26",
+      "label": "142.251.179.26 · aspmx.l.google.com",
       "props": {
         "role": "mx",
         "mxHost": "aspmx.l.google.com",
@@ -238,14 +238,14 @@
         "email"
       ],
       "confidence": 0.95,
-      "firstSeen": "2026-12-30T16:23:41.550Z",
+      "firstSeen": "2026-12-30T17:27:28.933Z",
       "labelExplicit": true
     },
     {
-      "id": "ip:2607:f8b0:4004:c23::1a",
+      "id": "ip:2607:f8b0:4004:c09::1b",
       "type": "ip",
-      "value": "2607:f8b0:4004:c23::1a",
-      "label": "2607:f8b0:4004:c23::1a · aspmx.l.google.com",
+      "value": "2607:f8b0:4004:c09::1b",
+      "label": "2607:f8b0:4004:c09::1b · aspmx.l.google.com",
       "props": {
         "role": "mx",
         "mxHost": "aspmx.l.google.com",
@@ -256,43 +256,7 @@
         "email"
       ],
       "confidence": 0.95,
-      "firstSeen": "2026-12-30T16:23:41.550Z",
-      "labelExplicit": true
-    },
-    {
-      "id": "ip:172.253.116.27",
-      "type": "ip",
-      "value": "172.253.116.27",
-      "label": "172.253.116.27 · alt2.aspmx.l.google.com",
-      "props": {
-        "role": "mx",
-        "mxHost": "alt2.aspmx.l.google.com",
-        "mxPriority": 5,
-        "record": "A"
-      },
-      "sources": [
-        "email"
-      ],
-      "confidence": 0.95,
-      "firstSeen": "2026-12-30T16:23:41.550Z",
-      "labelExplicit": true
-    },
-    {
-      "id": "ip:2a00:1450:400b:c02::1a",
-      "type": "ip",
-      "value": "2a00:1450:400b:c02::1a",
-      "label": "2a00:1450:400b:c02::1a · alt2.aspmx.l.google.com",
-      "props": {
-        "role": "mx",
-        "mxHost": "alt2.aspmx.l.google.com",
-        "mxPriority": 5,
-        "record": "AAAA"
-      },
-      "sources": [
-        "email"
-      ],
-      "confidence": 0.95,
-      "firstSeen": "2026-12-30T16:23:41.550Z",
+      "firstSeen": "2026-12-30T17:27:28.933Z",
       "labelExplicit": true
     },
     {
@@ -310,7 +274,7 @@
         "email"
       ],
       "confidence": 0.95,
-      "firstSeen": "2026-12-30T16:23:41.550Z",
+      "firstSeen": "2026-12-30T17:27:28.933Z",
       "labelExplicit": true
     },
     {
@@ -328,8 +292,310 @@
         "email"
       ],
       "confidence": 0.95,
-      "firstSeen": "2026-12-30T16:23:41.550Z",
+      "firstSeen": "2026-12-30T17:27:28.933Z",
       "labelExplicit": true
+    },
+    {
+      "id": "ip:172.253.116.27",
+      "type": "ip",
+      "value": "172.253.116.27",
+      "label": "172.253.116.27 · alt2.aspmx.l.google.com",
+      "props": {
+        "role": "mx",
+        "mxHost": "alt2.aspmx.l.google.com",
+        "mxPriority": 5,
+        "record": "A"
+      },
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.95,
+      "firstSeen": "2026-12-30T17:27:28.933Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "ip:2a00:1450:400b:c02::1b",
+      "type": "ip",
+      "value": "2a00:1450:400b:c02::1b",
+      "label": "2a00:1450:400b:c02::1b · alt2.aspmx.l.google.com",
+      "props": {
+        "role": "mx",
+        "mxHost": "alt2.aspmx.l.google.com",
+        "mxPriority": 5,
+        "record": "AAAA"
+      },
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.95,
+      "firstSeen": "2026-12-30T17:27:28.933Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "account:facebook:torvalds@linux-foundation.org",
+      "type": "account",
+      "value": "facebook:torvalds@linux-foundation.org",
+      "label": "Facebook:torvalds@linux-foundation.org",
+      "props": {
+        "service": "Facebook",
+        "domain": "facebook.com",
+        "url": "https://www.facebook.com/",
+        "status": "registered",
+        "detail": "Facebook recovery lookup found an account for this email",
+        "category": "social",
+        "categoryLabel": "Social media",
+        "profiles": [],
+        "repos": [],
+        "from": "email-enumeration"
+      },
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.88,
+      "firstSeen": "2026-12-30T17:27:28.933Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "domain:facebook.com",
+      "type": "domain",
+      "value": "facebook.com",
+      "label": "facebook.com",
+      "props": {
+        "role": "account-service"
+      },
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.85,
+      "firstSeen": "2026-12-30T17:27:28.933Z"
+    },
+    {
+      "id": "account:dropbox:torvalds@linux-foundation.org",
+      "type": "account",
+      "value": "dropbox:torvalds@linux-foundation.org",
+      "label": "Dropbox:torvalds@linux-foundation.org",
+      "props": {
+        "service": "Dropbox",
+        "domain": "dropbox.com",
+        "url": "https://www.dropbox.com/",
+        "status": "registered",
+        "detail": "Dropbox reports this email is registered (account)",
+        "category": "software",
+        "categoryLabel": "Software & cloud",
+        "profiles": [],
+        "repos": [],
+        "from": "email-enumeration"
+      },
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.85,
+      "firstSeen": "2026-12-30T17:27:28.933Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "domain:dropbox.com",
+      "type": "domain",
+      "value": "dropbox.com",
+      "label": "dropbox.com",
+      "props": {
+        "role": "account-service"
+      },
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.85,
+      "firstSeen": "2026-12-30T17:27:28.933Z"
+    },
+    {
+      "id": "account:wordpress.com:torvalds@linux-foundation.org",
+      "type": "account",
+      "value": "wordpress.com:torvalds@linux-foundation.org",
+      "label": "WordPress.com:torvalds@linux-foundation.org",
+      "props": {
+        "service": "WordPress.com",
+        "domain": "wordpress.com",
+        "url": "https://wordpress.com/",
+        "status": "registered",
+        "detail": "WordPress.com reports an account for this email",
+        "category": "software",
+        "categoryLabel": "Software & cloud",
+        "profiles": [],
+        "repos": [],
+        "from": "email-enumeration"
+      },
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T17:27:28.933Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "domain:wordpress.com",
+      "type": "domain",
+      "value": "wordpress.com",
+      "label": "wordpress.com",
+      "props": {
+        "role": "account-service"
+      },
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.85,
+      "firstSeen": "2026-12-30T17:27:28.933Z"
+    },
+    {
+      "id": "account:devrant:torvalds@linux-foundation.org",
+      "type": "account",
+      "value": "devrant:torvalds@linux-foundation.org",
+      "label": "DevRant:torvalds@linux-foundation.org",
+      "props": {
+        "service": "DevRant",
+        "domain": "devrant.com",
+        "url": "https://devrant.com/",
+        "status": "registered",
+        "detail": "DevRant reports this email is already registered",
+        "category": "dev",
+        "categoryLabel": "Developer & tech",
+        "profiles": [],
+        "repos": [],
+        "from": "email-enumeration"
+      },
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T17:27:28.933Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "domain:devrant.com",
+      "type": "domain",
+      "value": "devrant.com",
+      "label": "devrant.com",
+      "props": {
+        "role": "account-service"
+      },
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.85,
+      "firstSeen": "2026-12-30T17:27:28.933Z"
+    },
+    {
+      "id": "account:chess.com:torvalds@linux-foundation.org",
+      "type": "account",
+      "value": "chess.com:torvalds@linux-foundation.org",
+      "label": "Chess.com:torvalds@linux-foundation.org",
+      "props": {
+        "service": "Chess.com",
+        "domain": "chess.com",
+        "url": "https://www.chess.com/",
+        "status": "registered",
+        "detail": "Chess.com reports this email is already in use",
+        "category": "gaming",
+        "categoryLabel": "Gaming",
+        "profiles": [],
+        "repos": [],
+        "from": "email-enumeration"
+      },
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.85,
+      "firstSeen": "2026-12-30T17:27:28.933Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "domain:chess.com",
+      "type": "domain",
+      "value": "chess.com",
+      "label": "chess.com",
+      "props": {
+        "role": "breached-service"
+      },
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.85,
+      "firstSeen": "2026-12-30T17:27:28.933Z"
+    },
+    {
+      "id": "account:espn:torvalds@linux-foundation.org",
+      "type": "account",
+      "value": "espn:torvalds@linux-foundation.org",
+      "label": "ESPN:torvalds@linux-foundation.org",
+      "props": {
+        "service": "ESPN",
+        "domain": "espn.com",
+        "url": "https://www.espn.com/",
+        "status": "registered",
+        "detail": "ESPN reports an existing account for this email",
+        "category": "sport",
+        "categoryLabel": "Sport & fitness",
+        "profiles": [],
+        "repos": [],
+        "from": "email-enumeration"
+      },
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.85,
+      "firstSeen": "2026-12-30T17:27:28.933Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "domain:espn.com",
+      "type": "domain",
+      "value": "espn.com",
+      "label": "espn.com",
+      "props": {
+        "role": "account-service"
+      },
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.85,
+      "firstSeen": "2026-12-30T17:27:28.933Z"
+    },
+    {
+      "id": "account:vrbo:torvalds@linux-foundation.org",
+      "type": "account",
+      "value": "vrbo:torvalds@linux-foundation.org",
+      "label": "Vrbo:torvalds@linux-foundation.org",
+      "props": {
+        "service": "Vrbo",
+        "domain": "vrbo.com",
+        "url": "https://www.vrbo.com/",
+        "status": "registered",
+        "detail": "Vrbo reports an account for this email",
+        "category": "travel",
+        "categoryLabel": "Travel",
+        "profiles": [],
+        "repos": [],
+        "from": "email-enumeration"
+      },
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.8,
+      "firstSeen": "2026-12-30T17:27:28.933Z",
+      "labelExplicit": true
+    },
+    {
+      "id": "domain:vrbo.com",
+      "type": "domain",
+      "value": "vrbo.com",
+      "label": "vrbo.com",
+      "props": {
+        "role": "account-service"
+      },
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.85,
+      "firstSeen": "2026-12-30T17:27:28.933Z"
     },
     {
       "id": "account:spotify:torvalds@linux-foundation.org",
@@ -342,6 +608,8 @@
         "url": "https://www.spotify.com/",
         "status": "registered",
         "detail": "That email is already registered to an account.",
+        "category": "music",
+        "categoryLabel": "Music",
         "profiles": [],
         "repos": [],
         "from": "email-enumeration"
@@ -350,7 +618,7 @@
         "email"
       ],
       "confidence": 0.85,
-      "firstSeen": "2026-12-30T16:23:41.550Z",
+      "firstSeen": "2026-12-30T17:27:28.933Z",
       "labelExplicit": true
     },
     {
@@ -365,7 +633,7 @@
         "email"
       ],
       "confidence": 0.85,
-      "firstSeen": "2026-12-30T16:23:41.550Z"
+      "firstSeen": "2026-12-30T17:27:28.933Z"
     },
     {
       "id": "account:github:torvalds",
@@ -378,6 +646,8 @@
         "url": "https://github.com/",
         "status": "registered",
         "detail": "Public commits authored with this email · GitHub user @torvalds · e.g. kernelorg-mirror/linux_kernel_git_djbw_ahci",
+        "category": "dev",
+        "categoryLabel": "Developer & tech",
         "profiles": [
           "torvalds"
         ],
@@ -390,7 +660,7 @@
         "email"
       ],
       "confidence": 0.9,
-      "firstSeen": "2026-12-30T16:23:41.550Z",
+      "firstSeen": "2026-12-30T17:27:28.933Z",
       "labelExplicit": true
     },
     {
@@ -405,7 +675,7 @@
         "email"
       ],
       "confidence": 0.85,
-      "firstSeen": "2026-12-30T16:23:41.550Z"
+      "firstSeen": "2026-12-30T17:27:28.933Z"
     },
     {
       "id": "breach:Chess.com",
@@ -433,22 +703,8 @@
         "email"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T16:23:41.550Z",
+      "firstSeen": "2026-12-30T17:27:28.933Z",
       "labelExplicit": true
-    },
-    {
-      "id": "domain:chess.com",
-      "type": "domain",
-      "value": "chess.com",
-      "label": "chess.com",
-      "props": {
-        "role": "breached-service"
-      },
-      "sources": [
-        "email"
-      ],
-      "confidence": 0.8,
-      "firstSeen": "2026-12-30T16:23:41.550Z"
     },
     {
       "id": "breach:Peopledatalabs.com",
@@ -476,7 +732,7 @@
         "email"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T16:23:41.550Z",
+      "firstSeen": "2026-12-30T17:27:28.933Z",
       "labelExplicit": true
     },
     {
@@ -491,7 +747,7 @@
         "email"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T16:23:41.550Z"
+      "firstSeen": "2026-12-30T17:27:28.933Z"
     },
     {
       "id": "breach:BlackMarketReloaded",
@@ -518,7 +774,7 @@
         "email"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T16:23:41.550Z",
+      "firstSeen": "2026-12-30T17:27:28.933Z",
       "labelExplicit": true
     },
     {
@@ -533,7 +789,7 @@
         "email"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T16:23:41.550Z"
+      "firstSeen": "2026-12-30T17:27:28.933Z"
     },
     {
       "id": "breach:LinkedIn.com",
@@ -561,7 +817,7 @@
         "email"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T16:23:41.550Z",
+      "firstSeen": "2026-12-30T17:27:28.933Z",
       "labelExplicit": true
     },
     {
@@ -576,7 +832,7 @@
         "email"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T16:23:41.550Z"
+      "firstSeen": "2026-12-30T17:27:28.933Z"
     },
     {
       "id": "breach:1.4BillionRecords",
@@ -593,7 +849,7 @@
         "email"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T16:23:41.550Z",
+      "firstSeen": "2026-12-30T17:27:28.933Z",
       "labelExplicit": true
     },
     {
@@ -611,7 +867,7 @@
         "email"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T16:23:41.550Z",
+      "firstSeen": "2026-12-30T17:27:28.933Z",
       "labelExplicit": true
     },
     {
@@ -630,7 +886,7 @@
         "email"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T16:23:41.550Z",
+      "firstSeen": "2026-12-30T17:27:28.933Z",
       "labelExplicit": true
     },
     {
@@ -645,7 +901,7 @@
         "email"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T16:23:41.550Z"
+      "firstSeen": "2026-12-30T17:27:28.933Z"
     },
     {
       "id": "breach:ExploitIN",
@@ -663,7 +919,7 @@
         "email"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T16:23:41.550Z",
+      "firstSeen": "2026-12-30T17:27:28.933Z",
       "labelExplicit": true
     },
     {
@@ -678,7 +934,7 @@
         "email"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T16:23:41.550Z"
+      "firstSeen": "2026-12-30T17:27:28.933Z"
     },
     {
       "id": "breach:AntiPublicCombo",
@@ -695,7 +951,7 @@
         "email"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T16:23:41.550Z",
+      "firstSeen": "2026-12-30T17:27:28.933Z",
       "labelExplicit": true
     },
     {
@@ -714,7 +970,7 @@
         "email"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T16:23:41.550Z",
+      "firstSeen": "2026-12-30T17:27:28.933Z",
       "labelExplicit": true
     },
     {
@@ -729,7 +985,7 @@
         "email"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T16:23:41.550Z"
+      "firstSeen": "2026-12-30T17:27:28.933Z"
     },
     {
       "id": "person:reallylinustorvalds",
@@ -746,7 +1002,7 @@
         "email"
       ],
       "confidence": 0.8,
-      "firstSeen": "2026-12-30T16:23:41.550Z",
+      "firstSeen": "2026-12-30T17:27:28.933Z",
       "labelExplicit": true
     }
   ],
@@ -785,9 +1041,9 @@
       "evidence": []
     },
     {
-      "key": "domain:linux-foundation.org|domain:alt2.aspmx.l.google.com|MX priority 5",
+      "key": "domain:linux-foundation.org|domain:alt1.aspmx.l.google.com|MX priority 5",
       "from": "domain:linux-foundation.org",
-      "to": "domain:alt2.aspmx.l.google.com",
+      "to": "domain:alt1.aspmx.l.google.com",
       "label": "MX priority 5",
       "sources": [
         "email"
@@ -796,9 +1052,9 @@
       "evidence": []
     },
     {
-      "key": "domain:linux-foundation.org|domain:alt1.aspmx.l.google.com|MX priority 5",
+      "key": "domain:linux-foundation.org|domain:alt2.aspmx.l.google.com|MX priority 5",
       "from": "domain:linux-foundation.org",
-      "to": "domain:alt1.aspmx.l.google.com",
+      "to": "domain:alt2.aspmx.l.google.com",
       "label": "MX priority 5",
       "sources": [
         "email"
@@ -829,9 +1085,9 @@
       "evidence": []
     },
     {
-      "key": "domain:aspmx.l.google.com|ip:172.253.62.27|MX host A address",
+      "key": "domain:aspmx.l.google.com|ip:142.251.179.26|MX host A address",
       "from": "domain:aspmx.l.google.com",
-      "to": "ip:172.253.62.27",
+      "to": "ip:142.251.179.26",
       "label": "MX host A address",
       "sources": [
         "email"
@@ -840,31 +1096,9 @@
       "evidence": []
     },
     {
-      "key": "domain:aspmx.l.google.com|ip:2607:f8b0:4004:c23::1a|MX host AAAA address",
+      "key": "domain:aspmx.l.google.com|ip:2607:f8b0:4004:c09::1b|MX host AAAA address",
       "from": "domain:aspmx.l.google.com",
-      "to": "ip:2607:f8b0:4004:c23::1a",
-      "label": "MX host AAAA address",
-      "sources": [
-        "email"
-      ],
-      "confidence": 0.95,
-      "evidence": []
-    },
-    {
-      "key": "domain:alt2.aspmx.l.google.com|ip:172.253.116.27|MX host A address",
-      "from": "domain:alt2.aspmx.l.google.com",
-      "to": "ip:172.253.116.27",
-      "label": "MX host A address",
-      "sources": [
-        "email"
-      ],
-      "confidence": 0.95,
-      "evidence": []
-    },
-    {
-      "key": "domain:alt2.aspmx.l.google.com|ip:2a00:1450:400b:c02::1a|MX host AAAA address",
-      "from": "domain:alt2.aspmx.l.google.com",
-      "to": "ip:2a00:1450:400b:c02::1a",
+      "to": "ip:2607:f8b0:4004:c09::1b",
       "label": "MX host AAAA address",
       "sources": [
         "email"
@@ -892,6 +1126,182 @@
         "email"
       ],
       "confidence": 0.95,
+      "evidence": []
+    },
+    {
+      "key": "domain:alt2.aspmx.l.google.com|ip:172.253.116.27|MX host A address",
+      "from": "domain:alt2.aspmx.l.google.com",
+      "to": "ip:172.253.116.27",
+      "label": "MX host A address",
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.95,
+      "evidence": []
+    },
+    {
+      "key": "domain:alt2.aspmx.l.google.com|ip:2a00:1450:400b:c02::1b|MX host AAAA address",
+      "from": "domain:alt2.aspmx.l.google.com",
+      "to": "ip:2a00:1450:400b:c02::1b",
+      "label": "MX host AAAA address",
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.95,
+      "evidence": []
+    },
+    {
+      "key": "email:torvalds@linux-foundation.org|account:facebook:torvalds@linux-foundation.org|registered on",
+      "from": "email:torvalds@linux-foundation.org",
+      "to": "account:facebook:torvalds@linux-foundation.org",
+      "label": "registered on",
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.88,
+      "evidence": []
+    },
+    {
+      "key": "account:facebook:torvalds@linux-foundation.org|domain:facebook.com|service domain",
+      "from": "account:facebook:torvalds@linux-foundation.org",
+      "to": "domain:facebook.com",
+      "label": "service domain",
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.85,
+      "evidence": []
+    },
+    {
+      "key": "email:torvalds@linux-foundation.org|account:dropbox:torvalds@linux-foundation.org|registered on",
+      "from": "email:torvalds@linux-foundation.org",
+      "to": "account:dropbox:torvalds@linux-foundation.org",
+      "label": "registered on",
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.85,
+      "evidence": []
+    },
+    {
+      "key": "account:dropbox:torvalds@linux-foundation.org|domain:dropbox.com|service domain",
+      "from": "account:dropbox:torvalds@linux-foundation.org",
+      "to": "domain:dropbox.com",
+      "label": "service domain",
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.85,
+      "evidence": []
+    },
+    {
+      "key": "email:torvalds@linux-foundation.org|account:wordpress.com:torvalds@linux-foundation.org|registered on",
+      "from": "email:torvalds@linux-foundation.org",
+      "to": "account:wordpress.com:torvalds@linux-foundation.org",
+      "label": "registered on",
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "account:wordpress.com:torvalds@linux-foundation.org|domain:wordpress.com|service domain",
+      "from": "account:wordpress.com:torvalds@linux-foundation.org",
+      "to": "domain:wordpress.com",
+      "label": "service domain",
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.85,
+      "evidence": []
+    },
+    {
+      "key": "email:torvalds@linux-foundation.org|account:devrant:torvalds@linux-foundation.org|registered on",
+      "from": "email:torvalds@linux-foundation.org",
+      "to": "account:devrant:torvalds@linux-foundation.org",
+      "label": "registered on",
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "account:devrant:torvalds@linux-foundation.org|domain:devrant.com|service domain",
+      "from": "account:devrant:torvalds@linux-foundation.org",
+      "to": "domain:devrant.com",
+      "label": "service domain",
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.85,
+      "evidence": []
+    },
+    {
+      "key": "email:torvalds@linux-foundation.org|account:chess.com:torvalds@linux-foundation.org|registered on",
+      "from": "email:torvalds@linux-foundation.org",
+      "to": "account:chess.com:torvalds@linux-foundation.org",
+      "label": "registered on",
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.85,
+      "evidence": []
+    },
+    {
+      "key": "account:chess.com:torvalds@linux-foundation.org|domain:chess.com|service domain",
+      "from": "account:chess.com:torvalds@linux-foundation.org",
+      "to": "domain:chess.com",
+      "label": "service domain",
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.85,
+      "evidence": []
+    },
+    {
+      "key": "email:torvalds@linux-foundation.org|account:espn:torvalds@linux-foundation.org|registered on",
+      "from": "email:torvalds@linux-foundation.org",
+      "to": "account:espn:torvalds@linux-foundation.org",
+      "label": "registered on",
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.85,
+      "evidence": []
+    },
+    {
+      "key": "account:espn:torvalds@linux-foundation.org|domain:espn.com|service domain",
+      "from": "account:espn:torvalds@linux-foundation.org",
+      "to": "domain:espn.com",
+      "label": "service domain",
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.85,
+      "evidence": []
+    },
+    {
+      "key": "email:torvalds@linux-foundation.org|account:vrbo:torvalds@linux-foundation.org|registered on",
+      "from": "email:torvalds@linux-foundation.org",
+      "to": "account:vrbo:torvalds@linux-foundation.org",
+      "label": "registered on",
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.8,
+      "evidence": []
+    },
+    {
+      "key": "account:vrbo:torvalds@linux-foundation.org|domain:vrbo.com|service domain",
+      "from": "account:vrbo:torvalds@linux-foundation.org",
+      "to": "domain:vrbo.com",
+      "label": "service domain",
+      "sources": [
+        "email"
+      ],
+      "confidence": 0.85,
       "evidence": []
     },
     {
@@ -1145,7 +1555,7 @@
       "note": "Gravatar avatar exists for this email hash",
       "sha256": "de54dbf11eff47365f0a4cd8f738d405f3d93b68123b0ee05abc060e5fcce46f",
       "bytes": 8162,
-      "fetchedAt": "2026-12-30T16:23:41.549Z"
+      "fetchedAt": "2026-12-30T17:27:28.931Z"
     },
     {
       "id": "ev:df8444f39eee-2",
@@ -1154,25 +1564,25 @@
       "note": "Gravatar public profile JSON",
       "sha256": "df8444f39eeee6cc0939d147605f15ca4aaf5c013edcbd07896146ad4b948388",
       "bytes": 467,
-      "fetchedAt": "2026-12-30T16:23:41.549Z"
+      "fetchedAt": "2026-12-30T17:27:28.932Z"
     },
     {
-      "id": "ev:c336736fa3e6-3",
+      "id": "ev:02dac9694355-3",
       "tool": "email",
       "url": "accounts:torvalds@linux-foundation.org",
       "note": "Account-existence checks, breach-index and infostealer results (raw JSON)",
-      "sha256": "c336736fa3e6eb3ee0ae3c8b87c4ac865aa9a89769ed211f24609577d209c975",
-      "bytes": 3057,
-      "fetchedAt": "2026-12-30T16:23:41.549Z"
+      "sha256": "02dac9694355098b943d17c56dc280f5d3870112ab73dbbe6d4f44dbac7df037",
+      "bytes": 32027,
+      "fetchedAt": "2026-12-30T17:27:28.932Z"
     },
     {
-      "id": "ev:07a796889c38-4",
+      "id": "ev:65a01368e2b8-4",
       "tool": "email",
       "url": "dns:linux-foundation.org",
       "note": "DNS + SPF/DMARC/DKIM/DNSSEC snapshot + MX host addresses",
-      "sha256": "07a796889c38087e435a2f6795e425befc2cefba0dd62fbfe9410fc21311a4d9",
-      "bytes": 1614,
-      "fetchedAt": "2026-12-30T16:23:41.549Z"
+      "sha256": "65a01368e2b830747b0285b03b155eb0db863d87e060795d78ae46bd1c41dfc8",
+      "bytes": 1615,
+      "fetchedAt": "2026-12-30T17:27:28.932Z"
     }
   ],
   "findings": [
@@ -1192,22 +1602,29 @@
     },
     {
       "level": "info",
-      "title": "MX: aspmx.l.google.com, alt2.aspmx.l.google.com, alt1.aspmx.l.google.com, alt3.aspmx.l.google.com, alt4.aspmx.l.google.com",
-      "detail": "Mail exchangers accepting mail for this domain. Mail-server IPs: aspmx.l.google.com → 172.253.62.27, 2607:f8b0:4004:c23::1a · alt2.aspmx.l.google.com → 172.253.116.27, 2a00:1450:400b:c02::1a · alt1.aspmx.l.google.com → 192.178.234.27, 2800:3f0:4003:c14::1a",
+      "title": "MX: aspmx.l.google.com, alt1.aspmx.l.google.com, alt2.aspmx.l.google.com, alt3.aspmx.l.google.com, alt4.aspmx.l.google.com",
+      "detail": "Mail exchangers accepting mail for this domain. Mail-server IPs: aspmx.l.google.com → 142.251.179.26, 2607:f8b0:4004:c09::1b · alt1.aspmx.l.google.com → 192.178.234.27, 2800:3f0:4003:c14::1a · alt2.aspmx.l.google.com → 172.253.116.27, 2a00:1450:400b:c02::1b",
       "source": "email",
       "evidence": null
     },
     {
       "level": "low",
-      "title": "Email is registered on 2 service(s): Spotify, GitHub",
-      "detail": "Spotify: That email is already registered to an account. · GitHub (commit authorship): Public commits authored with this email · GitHub user @torvalds · e.g. kernelorg-mirror/linux_kernel_git_djbw_ahci · Existence checks only — no login was attempted.",
+      "title": "Email is registered on 9 of 109 checked services: Facebook, Dropbox, WordPress.com, DevRant, Chess.com, ESPN, Vrbo, Spotify, GitHub",
+      "detail": "Social media: Facebook · Software & cloud: Dropbox, WordPress.com · Developer & tech: DevRant, GitHub · Gaming: Chess.com · Sport & fitness: ESPN · Travel: Vrbo · Music: Spotify · Existence checks only — no login was attempted, no mail was sent.",
       "source": "email",
       "evidence": null
     },
     {
       "level": "info",
-      "title": "No account found on: Mozilla Firefox Accounts",
-      "detail": "Mozilla Firefox Accounts: Firefox Accounts reports no account",
+      "title": "No account found on 72 service(s)",
+      "detail": "Twitter / X: Twitter/X reports this email is available · Snapchat: Snapchat/Bitmoji lookup found no account for this email · Pinterest: Pinterest signup validator reports the email as available · Tumblr: Tumblr signup validator reports the email as available · Flickr: Flickr reports no account for this email · Disqus: Disqus signup lists field errors but not an email-in-use error · Myspace: Myspace reports this email is available · MeWe: MeWe reports the email is available · Plurk: Plurk reports no account for this email · Locket: Locket reports no account for this email · LoveNudge: LoveNudge reports no account for this email · Discord: Discord signup validator returned field errors without an email-in-use error · Pornhub: Pornhub reports this email is available · XVideos: XVideos reports this email is available · XNXX: XNXX reports this email is available · RedTube: RedTube reports this email is available · SuperPorn: SuperPorn reports this email is available · TheGay: TheGay reports this email is available · Adobe: Adobe reports no account for this email · Figma: Figma reports this email is available for sign-up · LastPass: LastPass reports this email is available · Neocities: Neocities reports this email is available · Atlassian: Atlassian reports no account for this email · Zoho: Zoho reports no account for this email · Wix: Wix reports no account for this email · Wondershare: Wondershare reports no account for this email · Moz: Moz reports this email is available · Insightly: Insightly reports this email is available · Hugging Face: Hugging Face reports this email is available · HackerRank: HackerRank reports this email is available · HackerOne: HackerOne reports validation errors but not an email-taken error · Hack The Box: Hack The Box reports this email is available · HackerEarth: HackerEarth reports the email is free (only the password was rejected) · Qiita: Qiita reports this email is available · RubyGems: RubyGems reports the email is free (other fields rejected) · XDA Developers: XDA Developers reports no account for this email · How-To Geek: How-To Geek reports no account for this email · CrazyGames: CrazyGames reports no account for this email · Medal.tv: Medal.tv reports no account for this email · Duolingo: Duolingo reports no account for this email · Coursera: Coursera reports no account for this email · ClassDojo: ClassDojo reports this email is available · Cake: Cake reports this email is available · ASL Bloom: ASL Bloom reports no account for this email · Annaabi: Annaabi reports this email is available · Deezer: Deezer reports this email is available · JioSaavn: JioSaavn reports this email is not registered · MyAnimeList: MyAnimeList reports this email is available · JustWatch: JustWatch reports no account for this email · Komoot: Komoot reports no account for this email · Sun NXT: Sun NXT reports no account for this email · Fox News: Fox News reports no account for this email · Times of India: Times of India reports no account for this email · Al Jazeera: Al Jazeera reports no account for this email · Flipboard: Flipboard reports this email is available · NBA: NBA reports no account for this email · MyFitnessPal: MyFitnessPal reports no account for this email · FitnessBlender: FitnessBlender reports this email is available · BeSoccer: BeSoccer reports the email is free (other fields rejected) · Eventbrite: Eventbrite reports no account for this email · … +12 more",
+      "source": "email",
+      "evidence": null
+    },
+    {
+      "level": "info",
+      "title": "Account check inconclusive (27)",
+      "detail": "Instagram: Instagram rate-limited the signup lookup from this connection (HTTP 429) — retry later or from a residential IP · TikTok: TikTok requires its signed browser SDK for this lookup and rate-limited it from this connection (error 7) — retry from a residential connection · Patreon: Patreon refused the check from this connection (HTTP 403) — retry from a residential IP · Strava: Strava serves a Next.js signup page without the CSRF token this check needs — cannot verify from this connection · Imgur: Imgur refused the check from this connection (HTTP 412) — retry from a residential IP · SoundCloud: SoundCloud refused the check from this connection (HTTP 403) — retry from a residential IP · Last.fm: Last.fm served a bot challenge on its signup page — retry from a residential connection · OkCupid: OkCupid refused the check from this connection (HTTP 403) — retry from a residential IP · e-kontakti.fi: e-kontakti.fi refused the check from this connection (HTTP 403) — retry from a residential IP · FapFolder: FapFolder refused the check from this connection (HTTP 403) — retry from a residential IP · FapRoulette: FapRoulette does not accept addresses at this mail provider · Microsoft account: Microsoft is throttling lookups from this connection — the answer cannot be trusted · Canva: Canva refused the check (HTTP 418) — its auth endpoint now expects a browser-generated request · Gumroad: Gumroad returned the signup page without an email verdict · Docker Hub: Docker Hub retired its public signup validator (HTTP 404) · Replit: Replit refused the check from this connection (HTTP 403) — retry from a residential IP · Codecademy: Codecademy refused the check from this connection (HTTP 503) — retry from a residential IP · Team Treehouse: Team Treehouse handles this organization domain separately and gave no personal-account verdict · Diigo: Diigo could not be reached (UND_ERR_CONNECT_TIMEOUT) · Mixcloud: Mixcloud refused the check from this connection (HTTP 403) — retry from a residential IP · Smule: Smule refused the check from this connection (HTTP 403) — retry from a residential IP · GirlsLife: GirlsLife could not be reached (UND_ERR_SOCKET) · The New York Times: NYTimes refused the check from this connection (HTTP 403) — retry from a residential IP · Rappi: Rappi refused the check from this connection (HTTP 429) — retry from a residential IP · Troc-Vélo: Troc-Vélo refused the check from this connection (HTTP 403) — retry from a residential IP · start.me: start.me refused the check from this connection (HTTP 403) — retry from a residential IP · Notion: Notion rejected the email-only lookup (UserValidationError) — it no longer answers unknown-account queries",
       "source": "email",
       "evidence": null
     },
@@ -1228,13 +1645,13 @@
   ],
   "runs": [
     {
-      "at": "2026-12-30T16:23:41.551Z",
+      "at": "2026-12-30T17:27:28.935Z",
       "module": "email",
       "selector": "torvalds@linux-foundation.org",
       "title": "Email recon · torvalds@linux-foundation.org",
-      "summary": "torvalds@linux-foundation.org · linux-foundation.org · MX aspmx.l.google.com, alt2.aspmx.l.google.com (+3) · mail IP 172.253.62.27 · on Spotify, GitHub, Gravatar · not on Mozilla Firefox Accounts · 10 breach sites · Gravatar yes · DMARC none",
-      "ms": 1463,
-      "nodesAdded": 34,
+      "summary": "torvalds@linux-foundation.org · linux-foundation.org · MX aspmx.l.google.com, alt1.aspmx.l.google.com (+3) · mail IP 142.251.179.26 · on Facebook, Dropbox, WordPress.com, DevRant, Chess.com, ESPN, Vrbo, Spotify (+1) · not on Twitter / X, Snapchat, Pinterest, Tumblr, Flickr, Disqus (+66) · 27 inconclusive · 10 breach sites · Gravatar yes · DMARC none",
+      "ms": 12283,
+      "nodesAdded": 47,
       "evidence": 4
     }
   ],
@@ -1270,14 +1687,14 @@
       "auto": true
     },
     {
-      "label": "Website teardown of alt2.aspmx.l.google.com",
-      "cmd": "panoptes web https://alt2.aspmx.l.google.com",
+      "label": "Website teardown of alt1.aspmx.l.google.com",
+      "cmd": "panoptes web https://alt1.aspmx.l.google.com",
       "why": "Fingerprint the site, scrape entities and trackers",
       "auto": true
     },
     {
-      "label": "Website teardown of alt1.aspmx.l.google.com",
-      "cmd": "panoptes web https://alt1.aspmx.l.google.com",
+      "label": "Website teardown of alt2.aspmx.l.google.com",
+      "cmd": "panoptes web https://alt2.aspmx.l.google.com",
       "why": "Fingerprint the site, scrape entities and trackers",
       "auto": true
     },
@@ -1294,26 +1711,14 @@
       "auto": true
     },
     {
-      "label": "Inspect IP 172.253.62.27",
-      "cmd": "panoptes ip 172.253.62.27",
+      "label": "Inspect IP 142.251.179.26",
+      "cmd": "panoptes ip 142.251.179.26",
       "why": "RDAP network ownership, reverse DNS and geolocation",
       "auto": true
     },
     {
-      "label": "Inspect IP 2607:f8b0:4004:c23::1a",
-      "cmd": "panoptes ip 2607:f8b0:4004:c23::1a",
-      "why": "RDAP network ownership, reverse DNS and geolocation",
-      "auto": true
-    },
-    {
-      "label": "Inspect IP 172.253.116.27",
-      "cmd": "panoptes ip 172.253.116.27",
-      "why": "RDAP network ownership, reverse DNS and geolocation",
-      "auto": true
-    },
-    {
-      "label": "Inspect IP 2a00:1450:400b:c02::1a",
-      "cmd": "panoptes ip 2a00:1450:400b:c02::1a",
+      "label": "Inspect IP 2607:f8b0:4004:c09::1b",
+      "cmd": "panoptes ip 2607:f8b0:4004:c09::1b",
       "why": "RDAP network ownership, reverse DNS and geolocation",
       "auto": true
     },
@@ -1330,8 +1735,20 @@
       "auto": true
     },
     {
-      "label": "Website teardown of spotify.com",
-      "cmd": "panoptes web https://spotify.com",
+      "label": "Inspect IP 172.253.116.27",
+      "cmd": "panoptes ip 172.253.116.27",
+      "why": "RDAP network ownership, reverse DNS and geolocation",
+      "auto": true
+    },
+    {
+      "label": "Inspect IP 2a00:1450:400b:c02::1b",
+      "cmd": "panoptes ip 2a00:1450:400b:c02::1b",
+      "why": "RDAP network ownership, reverse DNS and geolocation",
+      "auto": true
+    },
+    {
+      "label": "Website teardown of facebook.com",
+      "cmd": "panoptes web https://facebook.com",
       "why": "Fingerprint the site, scrape entities and trackers",
       "auto": true
     }

@@ -19,7 +19,7 @@ async function mxAddresses(mx) {
 const ACCOUNT_SHORT = { spotify: 'Spotify', firefox: 'Firefox', github: 'GitHub', gravatar: 'Gravatar' };
 function accountNodeValue(a, addr) {
   if (a.key === 'github' && a.profiles?.length) return `GitHub:${a.profiles[0]}`;
-  return `${ACCOUNT_SHORT[a.key] || a.service}:${addr}`;
+  return `${ACCOUNT_SHORT[a.key] || String(a.service || a.key).split(' (')[0]}:${addr}`;
 }
 
 /** Well-known consumer mailbox providers (for quick context). */
@@ -77,6 +77,9 @@ export async function runEmail(email, opts = {}) {
     opts.accounts === false ? Promise.resolve(null) : checkAccounts(addr, {
       gravatar: grav ? { exists: grav.exists, hash: grav.hash, profile: grav.profile } : null,
       endpoints: opts.accountEndpoints,
+      sites: opts.sites, siteDefs: opts.siteDefs, fetchImpl: opts.fetchImpl,
+      onlySites: opts.onlySites, skipSites: opts.skipSites, skip: opts.skip,
+      siteTimeout: opts.siteTimeout, siteConcurrency: opts.siteConcurrency,
     }),
   ]);
 
@@ -128,7 +131,7 @@ export async function runEmail(email, opts = {}) {
       const value = accountNodeValue(a, addr);
       nodes.push({
         type: 'account', value, label: value,
-        props: { service: a.service, domain: a.domain, url: a.url, status: a.status, detail: a.detail, profiles: a.profiles || [], repos: a.repos || [], from: 'email-enumeration' },
+        props: { service: a.service, domain: a.domain, url: a.url, status: a.status, detail: a.detail, category: a.category || 'other', categoryLabel: a.categoryLabel || null, profiles: a.profiles || [], repos: a.repos || [], from: 'email-enumeration' },
         confidence: a.confidence || 0.85,
       });
       links.push({ from: '@query', to: { type: 'account', value }, label: 'registered on', confidence: a.confidence || 0.85 });
@@ -194,12 +197,22 @@ export async function runEmail(email, opts = {}) {
     const registered = accounts.accounts.filter((a) => a.status === 'registered' && a.key !== 'gravatar');
     const absent = accounts.accounts.filter((a) => a.status === 'not-registered' && a.key !== 'gravatar');
     const unknown = accounts.accounts.filter((a) => (a.status === 'unknown' || a.status === 'error') && a.key !== 'gravatar');
+    const shortName = (a) => String(a.service || a.key).split(' (')[0];
+    const byCategory = {};
+    for (const a of registered) {
+      const cat = a.categoryLabel || a.category || 'Other';
+      if (!byCategory[cat]) byCategory[cat] = [];
+      byCategory[cat].push(shortName(a));
+    }
     if (registered.length) findings.push({
-      level: 'low', title: `Email is registered on ${registered.length} service(s): ${registered.map((a) => a.service.split(' (')[0]).join(', ')}`,
-      detail: registered.map((a) => `${a.service}: ${a.detail}`).join(' · ') + ' · Existence checks only — no login was attempted.',
+      level: 'low', title: `Email is registered on ${registered.length} of ${accounts.stats?.servicesChecked || accounts.accounts.length} checked services: ${registered.slice(0, 12).map(shortName).join(', ')}${registered.length > 12 ? ` … (+${registered.length - 12})` : ''}`,
+      detail: Object.entries(byCategory).map(([cat, names]) => `${cat}: ${names.join(', ')}`).join(' · ') + ' · Existence checks only — no login was attempted, no mail was sent.',
     });
-    if (absent.length) findings.push({ level: 'info', title: `No account found on: ${absent.map((a) => a.service.split(' (')[0]).join(', ')}`, detail: absent.map((a) => `${a.service}: ${a.detail}`).join(' · ') });
-    if (unknown.length) findings.push({ level: 'info', title: `Account check inconclusive (${unknown.length})`, detail: unknown.map((a) => `${a.service}: ${a.detail}`).join(' · ') });
+    if (absent.length) findings.push({
+      level: 'info', title: `No account found on ${absent.length} service(s)`,
+      detail: absent.slice(0, 60).map((a) => `${shortName(a)}: ${a.detail}`).join(' · ') + (absent.length > 60 ? ` · … +${absent.length - 60} more` : ''),
+    });
+    if (unknown.length) findings.push({ level: 'info', title: `Account check inconclusive (${unknown.length})`, detail: unknown.slice(0, 40).map((a) => `${shortName(a)}: ${a.detail}`).join(' · ') + (unknown.length > 40 ? ` · … +${unknown.length - 40} more` : '') });
     if (accounts.breaches.length) {
       const names = accounts.breaches.map((b) => `${b.name}${b.date ? ' (' + b.date + ')' : ''}`);
       findings.push({
@@ -247,7 +260,7 @@ export async function runEmail(email, opts = {}) {
     data: {
       email: addr, local, domain, provider, disposable, dns, security: sec,
       mxHosts: mxAddr,
-      accounts: accounts ? { email: accounts.email, checkedAt: accounts.checkedAt, accounts: accounts.accounts, breaches: accounts.breaches, breachIndexes: accounts.breachIndexes, infostealer: accounts.infostealer, stats: accounts.stats, summary: accounts.summary } : null,
+      accounts: accounts ? { email: accounts.email, checkedAt: accounts.checkedAt, accounts: accounts.accounts, breaches: accounts.breaches, breachIndexes: accounts.breachIndexes, infostealer: accounts.infostealer, stats: accounts.stats, summary: accounts.summary, categories: accounts.categories, catalogSize: accounts.catalogSize } : null,
       gravatar: grav ? { exists: grav.exists, hash: grav.hash, avatarUrl: grav.avatarUrl, profile: grav.profile } : null,
     },
     ms: Date.now() - started,
