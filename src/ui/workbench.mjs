@@ -86,7 +86,7 @@ main { position: relative; min-width: 0; }
       </div>
       <div class="row">
         <div><label for="attime">Time UTC (geo, optional)</label><input id="attime" placeholder="2025-06-21T14:00:00Z"></div>
-        <div><label for="exif">EXIF file (geo, optional)</label><input id="exif" placeholder="photo.jpg (local path)"></div>
+        <div><label for="exif">EXIF file (geo, optional)</label><input id="exif" placeholder="C:\path\to\photo.jpg"></div>
       </div>
       <button class="primary" id="run">▶ Run investigation</button>
       <div class="examples">
@@ -161,7 +161,7 @@ main { position: relative; min-width: 0; }
     var btn = $('run'); btn.disabled = true; setStatus('⏳ running ' + module + ' on ' + selector + ' … please wait (some public APIs take 5–20 s)');
     try {
       var res = await api('/api/run', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ module: module, selector: selector, options: opts, authorized: true }) });
-      setStatus('✓ ' + res.result.summary, 'ok');
+      setStatus('✓ ' + (res.summary || (res.result && res.result.summary) || 'done'), 'ok');
       await loadCases(); openCase(res.case);
       if (!$('selector').value) $('selector').value = '';
     } catch (e) { setStatus('✖ ' + e.message, 'err'); }

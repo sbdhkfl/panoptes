@@ -52,7 +52,7 @@ export function createWorkbenchServer({ dir = casesDir(), defaultModule = null }
         let selector = body.selector;
         const options = body.options && typeof body.options === 'object' ? body.options : {};
         if (!MODULES.includes(module)) return sendJson(res, 400, { ok: false, error: `unknown module (${MODULES.join(', ')})` });
-        if (module === 'meta') { if (!Array.isArray(options.files) || !options.files.length) return sendJson(res, 400, { ok: false, error: 'meta module requires options.files[]' }); selector = options.files[0]; for (const f of options.files) if (!path.isAbsolute(f)) return sendJson(res, 400, { ok: false, error: 'meta module requires absolute file paths' }); }
+        if (module === 'meta') { if (!Array.isArray(options.files) || !options.files.length) return sendJson(res, 400, { ok: false, error: 'meta module requires options.files[]' }); selector = options.files[0]; for (const f of options.files) if (!path.isAbsolute(f)) return sendJson(res, 400, { ok: false, error: 'meta needs an absolute file path, e.g. C:\\\\Users\\\\you\\\\Pictures\\\\photo.jpg' }); }
         if (module === 'geo' && options.exif) { if (!path.isAbsolute(options.exif)) return sendJson(res, 400, { ok: false, error: 'exif option requires an absolute file path' }); selector = selector || options.exif; }
         if (typeof selector !== 'string' || selector.length > 2048) return sendJson(res, 400, { ok: false, error: 'selector is required' });
         if (!module || module === 'auto') { const auto = autoModule(selector, options); if (!auto) return sendJson(res, 400, { ok: false, error: 'could not auto-detect selector type — choose a module' }); }

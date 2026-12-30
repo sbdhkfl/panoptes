@@ -22,8 +22,15 @@ export async function runGeo(selector, opts = {}) {
     lat = g.lat; lon = g.lon; place = g.displayName; source = 'place search';
   } else {
     const c = parseCoords(selector);
-    if (!c) throw new Error('could not parse coordinates (use "48.8584,2.2945" or DMS or --at <place> or --exif <photo>)');
-    lat = c.lat; lon = c.lon;
+    if (c) { lat = c.lat; lon = c.lon; }
+    else {
+      // Not coordinates: treat the selector as a place name and forward-geocode it.
+      const text = String(selector || '').trim();
+      if (!text || /[\d]/.test(text) && !/[a-zA-Z]/.test(text)) throw new Error('could not parse coordinates (use "48.8584,2.2945" or DMS, a place name, --at <place> or --exif <photo>)');
+      const g = await forwardGeocode(text);
+      if (!g.ok) throw new Error(`place not found: ${text}`);
+      lat = g.lat; lon = g.lon; place = g.displayName; source = 'place search';
+    }
   }
   const radius = Math.min(2000, Math.max(10, Number(opts.near) || 150));
   const when = opts.time ? new Date(opts.time) : (exifTime ? new Date(exifTime) : null);

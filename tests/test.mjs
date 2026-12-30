@@ -405,6 +405,11 @@ const uiBase = `http://127.0.0.1:${server.address().port}`;
 const home = await fetch(uiBase + '/');
 const homeHtml = await home.text();
 check('GET / serves workbench UI', home.status === 200 && homeHtml.includes('PANOPTES') && homeHtml.includes('/api/run'));
+const wbJsStart = homeHtml.indexOf('<script>\n(function () {');
+let wbJsOk = true, wbJsErr = '';
+try { new Function(homeHtml.slice(wbJsStart + '<script>'.length, homeHtml.indexOf('</script>', wbJsStart))); } catch (e) { wbJsOk = false; wbJsErr = e.message; }
+check('workbench inline script parses as valid JavaScript', wbJsOk, wbJsErr);
+check('workbench reads top-level res.summary from /api/run (regression)', homeHtml.includes("res.summary ||") && !homeHtml.includes("'✓ ' + res.result.summary"));
 const health = await (await fetch(uiBase + '/api/health')).json();
 check('GET /api/health', health.ok === true && health.version === VERSION && health.modules.includes('user'));
 const badRun = await fetch(uiBase + '/api/run', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ module: 'nope', selector: 'x' }) });
@@ -413,7 +418,7 @@ const relRun = await fetch(uiBase + '/api/run', { method: 'POST', headers: { 'co
 check('POST /api/run rejects relative meta path with 400', relRun.status === 400);
 const runRes = await fetch(uiBase + '/api/run', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ module: 'meta', selector: fx.photo, options: { files: [fx.photo] } }) });
 const runJson = await runRes.json();
-check('POST /api/run executes meta module and returns report URL', runRes.status === 200 && runJson.ok === true && runJson.case === 'photo' && runJson.reportUrl === '/case/photo/report', JSON.stringify(runJson));
+check('POST /api/run executes meta module and returns report URL + top-level summary', runRes.status === 200 && runJson.ok === true && runJson.case === 'photo' && runJson.reportUrl === '/case/photo/report' && typeof runJson.summary === 'string' && runJson.result === undefined, JSON.stringify(runJson).slice(0, 200));
 const listJson = await (await fetch(uiBase + '/api/cases')).json();
 check('GET /api/cases lists saved case with stats', listJson.cases.length === 1 && listJson.cases[0].id === 'photo' && listJson.cases[0].stats.nodes > 0);
 const rep = await fetch(uiBase + '/case/photo/report');
